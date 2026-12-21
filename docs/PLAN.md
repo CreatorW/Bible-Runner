@@ -1,6 +1,6 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Entwurf zur Freigabe. Es ist noch nichts gebaut.
+Status: Das Probekapitel 8 (Auszug) ist spielbar. Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 
@@ -101,10 +101,10 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 | Sprache | TypeScript | 25 Kapitel mit gemeinsamem Datenformat, Fehler fallen früh auf |
 | Darstellung | Canvas 2D, ohne Spiel-Engine | Das Original kommt ebenfalls ohne Engine aus, volle Kontrolle über das Laufgefühl |
 | Werkzeug | Vite | Entwicklungsserver und fertiger Build ohne viel Einrichtung |
-| Grafik | Eigene PNG-Sprites | Exakte Pixelgröße, keine fremden Rechte |
+| Grafik | Eigene Sprites als Textraster im Code (`src/sprites.ts`) | Ein Bildpunkt ist 2 × 2 Pixel wie beim Dino, keine fremden Rechte |
 | Ton | Web Audio | Kurze Retro-Töne ohne Bibliothek |
 | Spielstand | localStorage | Kein Konto, kein Server |
-| Tests | Node-Testrunner für Physik und Kollision, Playwright für einen Durchlauf | Wenig zusätzliche Abhängigkeiten |
+| Tests | Node-Testrunner spielt das Kapitel mit 200 Zufallsverläufen durch | Wenig zusätzliche Abhängigkeiten |
 | Veröffentlichung | Statische Webseite, Handy und PC | Ein Link genügt |
 
 Phaser wäre die Alternative, falls später aufwendige Physik oder viele Effekte nötig werden. Bisher verlangt kein Kapitel das.

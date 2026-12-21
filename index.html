@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bible Runner: Auszug</title>
+<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Man führt Israel durch Springen und Ducken aus Ägypten, durch die Wüste und durch das geteilte Meer, während Streitwagen aufholen. Bible Runner, Endless Runner, Bibelspiel, Exodus.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box }
+html { background: #181436; color-scheme: dark }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center;
+  color: #fff3d0; font: 17px/1.45 system-ui, sans-serif;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+header, footer { width: 100%; max-width: 1200px; margin: 0 auto; padding: 10px 16px }
+header { display: flex; align-items: center; gap: 8px }
+h1 { flex: 1; margin: 0; font-size: 22px; line-height: 1.1 }
+button {
+  min-width: 76px; min-height: 44px; padding: 0 12px; border: 2px solid #8f77b8; border-radius: 0;
+  background: #2e2459; color: inherit; font: inherit; font-size: 15px; cursor: pointer;
+}
+button:focus-visible { outline: 3px solid #e9b44c; outline-offset: 2px }
+canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-rendering: pixelated }
+#story { margin: 0; min-height: 3em; font-size: 20px; line-height: 1.35; max-width: 62ch }
+#source { margin: 4px 0 0; min-height: 1.5em; color: #e9b44c }
+.keys { margin: 8px 0 0; color: #b9a9d8; font-size: 15px }
+.turn, .touch { display: none }
+@media (pointer: coarse) { .touch { display: block } .desk { display: none } }
+@media (orientation: portrait) and (max-width: 600px) { .turn { display: block } }
+@media (max-height: 460px) {
+  header, footer { padding-block: 4px }
+  #story { min-height: 0; font-size: 16px }
+  .keys { display: none }
+  canvas { width: min(100%, calc((100vh - 130px) * 4)) }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bible Runner: Auszug</h1>
+  <button id="sound">Ton aus</button>
+  <button id="pause">Pause</button>
+</header>
+<canvas id="game" role="img" aria-label="Spielfeld: Mose führt das Volk Israel nach rechts"></canvas>
+<footer>
+  <p id="story" aria-live="polite"></p>
+  <p id="source"></p>
+  <p class="keys desk">Springen: Leertaste oder ↑. Ducken: ↓. Pause: P. Ton: M.</p>
+  <p class="keys touch">Rechts tippen: springen. Links halten: ducken.</p>
+  <p class="keys turn">Quer gehalten wird das Spiel größer.</p>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
