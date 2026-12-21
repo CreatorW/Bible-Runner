@@ -1,6 +1,8 @@
 // Spielregeln ohne Browser: ein Aufruf von step() ist 1/60 Sekunde.
 // Physik, Tempo und Abstände folgen dem Chrome-Dino-Spiel.
 
+import { INTRO } from './story.ts'
+
 export const W = 600
 export const H = 150
 export const GROUND = 140
@@ -50,6 +52,8 @@ export type Input = { jump: boolean; duck: boolean }
 
 export type State = {
   mode: Mode
+  /** Aktuelle Zeile des Einstiegsdialogs. */
+  line: number
   frame: number
   /** Frames seit dem letzten Moduswechsel. */
   modeFrame: number
@@ -78,7 +82,7 @@ export type State = {
 
 export function newGame(seed = 1): State {
   return {
-    mode: 'title', frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
+    mode: 'title', line: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false, ducking: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
     checkpoint: { dist: 0, speed: START_SPEED }, events: [], seed,
@@ -118,7 +122,7 @@ export function step(s: State, input: Input) {
 
   switch (s.mode) {
     case 'title':
-      if (pressed) setMode(s, 'run')
+      if (pressed && ++s.line === INTRO.length) setMode(s, 'run')
       return
     case 'shore':
       if (pressed && s.modeFrame > 40) {

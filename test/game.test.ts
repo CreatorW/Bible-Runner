@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { INTRO } from '../src/story.ts'
 import { END, GROUND, newGame, step, type Input, type State } from '../src/game.ts'
 
 /** Spielt mit fester Regel: hohe Flieger ducken, alles andere überspringen. */
@@ -24,7 +25,12 @@ test('jeder Zufallsverlauf ist ohne Stolpern zu schaffen', () => {
 
 test('wer nichts tut, wird eingeholt und startet am Kontrollpunkt neu', () => {
   const s = newGame(1)
-  step(s, { jump: true, duck: false })
+  for (let i = 0; i < INTRO.length; i++) {
+    assert.equal(s.mode, 'title')
+    step(s, { jump: true, duck: false })
+    step(s, { jump: false, duck: false })
+  }
+  assert.equal(s.mode, 'run')
   while (s.mode !== 'caught') step(s, { jump: false, duck: false })
   assert.ok(s.checkpoint.dist > 0 && s.dist > s.checkpoint.dist)
   while (s.mode === 'caught') step(s, { jump: false, duck: false })

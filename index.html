@@ -13,7 +13,7 @@ body {
   color: #fff3d0; font: 17px/1.45 system-ui, sans-serif;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
-header, footer { width: 100%; max-width: 1200px; margin: 0 auto; padding: 10px 16px }
+header, footer, #status { width: 100%; max-width: 1200px; margin: 0 auto; padding: 10px 16px }
 header { display: flex; align-items: center; gap: 8px }
 h1 { flex: 1; margin: 0; font-size: 22px; line-height: 1.1 }
 button {
@@ -21,6 +21,14 @@ button {
   background: #2e2459; color: inherit; font: inherit; font-size: 15px; cursor: pointer;
 }
 button:focus-visible { outline: 3px solid #e9b44c; outline-offset: 2px }
+#status { display: flex; align-items: end; gap: 16px; padding-block: 0 10px; font-size: 14px; line-height: 1.3 }
+#progress { flex: 3; display: flex; gap: 4px }
+#progress span { flex: 1; color: #b9a9d8 }
+#progress .here { color: #fff3d0 }
+#lead { flex: 1; color: #8fd694 }
+#lead.low { color: #ff8a7e }
+#status i { display: block; height: 10px; margin-top: 3px; border: 2px solid #8f77b8; background: linear-gradient(#e9b44c, #e9b44c) no-repeat 0 / var(--fill, 0%) 100% #2e2459 }
+#lead i { border-color: currentColor; background-image: linear-gradient(currentColor, currentColor) }
 canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-rendering: pixelated }
 #story { margin: 0; min-height: 3em; font-size: 20px; line-height: 1.35; max-width: 62ch }
 #source { margin: 4px 0 0; min-height: 1.5em; color: #e9b44c }
@@ -30,9 +38,10 @@ canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-r
 @media (orientation: portrait) and (max-width: 600px) { .turn { display: block } }
 @media (max-height: 460px) {
   header, footer { padding-block: 4px }
+  #status { padding-block: 0 4px }
   #story { min-height: 0; font-size: 16px }
   .keys { display: none }
-  canvas { width: min(100%, calc((100vh - 130px) * 4)) }
+  canvas { width: min(100%, calc((100vh - 175px) * 4)) }
 }
 </style>
 </head>
@@ -42,6 +51,12 @@ canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-r
   <button id="sound">Ton aus</button>
   <button id="pause">Pause</button>
 </header>
+<div id="status">
+  <div id="progress" role="progressbar" aria-label="Weg durch das Kapitel" aria-valuemin="0" aria-valuemax="100">
+    <span>Ägypten<i></i></span><span>Wüste<i></i></span><span>Meer<i></i></span>
+  </div>
+  <div id="lead">Vorsprung<i></i></div>
+</div>
 <canvas id="game" role="img" aria-label="Spielfeld: Mose führt das Volk Israel nach rechts"></canvas>
 <footer>
   <p id="story" aria-live="polite"></p>

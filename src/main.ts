@@ -1,11 +1,15 @@
 import { createAudio } from './audio.ts'
-import { DESERT, H, SEA, STUCK, W, newGame, step, type State } from './game.ts'
+import { DESERT, END, H, SEA, STUCK, W, newGame, step, type State } from './game.ts'
 import { createRenderer } from './render.ts'
+import { INTRO } from './story.ts'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const canvas = $<HTMLCanvasElement>('game')
 const story = $('story')
 const source = $('source')
+const progress = $('progress')
+const parts = progress.querySelectorAll('i')
+const lead = $('lead')
 const pauseButton = $<HTMLButtonElement>('pause')
 const soundButton = $<HTMLButtonElement>('sound')
 
@@ -21,7 +25,11 @@ const tapped = { jump: false, duck: false }
 
 function telling(s: State): [text: string, source: string] {
   switch (s.mode) {
-    case 'title': return ['Führe Israel aus Ägypten. Tippe oder drücke die Leertaste.', '2. Mose 12–15']
+    case 'title': {
+      const { who, text, source } = INTRO[s.line]
+      const next = s.line === INTRO.length - 1 ? 'Tippe zum Loslaufen' : `Tippe für weiter (${s.line + 1}/${INTRO.length})`
+      return [who ? `${who}: „${text}“` : text, source ? `${source} · ${next}` : next]
+    }
     case 'shore': return ['Vor euch das Meer, hinter euch das Heer. „Fürchtet euch nicht, stehet fest.“ Springen hebt den Stab.', '2. Mose 14,10–16']
     case 'parting': return ['Der HERR treibt das Meer durch einen starken Ostwind zurück.', '2. Mose 14,21']
     case 'caught': return ['Die Streitwagen haben euch eingeholt. Weiter geht es am letzten Kontrollpunkt.', '']
@@ -42,6 +50,19 @@ function setText(element: HTMLElement, text: string) {
   if (element.textContent !== text) element.textContent = text
 }
 
+function showStatus(s: State) {
+  const marks = [0, DESERT, SEA, END]
+  parts.forEach((part, i) => {
+    const done = Math.max(0, Math.min(1, (s.dist - marks[i]) / (marks[i + 1] - marks[i])))
+    part.style.setProperty('--fill', `${done * 100}%`)
+    part.parentElement!.classList.toggle('here', s.dist >= marks[i])
+  })
+  progress.ariaValueNow = String(Math.floor((s.dist / END) * 100))
+  lead.style.visibility = s.chased ? 'visible' : 'hidden'
+  lead.classList.toggle('low', s.lead <= 34)
+  lead.querySelector('i')!.style.setProperty('--fill', `${s.lead}%`)
+}
+
 function setPaused(value: boolean) {
   paused = value
   input.jump = input.duck = false
@@ -51,6 +72,7 @@ function setPaused(value: boolean) {
 function restart() {
   if (state.mode !== 'end' || state.modeFrame < 180) return false
   state = newGame(newSeed())
+  state.mode = 'run' // Den Einstieg kennt man beim zweiten Lauf schon.
   return true
 }
 
@@ -118,6 +140,7 @@ function loop(now: number) {
     audio.update(state)
   }
   draw(state)
+  showStatus(state)
   const [text, verse] = telling(state)
   const again = state.mode === 'end' && state.modeFrame >= 180 ? ' Tippe für einen neuen Lauf.' : ''
   setText(story, paused ? 'Pause. Tippe zum Weiterlaufen.' : text + again)

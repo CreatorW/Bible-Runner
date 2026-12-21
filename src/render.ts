@@ -1,4 +1,5 @@
 import { DESERT, END, GROUND, H, PART_FRAMES, SEA, SHORE_X, STUCK, W, follower, type State } from './game.ts'
+import { INTRO } from './story.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
 const HORIZON = 124
@@ -204,15 +205,14 @@ export function createRenderer(canvas: HTMLCanvasElement, calm: boolean) {
     }
   }
 
-  function hud(s: State) {
-    // Weg durch das Kapitel mit Kontrollpunkten
-    box('#1a1533', 10, 8, 122, 6)
-    box('#fff3d0', 11, 9, 120 * clamp(s.dist / END), 4)
-    for (const mark of [DESERT, SEA]) box(s.dist >= mark ? '#e9b44c' : '#8f77b8', 10 + 120 * (mark / END), 6, 2, 10)
-    if (!s.chased) return
-    // Vorsprung vor den Streitwagen
-    box('#1a1533', W - 92, 8, 82, 6)
-    box(s.lead > 34 ? '#8fd694' : '#ff6b5e', W - 91, 9, 80 * clamp(s.lead / 100), 4)
+  /** Sprechblase über der Person, die im Einstieg gerade redet. */
+  function speech(s: State) {
+    const who = s.mode === 'title' && INTRO[s.line].who
+    if (!who) return
+    const x = s.x + (who === 'Mose' ? 4 : -36)
+    box('#fff3d0', x, 64, 28, 16)
+    box('#fff3d0', x + 6, 80, 6, 4)
+    for (let i = 0; i < 3; i++) box('#2a1a2e', x + 6 + i * 6, 70, 4, 4)
   }
 
   return (s: State) => {
@@ -232,6 +232,6 @@ export function createRenderer(canvas: HTMLCanvasElement, calm: boolean) {
     people(s)
     seaFront(s)
     wind(s)
-    hud(s)
+    speech(s)
   }
 }
