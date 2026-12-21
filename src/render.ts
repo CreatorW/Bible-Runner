@@ -1,6 +1,7 @@
 import { FIND_Y, GROUND, HERO_X, W, type State } from './game.ts'
 import { createPainter, type Scene } from './paint.ts'
 import { creationScene } from './scenes/creation.ts'
+import { fallScene } from './scenes/fall.ts'
 import { exodusScene } from './scenes/exodus.ts'
 import { homeScene } from './scenes/home.ts'
 import type { Name } from './sprites.ts'
@@ -8,7 +9,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 8: exodusScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 8: exodusScene(painter) }
 
   function obstacles(s: State) {
     for (const o of s.obstacles) {

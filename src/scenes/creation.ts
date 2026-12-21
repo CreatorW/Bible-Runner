@@ -1,17 +1,16 @@
 import { DAY, HUMANS } from '../chapters/creation.ts'
 import { GROUND, H, W, follower, type State } from '../game.ts'
-import { HORIZON, NIGHT, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
+import { BLUE, HORIZON, NIGHT, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
 
 const DARK: RGB[] = [[10, 8, 24], [12, 10, 28], [16, 13, 34], [20, 17, 42]]
 const PALE: RGB[] = [[150, 146, 162], [182, 176, 184], [212, 204, 200], [238, 230, 210]]
-const BLUE: RGB[] = [[82, 158, 214], [122, 188, 228], [168, 212, 234], [212, 232, 232]]
 
 /** Bildschirm-x bei Strecke 0. */
 const SHORE = DAY * 2 + 450
 const LAKE = [DAY * 4 + 500, DAY * 5 - 100]
 const ANIMALS = ['lamb', 'elephant', 'lion', 'lamb', 'lion', 'elephant', 'lamb'] as const
 
-export function creationScene({ g, calm, box, bands, stars, moon, ground, sprite }: Painter): Scene {
+export function creationScene({ g, calm, box, bands, stars, moon, ground, clouds, hills, tree, sprite }: Painter): Scene {
   /** 0 bis 1: Wie weit ist das Werk dieses Tages schon zu sehen? */
   const shown = (s: State, day: number) => clamp((s.dist - (day - 1) * DAY - 120) / 480)
   /** Eine Nacht an Tag 4, damit Mond und Sterne zu sehen sind. */
@@ -31,28 +30,7 @@ export function creationScene({ g, calm, box, bands, stars, moon, ground, sprite
       box('#ffe9a0', 462, y + 4, 40, 24)
       box('#ffd257', 466, y, 32, 32)
     }
-    const clouds = shown(s, 2)
-    g.globalAlpha = clouds * (1 - dark * 0.7)
-    for (let i = 0; i < 5; i++) {
-      const x = ((hash(i + 2) * 900 + i * 180 - s.dist * 0.12) % 800 + 800) % 800 - 100
-      const y = 14 + hash(i + 20) * 40
-      box('#ffffff', x, y + 8, 64, 10)
-      box('#ffffff', x + 12, y, 34, 10)
-      box('#dbe9f0', x + 4, y + 16, 56, 4)
-    }
-    g.globalAlpha = 1
-  }
-
-  function hills(s: State) {
-    const up = shown(s, 3)
-    if (!up) return
-    for (const [speed, height, color, dark] of [[0.15, 44, [126, 168, 140], [52, 52, 92]], [0.3, 26, [104, 156, 92], [46, 62, 78]]] as [number, number, RGB, RGB][]) {
-      const first = Math.floor((s.dist * speed) / 12)
-      for (let i = first; i <= first + W / 12 + 1; i++) {
-        const top = (height + height * 0.4 * Math.sin(i * 0.23 + height) + height * 0.25 * Math.sin(i * 0.61)) * up
-        box(mix(color, dark, night(s)), i * 12 - s.dist * speed, HORIZON - Math.round(top / 2) * 2, 12, 60)
-      }
-    }
+    clouds(s.dist, shown(s, 2) * (1 - dark * 0.7))
   }
 
   function water(s: State, x0: number, x1: number) {
@@ -86,16 +64,6 @@ export function creationScene({ g, calm, box, bands, stars, moon, ground, sprite
         }
       }
     }
-  }
-
-  function tree(x: number, grow: number, i: number) {
-    const h = (34 + hash(i + 4) * 18) * grow
-    const top = HORIZON + 2 - h
-    const w = 36 * grow
-    box('#7d5236', x + 14, top, 8, h)
-    box('#4f9148', x + 18 - w / 2, top - 14 * grow, w, 24 * grow)
-    box('#5fa653', x + 18 - w / 3, top - 22 * grow, w / 1.5, 24 * grow)
-    if (grow === 1) for (const [dx, dy] of [[6, -8], [18, -14], [26, -2], [14, 2]]) box(i & 1 ? '#f0603f' : '#ffb347', x + dx, top + dy, 4, 4)
   }
 
   function animals(s: State) {
@@ -147,9 +115,9 @@ export function creationScene({ g, calm, box, bands, stars, moon, ground, sprite
   return {
     back(s) {
       sky(s)
-      hills(s)
-      const shore = SHORE - s.dist
       const dark = night(s)
+      hills(s.dist, shown(s, 3), [mix([126, 168, 140], [52, 52, 92], dark), mix([104, 156, 92], [46, 62, 78], dark)])
+      const shore = SHORE - s.dist
       if (shore > 0) water(s, -10, shore)
       ground(s.dist, mix([104, 158, 78], [48, 72, 74], dark), mix([150, 198, 104], [84, 112, 102], dark), Math.max(shore, -10), W + 10)
       const [from, to] = LAKE.map(at => at - s.dist)

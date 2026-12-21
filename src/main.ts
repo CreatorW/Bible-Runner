@@ -2,11 +2,12 @@ import { createAudio } from './audio.ts'
 import type { Chapter } from './chapter.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { fall } from './chapters/fall.ts'
 import { ACTION_TAPS, H, MAX_SCORE, W, answer, newGame, score, step, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { loadSprites } from './sprites.ts'
 
-const CHAPTERS = [creation, exodus]
+const CHAPTERS = [creation, fall, exodus]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')

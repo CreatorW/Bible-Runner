@@ -13,6 +13,7 @@ export type RGB = [number, number, number]
 export const mixRGB = (a: RGB, b: RGB, t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t)) as RGB
 export const mix = (a: RGB, b: RGB, t: number) => `rgb(${mixRGB(a, b, t).join()})`
 export const NIGHT: RGB[] = [[24, 20, 54], [38, 30, 78], [62, 44, 100], [98, 62, 116]]
+export const BLUE: RGB[] = [[82, 158, 214], [122, 188, 228], [168, 212, 234], [212, 232, 232]]
 export const DAWN: RGB[] = [[74, 92, 160], [170, 116, 160], [240, 142, 122], [252, 200, 122]]
 
 /** Ein Kapitelbild: `back` liegt hinter Fundstücken und Hindernissen, `front` davor. */
@@ -56,8 +57,49 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
     }
   }
 
+  function clouds(dist: number, alpha: number) {
+    g.globalAlpha = alpha
+    for (let i = 0; i < 5; i++) {
+      const x = ((hash(i + 2) * 900 + i * 180 - dist * 0.12) % 800 + 800) % 800 - 100
+      const y = 14 + hash(i + 20) * 40
+      box('#ffffff', x, y + 8, 64, 10)
+      box('#ffffff', x + 12, y, 34, 10)
+      box('#dbe9f0', x + 4, y + 16, 56, 4)
+    }
+    g.globalAlpha = 1
+  }
+
+  /** Zwei Hügelketten. `up` von 0 bis 1 lässt sie aus dem Boden wachsen. */
+  function hills(dist: number, up: number, colors: [far: string, near: string]) {
+    if (!up) return
+    for (const [layer, speed, height] of [[0, 0.15, 44], [1, 0.3, 26]]) {
+      const first = Math.floor((dist * speed) / 12)
+      for (let i = first; i <= first + W / 12 + 1; i++) {
+        const top = (height + height * 0.4 * Math.sin(i * 0.23 + height) + height * 0.25 * Math.sin(i * 0.61)) * up
+        box(colors[layer], i * 12 - dist * speed, HORIZON - Math.round(top / 2) * 2, 12, 60)
+      }
+    }
+  }
+
+  /** `leaves` von 0 bis 1: So viel Laub trägt der Baum noch. */
+  function tree(x: number, grow: number, i: number, leaves = 1) {
+    const h = (34 + hash(i + 4) * 18) * grow
+    const top = HORIZON + 2 - h
+    const w = 36 * grow
+    box('#7d5236', x + 14, top, 8, h)
+    if (leaves < 1) {
+      for (const [dx, dy, bw, bh] of [[4, -10, 4, 14], [4, 2, 12, 4], [22, -4, 10, 4], [30, -14, 4, 12], [16, -16, 4, 18]]) box('#7d5236', x + dx, top + dy, bw, bh)
+    }
+    if (leaves <= 0) return
+    const green = (a: RGB) => mix([168, 118, 62], a, leaves)
+    const lw = w * (0.5 + leaves / 2)
+    box(green([79, 145, 72]), x + 18 - lw / 2, top - 14 * grow, lw, 24 * grow * leaves)
+    box(green([95, 166, 83]), x + 18 - lw / 3, top - 22 * grow, lw / 1.5, 24 * grow * leaves)
+    if (grow === 1 && leaves === 1) for (const [dx, dy] of [[6, -8], [18, -14], [26, -2], [14, 2]]) box(i & 1 ? '#f0603f' : '#ffb347', x + dx, top + dy, 4, 4)
+  }
+
   return {
-    g, calm, box, bands, stars, moon, ground,
+    g, calm, box, bands, stars, moon, ground, clouds, hills, tree,
     sprite: (name: Name, x: number, y: number) => g.drawImage(sprites[name], Math.round(x), Math.round(y)),
   }
 }

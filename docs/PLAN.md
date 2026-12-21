@@ -1,6 +1,6 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Startbildschirm, Kapitel 1 (Schöpfung) und Kapitel 8 (Auszug) sind spielbar. Start mit `npm install` und `npm run dev`, Test mit `npm test`.
+Status: Startbildschirm, Kapitel 1 (Schöpfung), 2 (Sündenfall) und 8 (Auszug) sind spielbar. Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 

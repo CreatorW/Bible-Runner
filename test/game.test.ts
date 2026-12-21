@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { creation } from '../src/chapters/creation.ts'
 import { END, exodus } from '../src/chapters/exodus.ts'
+import { fall } from '../src/chapters/fall.ts'
 import { FIND_SIZE, GROUND, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
 const NOTHING: Input = { jump: false, duck: false }
@@ -21,7 +22,7 @@ function player(s: State): Input {
   return { jump: next.x - front < velocity(s) * 11, duck: false }
 }
 
-for (const chapter of [creation, exodus]) test(`${chapter.title}: jeder Zufallsverlauf ist mit voller Punktzahl zu schaffen`, () => {
+for (const chapter of [creation, fall, exodus]) test(`${chapter.title}: jeder Zufallsverlauf ist mit voller Punktzahl zu schaffen`, () => {
   for (let seed = 1; seed <= 200; seed++) {
     const s = newGame(chapter, seed)
     for (let i = 0; i < 9000 && s.mode !== 'end'; i++) {

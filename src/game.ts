@@ -32,13 +32,16 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
+  vine: [30, 106], thornVine: [30, 106], thistle: [28, 34], thorns: [30, 48],
 }
+/** Ranken hängen vom oberen Rand herab, darunter kann man sich nur ducken. */
+const HANGING: Kind[] = ['vine', 'thornVine']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number }
 export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'caught' | 'end'
@@ -328,11 +331,11 @@ function spawn(s: State) {
   if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
 
   // Zu Beginn nur Sprünge, geduckt wird erst nach der Eingewöhnung.
-  const kinds = obstacles[section].filter(k => k !== 'bird' || s.dist > 2500)
+  const kinds = obstacles[section].filter(k => (k !== 'bird' && !HANGING.includes(k)) || s.dist > 2500)
   const kind = kinds[Math.floor(random(s) * kinds.length)]
   const [w, h] = SIZE[kind]
   const flying = kind === 'bird' || kind === 'fish'
-  const y = !flying ? GROUND - h : random(s) < 0.65 ? 106 - h : 130 - h
+  const y = HANGING.includes(kind) ? 0 : !flying ? GROUND - h : random(s) < 0.65 ? 106 - h : 130 - h
   const minGap = w * s.speed + 120 * 0.6
   s.obstacles.push({ kind, x: W, y, w, h, gap: Math.max(210, minGap) * (1 + random(s) * 0.5) })
 }
