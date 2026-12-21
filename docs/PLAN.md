@@ -1,0 +1,126 @@
+# Bible Runner: Plan und Storyboard
+
+Status: Entwurf zur Freigabe. Es ist noch nichts gebaut.
+
+## 1. Idee
+
+Ein Endlos-Läufer wie das Chrome-Dino-Spiel, aber mit Ziel: Man läuft in 25 Kapiteln vom Garten Eden bis zur neuen Schöpfung. Springen und Ducken bleiben immer gleich. Jedes Kapitel bringt genau **eine** neue Spielidee, die aus der Geschichte selbst kommt.
+
+**Roter Faden:** Gottes Plan und seine Bünde. Eine Leiste am oberen Rand füllt sich mit fünf Bundeszeichen: Regenbogen (Noah), Stern (Abraham), Steintafeln (Mose), Krone (David), Kelch (neuer Bund).
+
+## 2. Spielgefühl: Werte des Originals
+
+Aus dem Chromium-Quellcode (`components/neterror/resources/dino_game`), als Startwerte:
+
+| Größe | Wert |
+|---|---|
+| Spielfläche | 600 × 150 Pixel, 60 Bilder/s |
+| Figur | 44 × 47, geduckt 59 breit |
+| Kleines / großes Hindernis | 17 × 35 / 25 × 50 |
+| Fliegendes Hindernis | 46 × 40, drei Höhen |
+| Schwerkraft / Absprung | 0,6 / −10 (bei hohem Tempo etwas stärker) |
+| Tempo | Start 6, Maximum 13, Zuwachs 0,001 pro Bild |
+
+Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben daraus. Alle Grafiken zeichnen wir selbst.
+
+## 3. Regeln für alle Kapitel
+
+- Länge 60 bis 90 Sekunden, zusammen rund 30 Minuten.
+- Ablauf: ein Satz Einleitung, Lauf, Schlussbild mit Bibelstelle.
+- Bei einem Fehler geht es am letzten Kontrollpunkt weiter, nicht am Kapitelanfang.
+- Heilige Momente sind keine Punktejagd: In Kapitel 1, 21 und 25 kann man nicht scheitern.
+- Wo die Bibel nichts sagt, erfindet das Spiel keine Aussage. Spielerische Zutaten bleiben als solche erkennbar.
+- Jesus wird nie gesteuert. Man spielt Menschen, die ihm begegnen.
+
+## 4. Storyboard
+
+### Akt I: Anfang
+
+| # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
+|---|---|---|---|---|---|---|
+| 1 | Schöpfung | 1Mo 1–2 | Adam | Einführung ohne Hindernisse, die Welt wird Schritt für Schritt farbig | Schwarz, dann volle Farben | Gott schafft alles gut |
+| 2 | Sündenfall | 1Mo 3 | Adam und Eva | Erste Dornen, die Farben verblassen beim Laufen | Garten wird karg | Erste Verheißung (3,15) |
+| 3 | Noah | 1Mo 6–9 | Noah | Tierpaare einsammeln, das Wasser steigt hinter einem | Regen, dann Regenbogen | **Bund mit Noah** (9,8–17) |
+| 4 | Babel | 1Mo 11,1–9 | Ein Bauarbeiter | Vertraute Symbole werden plötzlich unlesbar | Ziegelrot, Turm im Hintergrund | Die Völker werden zerstreut |
+
+### Akt II: Verheißung
+
+| # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
+|---|---|---|---|---|---|---|
+| 5 | Abraham | 1Mo 12; 15; 17; 22 | Abraham | Man sieht nur ein kurzes Stück Weg, Sterne geben Licht | Wüste bei Nacht | **Bund mit Abraham** (15; 17) |
+| 6 | Jakob | 1Mo 28; 32 | Jakob | Mehrere Ebenen: die Himmelsleiter | Blau und Gold | Die Verheißung geht weiter (28,13–15) |
+| 7 | Josef | 1Mo 37–50 | Josef | Korn in guten Jahren sammeln, in mageren verbrauchen | Grube, Kerker, Palast | Gott wendet Böses zum Guten (50,20) |
+
+### Akt III: Befreiung
+
+| # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
+|---|---|---|---|---|---|---|
+| 8 | Auszug | 2Mo 12–15 | Mose | Verfolgung: Streitwagen holen auf, Wasserwände links und rechts | Nacht, Feuersäule, Meer | Das Passalamm rettet |
+| 9 | Sinai und Wüste | 2Mo 16–24; 32 | Eine Israelitin | Manna: Wer zu viel nimmt, wird langsam (16,16–20) | Sand, Berg im Rauch | **Bund am Sinai** (24,3–8) |
+| 10 | Jericho | Jos 2–6 | Josua | Sieben Runden, jede dichter | Lehmgelb, Mauern | Das Land wird gegeben |
+
+### Akt IV: Königreich
+
+| # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
+|---|---|---|---|---|---|---|
+| 11 | Richter und Rut | Ri 2; Rut 1–4 | Rut | Der Weg läuft im Kreis, Treue (Ähren sammeln) öffnet den Ausgang | Erntegold | Rut wird Davids Urgroßmutter |
+| 12 | David | 1Sam 16–17; 2Sam 7 | David | Schleuder: ein Wurf mit gutem Zeitpunkt | Grünes Tal | **Bund mit David** (2Sam 7,12–16) |
+| 13 | Salomo und Teilung | 1Kön 6–12 | Ein Bote | Der Weg teilt sich in zwei Reiche | Tempelgold, dann Riss | Das Königtum versagt |
+| 14 | Elia | 1Kön 18–19 | Elia | Wettlauf mit Ahabs Wagen (18,46), dann Stillstehen beim leisen Säuseln | Regen, Sturm, Stille | Gott lässt sein Volk nicht los |
+| 15 | Jona | Jona 1–4 | Jona | Man läuft falsch herum, im Fisch dreht sich die Richtung | Meer, Fischbauch | Gnade auch für Ninive |
+
+### Akt V: Verlust und Hoffnung
+
+| # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
+|---|---|---|---|---|---|---|
+| 16 | Exil | 2Kön 25; Jer 31; Dan 6 | Daniel | Schleichen zwischen Löwen: langsam statt schnell | Grau, Babylonblau | Neuer Bund **angekündigt** (Jer 31,31–34) |
+| 17 | Rückkehr | Esr 1–3; Neh 2–6 | Nehemia | Gesammelte Steine schließen Mauerlücken vor einem | Trümmer werden Stadt | Warten auf den König |
+
+### Akt VI: Jesus
+
+| # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
+|---|---|---|---|---|---|---|
+| 18 | Geburt | Lk 2,1–20 | Ein Hirte | Dem Licht folgen, es zeigt sichere Wege | Nacht, warmes Licht | Der Sohn Davids kommt |
+| 19 | Wirken | Mk 1–6; Joh 6 | Ein Jünger | Sturm auf dem See, dann Brot austeilen statt sammeln | Seeblau | Das Reich Gottes ist nahe |
+| 20 | Jerusalem | Lk 19; 22 | Ein Jünger | Vom Jubel in die Stille, der Lauf wird immer langsamer | Palmgrün, dann Nacht | **Neuer Bund** (Lk 22,20) |
+| 21 | Kreuz | Mk 15; Lk 23 | Simon von Kyrene | Nur gehen. Kein Sprung, keine Punkte, kein Scheitern | Fast ohne Farbe | Der Vorhang zerreißt (Mk 15,38) |
+| 22 | Auferstehung | Joh 20,1–18 | Johannes | Wettlauf mit Petrus zum Grab (20,4) | Morgenrot, Farben kehren zurück | Der Tod ist besiegt |
+
+### Akt VII: Bis ans Ende
+
+| # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
+|---|---|---|---|---|---|---|
+| 23 | Pfingsten | Apg 2 | Petrus | Die unlesbaren Symbole aus Babel werden verständlich | Feuer, viele Farben | Der Geist wird ausgegossen |
+| 24 | Paulus | Apg 9; 13–28 | Paulus | Straße, Schiff und Sturm: alle Techniken kombiniert | Mittelmeer | Das Evangelium geht zu den Völkern |
+| 25 | Neue Schöpfung | Offb 21–22 | Eine Schar aus allen Kapiteln | Kapitel 1 ohne Hindernisse, alle laufen mit | Alle Farben | Gott wohnt bei den Menschen (21,3) |
+
+## 5. Technik
+
+| Bereich | Wahl | Grund |
+|---|---|---|
+| Sprache | TypeScript | 25 Kapitel mit gemeinsamem Datenformat, Fehler fallen früh auf |
+| Darstellung | Canvas 2D, ohne Spiel-Engine | Das Original kommt ebenfalls ohne Engine aus, volle Kontrolle über das Laufgefühl |
+| Werkzeug | Vite | Entwicklungsserver und fertiger Build ohne viel Einrichtung |
+| Grafik | Eigene PNG-Sprites | Exakte Pixelgröße, keine fremden Rechte |
+| Ton | Web Audio | Kurze Retro-Töne ohne Bibliothek |
+| Spielstand | localStorage | Kein Konto, kein Server |
+| Tests | Node-Testrunner für Physik und Kollision, Playwright für einen Durchlauf | Wenig zusätzliche Abhängigkeiten |
+| Veröffentlichung | Statische Webseite, Handy und PC | Ein Link genügt |
+
+Phaser wäre die Alternative, falls später aufwendige Physik oder viele Effekte nötig werden. Bisher verlangt kein Kapitel das.
+
+Bewusst weggelassen: Konten, Online-Bestenliste, App-Store-Version, Level-Editor, weitere Sprachen.
+
+## 6. Reihenfolge
+
+1. **Storyboard freigeben.**
+2. **Probekapitel 8 (Auszug)** komplett mit Grafik und Ton. Es prüft Laufgefühl, Verfolgung und Farbstil.
+3. **Spielen und nachschärfen.** Erst wenn es Spaß macht, geht es weiter.
+4. **Kapitel 1 bis 7**, dann Akt für Akt.
+5. **Feinschliff:** Schwierigkeit, Handy-Bedienung, Barrierefreiheit (langsamer Modus, abschaltbare Effekte).
+
+## 7. Quellen und Rechte
+
+- **Dino-Spiel:** Der Code trägt einen BSD-Lizenzhinweis. Wir übernehmen Maße und Spielgefühl, keine Grafiken.
+- **CrossPaint:** Der Kurs [Die Bibel im Überblick](https://www.crosspaint.tv/video-kurse/bibel-ueberblick) passt zum Thema. Die Videos wurden für diesen Entwurf **nicht** ausgewertet. Als Inspiration geeignet, Bilder und Texte nur mit Erlaubnis.
+- **Bibeltext:** Moderne Übersetzungen sind meist geschützt. Vorschlag: Luther 1912, sie gilt als gemeinfrei.
