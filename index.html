@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Bible Runner: Auszug</title>
-<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Man führt Israel durch Springen und Ducken aus Ägypten, durch die Wüste und durch das geteilte Meer, während Streitwagen aufholen, sammelt Fundstücke, beantwortet Entscheidungsfragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel, Exodus.">
+<title>Bible Runner</title>
+<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Vom Startbildschirm geht es in zwei Kapitel: Als Lichtfunke erlebt man die sieben Schöpfungstage, als Mose den Auszug aus Ägypten mit Streitwagen und geteiltem Meer. Man springt, duckt sich, sammelt Fundstücke, beantwortet Fragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 * { box-sizing: border-box }
@@ -38,8 +38,13 @@ img { image-rendering: pixelated }
 #cards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 15px; text-align: center }
 #cards li { width: 76px }
 #cards img { display: block; margin: 0 auto 4px }
-#choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px }
+#choices, #menu { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px }
 #choices button { flex: 1 1 220px; min-height: 52px; font-size: 17px; border-color: #e9b44c }
+#menu:empty { display: none }
+#menu button { min-height: 52px; padding: 0 20px; font-size: 17px }
+#menu button:first-child { min-width: 180px; border-color: #e9b44c; background: #e9b44c; color: #181436; font-weight: 700 }
+.home #heading { font-size: 34px }
+.home :is(#finds, #points, #pause, #status) { display: none }
 .panel .keys, .panel #source:empty { display: none }
 canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-rendering: pixelated }
 #story { margin: 0; min-height: 3em; font-size: 20px; line-height: 1.35; max-width: 62ch }
@@ -59,6 +64,8 @@ canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-r
   #story { min-height: 0; font-size: 16px }
   .keys { display: none }
   h1 { font-size: 16px }
+  .home #heading { font-size: 24px }
+  #menu button { min-height: 44px; font-size: 15px }
   #cards { flex-wrap: nowrap; margin-top: 4px }
   #cards img { width: 32px; height: 32px; margin-bottom: 0 }
   canvas { width: min(100%, calc((100vh - 175px) * 4)) }
@@ -68,7 +75,7 @@ canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-r
 </head>
 <body>
 <header>
-  <h1>Bible Runner: Auszug</h1>
+  <h1 id="heading">Bible Runner</h1>
   <div id="finds"></div>
   <span id="points"></span>
   <button id="sound">Ton aus</button>
@@ -80,12 +87,13 @@ canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-r
   </div>
   <div id="lead">Vorsprung<i></i></div>
 </div>
-<canvas id="game" role="img" aria-label="Spielfeld: Mose führt das Volk Israel nach rechts"></canvas>
+<canvas id="game" role="img" aria-label="Bilder aus der Bibel"></canvas>
 <footer>
   <p id="story" aria-live="polite"></p>
   <p id="source"></p>
   <ul id="cards" hidden></ul>
   <div id="choices" hidden><button></button><button></button></div>
+  <div id="menu"></div>
   <p class="keys desk">Springen: Leertaste oder ↑. Ducken: ↓. Pause: P. Ton: M.</p>
   <p class="keys touch">Rechts tippen: springen. Links halten: ducken.</p>
   <p class="keys turn">Quer gehalten wird das Spiel größer.</p>

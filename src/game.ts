@@ -1,7 +1,7 @@
 // Spielregeln ohne Browser: ein Aufruf von step() ist 1/60 Sekunde.
 // Physik, Tempo und Abstände folgen dem Chrome-Dino-Spiel.
 
-import { FINDS, INTRO, QUESTIONS, TREASURE, type Line } from './story.ts'
+import type { Chapter, Line } from './chapter.ts'
 
 export const W = 600
 export const H = 150
@@ -21,23 +21,15 @@ const MAX_SPEED = 10 // Original 13, aber hier steht die Figur weiter rechts und
 const ACCELERATION = 0.001
 const STUMBLE_COST = 34
 
-/** Strecke in Pixeln, an der ein Abschnitt beginnt. */
-export const DESERT = 7000
-export const SEA = 17000
-export const STUCK = 27000
-export const END = 31000
-const CHASE = [DESERT + 1500, SEA + 2500]
-
-/** Bildschirm-x von Ufer und Gegenufer, wenn die Welt dort anhält. */
-export const SHORE_X = 230
+/** Dauer der Meeresteilung. */
 export const PART_FRAMES = 200
 
 /** Fundstücke schweben so hoch, dass man nur im Sprung herankommt. */
 export const FIND_Y = 58
 export const FIND_SIZE = 24
 const NOTE_FRAMES = 200
-/** Tippen am Türrahmen: linker Pfosten, rechter Pfosten, Schwelle. */
-export const DOOR_PARTS = 3
+/** So oft tippt man bei der Handlung zum Mitmachen. */
+export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
 export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish'
@@ -47,23 +39,22 @@ const SIZE: Record<Kind, [w: number, h: number]> = {
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
 }
-const KINDS: Kind[][] = [
-  ['jar', 'jars', 'bricks', 'pillar', 'bird'],
-  ['bush', 'rock', 'boulder', 'bird'],
-  ['coral', 'tallCoral', 'fish', 'fish'],
-]
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number }
 export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'caught' | 'end'
-export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure'
+export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Input = { jump: boolean; duck: boolean }
 
+export type Spark = { at: number; y: number; got: boolean }
+
 export type State = {
+  chapter: Chapter
   mode: Mode
   /** Aktuelle Zeile des Einstiegsdialogs. */
   line: number
-  painted: number
+  taps: number
   found: boolean[]
+  sparks: Spark[]
   question: number
   wrong: boolean
   /** Fragen, die im ersten Versuch richtig waren. */
@@ -99,9 +90,10 @@ export type State = {
   seed: number
 }
 
-export function newGame(seed = 1): State {
+export function newGame(chapter: Chapter, seed = 1): State {
   return {
-    mode: 'title', line: 0, painted: 0, found: FINDS.map(() => false), question: 0, wrong: false, solved: 0,
+    chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow),
+    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false, ducking: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
@@ -109,8 +101,9 @@ export function newGame(seed = 1): State {
   }
 }
 
-/** 0 Ägypten, 1 Wüste, 2 Meeresgrund */
-export const sectionAt = (dist: number) => (dist < DESERT ? 0 : dist < SEA ? 1 : 2)
+/** Fünf Funken entlang einer Sprungkurve. */
+const sparkRow = (center: number): Spark[] =>
+  [78, 58, 48, 58, 78].map((y, i) => ({ at: center + (i - 2) * 28, y, got: false }))
 
 function random(s: State) {
   s.seed = (s.seed + 0x6d2b79f5) | 0
@@ -137,17 +130,18 @@ export function step(s: State, input: Input) {
   s.events = []
   s.frame++
   s.modeFrame++
+  const { intro, treasure } = s.chapter
   const pressed = input.jump && !s.jumpHeld
   s.jumpHeld = input.jump
 
   switch (s.mode) {
     case 'title':
       if (!pressed) return
-      if (INTRO[s.line].door) {
+      if (intro[s.line].action) {
         s.events.push('paint')
-        if (++s.painted < DOOR_PARTS) return
+        if (++s.taps < ACTION_TAPS) return
       }
-      if (s.line === INTRO.length - 1) setMode(s, 'run')
+      if (s.line === intro.length - 1) setMode(s, 'run')
       else s.line++
       return
     case 'quiz':
@@ -165,9 +159,9 @@ export function step(s: State, input: Input) {
       return
     case 'end':
       s.x = Math.min(s.x + 3, 480)
-      if (pressed && s.modeFrame > 180 && s.page <= TREASURE.length) {
+      if (pressed && s.modeFrame > 180 && s.page <= treasure.length) {
         s.page++
-        s.events.push(s.page > TREASURE.length ? 'end' : 'treasure')
+        s.events.push(s.page > treasure.length ? 'end' : 'treasure')
       }
       return
   }
@@ -181,7 +175,7 @@ export function step(s: State, input: Input) {
 export function answer(s: State, choice: number) {
   // Wer noch mitten im Tippen ist, soll nicht aus Versehen antworten.
   if (s.mode !== 'quiz' || s.modeFrame < 30) return
-  const { right, yes } = QUESTIONS[s.question]
+  const { right, yes, parts } = s.chapter.questions[s.question]
   if (choice !== right) {
     s.wrong = true
     s.events.push('wrong')
@@ -191,20 +185,21 @@ export function answer(s: State, choice: number) {
   s.wrong = false
   s.note = yes
   s.events.push('right')
-  if (s.question === 0) {
-    s.noteFrames = NOTE_FRAMES
-    setMode(s, 'run')
-  } else {
+  if (parts) {
     setMode(s, 'parting')
     s.events.push('part')
+  } else {
+    s.noteFrames = NOTE_FRAMES
+    setMode(s, 'run')
   }
 }
 
 export function score(s: State) {
   const finds = s.found.filter(Boolean).length * 100
-  const door = s.painted === DOOR_PARTS ? 100 : 0
+  const action = s.taps === ACTION_TAPS ? 100 : 0
   const steady = s.mode === 'end' ? Math.max(0, 100 - s.stumbles * 20) : 0
-  return finds + door + s.solved * 100 + steady
+  const sparks = Math.floor((100 * s.sparks.filter(k => k.got).length) / s.sparks.length)
+  return finds + action + s.solved * 100 + (s.sparks.length ? sparks : steady)
 }
 
 /** Tempo der Welt: langsamer nach einem Stolperer und solange ein Hinweis steht. */
@@ -234,6 +229,7 @@ function moveHero(s: State, input: Input) {
 }
 
 function moveWorld(s: State) {
+  const { sections, chase } = s.chapter
   const before = s.dist
   const passed = (d: number) => before < d && s.dist >= d
   const v = velocity(s)
@@ -251,19 +247,21 @@ function moveWorld(s: State) {
 
   collect(s)
 
-  if (CHASE.some(passed)) {
-    s.chased = true
-    s.lead = 60
-    s.events.push('chase')
+  if (chase) {
+    if (chase.from.some(passed)) {
+      s.chased = true
+      s.lead = 60
+      s.events.push('chase')
+    }
+    if (passed(chase.until)) s.events.push('stuck')
+    s.lead = Math.min(100, s.lead + (s.dist > chase.until ? 0.3 : 0.05))
   }
-  if (passed(STUCK)) s.events.push('stuck')
-  s.lead = Math.min(100, s.lead + (s.dist > STUCK ? 0.3 : 0.05))
 
   if (!s.hurt && s.obstacles.some(o => hits(s, o))) {
     s.hurt = 75
     s.stumbles++
     s.events.push('stumble')
-    if (s.chased && s.dist < STUCK) s.lead -= STUMBLE_COST
+    if (chase && s.chased && s.dist < chase.until) s.lead -= STUMBLE_COST
     if (s.lead <= 0) {
       s.lead = 0
       s.events.push('caught')
@@ -271,12 +269,12 @@ function moveWorld(s: State) {
     }
   }
 
-  if (passed(DESERT)) ask(s, 0, DESERT)
-  else if (passed(SEA)) ask(s, 1, SEA)
-  else if (s.dist >= END) {
-    stop(s, END, 'end')
-    s.events.push('end')
-  }
+  const section = sections.findIndex(({ end }) => passed(end))
+  if (section < 0) return
+  const { end } = sections[section]
+  if (section < s.chapter.questions.length) return ask(s, section, end)
+  stop(s, end, 'end')
+  s.events.push('end')
 }
 
 function ask(s: State, question: number, dist: number) {
@@ -287,7 +285,13 @@ function ask(s: State, question: number, dist: number) {
 }
 
 function collect(s: State) {
-  FINDS.forEach((find, i) => {
+  for (const spark of s.sparks) {
+    const x = HERO_X + spark.at - s.dist
+    if (spark.got || x > s.x + 38 || x + 8 < s.x || s.y > spark.y + 8 || s.y + HERO_H < spark.y) continue
+    spark.got = true
+    s.events.push('spark')
+  }
+  s.chapter.finds.forEach((find, i) => {
     const x = HERO_X + find.at - s.dist
     if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || s.ducking || s.y > FIND_Y + FIND_SIZE) return
     s.found[i] = true
@@ -311,18 +315,20 @@ function stop(s: State, dist: number, mode: 'quiz' | 'end') {
 }
 
 function spawn(s: State) {
+  const { obstacles, sections, finds } = s.chapter
+  if (!obstacles) return
   const last = s.obstacles.at(-1)
   if (last && last.x + last.w + last.gap > W) return
   const arrival = s.dist + W - HERO_X // hier trifft das Hindernis auf Mose
-  const section = sectionAt(s.dist)
-  const sectionEnd = [DESERT, SEA, END][section]
+  const section = sections.findIndex(({ end }) => s.dist < end)
+  if (section < 0) return
   // Ruhe nach einem Kontrollpunkt und vor dem nächsten Abschnitt.
-  if (arrival < s.checkpoint.dist + 800 || arrival > sectionEnd - 420) return
+  if (arrival < s.checkpoint.dist + 800 || arrival > sections[section].end - 420) return
   // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
-  if (FINDS.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
+  if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
 
   // Zu Beginn nur Sprünge, geduckt wird erst nach der Eingewöhnung.
-  const kinds = KINDS[section].filter(k => k !== 'bird' || s.dist > 2500)
+  const kinds = obstacles[section].filter(k => k !== 'bird' || s.dist > 2500)
   const kind = kinds[Math.floor(random(s) * kinds.length)]
   const [w, h] = SIZE[kind]
   const flying = kind === 'bird' || kind === 'fish'

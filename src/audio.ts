@@ -2,11 +2,22 @@ import type { Event, State } from './game.ts'
 
 const D3 = 146.83
 /** Halbtonschritte über D: Bass und Melodie, je 16 Schritte. */
-const BASS = [0, , 0, , 7, , 0, , -2, , -2, , 5, , 1, ,]
-const TUNE = [
-  [12, , 13, 16, , 13, 12, , 10, , 12, , , , , ,],
-  [12, , 13, 16, , 17, 19, , 17, 16, 13, , 12, , , ,],
-]
+const MUSIC: Record<number, { bass: (number | undefined)[]; tune: (number | undefined)[][] }> = {
+  1: {
+    bass: [0, , , , 7, , , , 5, , , , 7, , , ,],
+    tune: [
+      [12, , 16, , 19, , 16, , 21, , 19, , 16, , , ,],
+      [12, , 14, , 16, , 19, , 17, , 16, , 14, , , ,],
+    ],
+  },
+  8: {
+    bass: [0, , 0, , 7, , 0, , -2, , -2, , 5, , 1, ,],
+    tune: [
+      [12, , 13, 16, , 13, 12, , 10, , 12, , , , , ,],
+      [12, , 13, 16, , 17, 19, , 17, 16, 13, , 12, , , ,],
+    ],
+  },
+}
 
 export function createAudio() {
   let context: AudioContext | undefined
@@ -47,7 +58,9 @@ export function createAudio() {
 
   const chord = (steps: number[], gap: number) => steps.forEach((n, i) => tone(D3 * 2 * 2 ** (n / 12), 0.35, 0.12, 'square', undefined, i * gap))
 
+  let sparks = 0
   const effects: Record<Event, () => void> = {
+    spark: () => tone(D3 * 4 * 2 ** ([0, 4, 7, 12, 16][sparks++ % 5] / 12), 0.12, 0.07),
     jump: () => tone(330, 0.12, 0.1, 'square', 620),
     stumble: () => tone(170, 0.25, 0.2, 'sawtooth', 60),
     caught: () => tone(220, 0.8, 0.2, 'sawtooth', 50),
@@ -78,13 +91,17 @@ export function createAudio() {
       muted = value
       if (context) master.gain.value = muted ? 0 : 0.6
     },
+    /** Ein neuer Lauf zählt seine Bilder wieder ab null. */
+    reset() {
+      nextNote = position = sparks = 0
+    },
     update(s: State) {
       for (const event of s.events) effects[event]()
       if (s.mode !== 'run' || s.frame < nextNote) return
       const i = position++ % 32
       nextNote = s.frame + Math.round(66 / s.speed)
-      const bass = BASS[i % 16]
-      const tune = TUNE[i >> 4][i % 16]
+      const bass = MUSIC[s.chapter.number].bass[i % 16]
+      const tune = MUSIC[s.chapter.number].tune[i >> 4][i % 16]
       if (bass !== undefined) tone((D3 / 2) * 2 ** (bass / 12), 0.16, 0.22, 'triangle')
       if (tune !== undefined) tone(D3 * 2 ** (tune / 12), 0.14, 0.05)
       if (s.chased && i % 4 !== 3) tone(90, 0.05, 0.25, 'triangle', 45)

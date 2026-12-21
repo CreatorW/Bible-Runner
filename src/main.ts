@@ -1,10 +1,15 @@
 import { createAudio } from './audio.ts'
-import { DESERT, DOOR_PARTS, END, H, MAX_SCORE, SEA, STUCK, W, answer, newGame, score, step, type State } from './game.ts'
+import type { Chapter } from './chapter.ts'
+import { creation } from './chapters/creation.ts'
+import { exodus } from './chapters/exodus.ts'
+import { ACTION_TAPS, H, MAX_SCORE, W, answer, newGame, score, step, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { loadSprites } from './sprites.ts'
-import { FINDS, INTRO, QUESTIONS, TREASURE } from './story.ts'
+
+const CHAPTERS = [creation, exodus]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+const heading = $('heading')
 const canvas = $<HTMLCanvasElement>('game')
 const story = $('story')
 const source = $('source')
@@ -18,62 +23,113 @@ const answers = [...choices.querySelectorAll('button')]
 const pauseButton = $<HTMLButtonElement>('pause')
 const soundButton = $<HTMLButtonElement>('sound')
 
-const draw = createRenderer(canvas, matchMedia('(prefers-reduced-motion: reduce)').matches)
+const menu = $('menu')
+const sprites = loadSprites()
+const { draw, drawHome } = createRenderer(canvas, sprites, matchMedia('(prefers-reduced-motion: reduce)').matches)
 const audio = createAudio()
 
-// Kleine Bilder oben für unterwegs, große mit Namen vor dem Start.
-const sprites = loadSprites()
-const icons = FINDS.map(find => {
-  const url = sprites[find.sprite].toDataURL()
-  const icon = new Image(24, 24)
-  const card = new Image(48, 48)
-  icon.src = card.src = url
-  icon.alt = find.name
-  card.alt = ''
-  $('finds').append(icon)
-  const item = document.createElement('li')
-  item.append(card, find.name)
-  cards.append(item)
-  return icon
-})
-
-const newSeed = () => Math.floor(Math.random() * 2 ** 31)
-let state = newGame(newSeed())
+let icons: HTMLImageElement[] = []
+let state: State
+let home = true
+let homeFrame = 0
 let paused = false
 let muted = false
 const input = { jump: false, duck: false }
 /** Ein kurzes Tippen kann zwischen zwei Bildern liegen und gilt darum für mindestens einen Schritt. */
 const tapped = { jump: false, duck: false }
 
+/** Lädt ein Kapitel: kleine Bilder oben für unterwegs, große mit Namen vor dem Start. */
+function play(chapter: Chapter, again = false) {
+  audio.unlock()
+  audio.reset()
+  state = newGame(chapter, Math.floor(Math.random() * 2 ** 31))
+  if (again) {
+    // Den Einstieg kennt man beim zweiten Lauf schon.
+    state.taps = ACTION_TAPS
+    state.mode = 'run'
+  }
+  home = false
+  setPaused(false)
+  setText(heading, `${chapter.number}. ${chapter.title}`)
+  canvas.ariaLabel = `Spielfeld: ${chapter.scene}`
+  chapter.sections.forEach(({ name }, i) => { parts[i].previousSibling!.textContent = name })
+  const cardList = chapter.finds.map(find => {
+    const card = new Image(48, 48)
+    card.src = sprites[find.sprite].toDataURL()
+    card.alt = ''
+    const item = document.createElement('li')
+    item.append(card, find.name)
+    return item
+  })
+  cards.replaceChildren(...cardList)
+  icons = chapter.finds.map(find => {
+    const icon = new Image(24, 24)
+    icon.src = sprites[find.sprite].toDataURL()
+    icon.alt = find.name
+    return icon
+  })
+  $('finds').replaceChildren(...icons)
+}
+
+function goHome() {
+  home = true
+  homeFrame = 0
+  setPaused(false)
+  setText(heading, 'Bible Runner')
+  canvas.ariaLabel = 'Bilder aus der Bibel'
+}
+
+const atResult = () => !home && state.mode === 'end' && state.page > state.chapter.treasure.length
+
+let shownMenu = ''
+/** Knöpfe unter dem Bild: Start, Pause oder Ergebnis. */
+function showMenu() {
+  const kind = home ? 'home' : atResult() ? 'result' : paused ? 'pause' : ''
+  if (kind === shownMenu) return
+  shownMenu = kind
+  const entries: [label: string, action: () => void][] = []
+  if (kind === 'home') {
+    entries.push(['Start', () => play(CHAPTERS[0])])
+    for (const chapter of CHAPTERS) entries.push([`Kapitel ${chapter.number}: ${chapter.title}`, () => play(chapter)])
+  } else if (kind) {
+    const next = CHAPTERS[CHAPTERS.indexOf(state.chapter) + 1]
+    if (kind === 'pause') entries.push(['Weiterlaufen', () => setPaused(false)])
+    else if (next) entries.push([`Weiter: ${next.title}`, () => play(next)])
+    if (kind === 'result') entries.push(['Noch einmal', () => play(state.chapter, true)])
+    entries.push(['Startbildschirm', goHome])
+  }
+  menu.replaceChildren(...entries.map(([label, action]) => {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.onclick = action
+    return button
+  }))
+}
+
 function telling(s: State): [text: string, source: string] {
+  const { intro, questions, treasure, finds, chase, goal } = s.chapter
+  const join = (source: string, hint: string) => (source ? `${source} · ${hint}` : hint)
   switch (s.mode) {
     case 'title': {
-      const { who, text, source, door } = INTRO[s.line]
-      const next = s.line === INTRO.length - 1 ? 'Tippe zum Loslaufen' : door ? `Tippe auf die Tür (${s.painted}/${DOOR_PARTS})` : `Tippe für weiter (${s.line + 1}/${INTRO.length})`
-      return [who ? `${who}: „${text}“` : text, source ? `${source} · ${next}` : next]
+      const { who, text, source, action } = intro[s.line]
+      const hint = action ? `${action} (${s.taps}/${ACTION_TAPS})` : s.line === intro.length - 1 ? 'Tippe zum Loslaufen' : `Tippe für weiter (${s.line + 1}/${intro.length})`
+      return [who ? `${who}: „${text}“` : text, join(source, hint)]
     }
-    case 'quiz': return [s.wrong ? QUESTIONS[s.question].no : QUESTIONS[s.question].text, '']
+    case 'quiz': return [s.wrong ? questions[s.question].no : questions[s.question].text, '']
     case 'parting': return [s.note!.text, s.note!.source]
-    case 'caught': return ['Die Streitwagen haben euch eingeholt. Weiter geht es am letzten Kontrollpunkt.', '']
+    case 'caught': return [chase!.caught, '']
     case 'end': {
-      if (s.page === 0) return ['Frei! Ihr seid sicher am anderen Ufer. Doch was glänzt da? Ein Schatz!', s.modeFrame > 180 ? '2. Mose 14,29 · Tippe, um die Truhe zu öffnen' : '2. Mose 14,29']
-      const treasure = TREASURE[s.page - 1]
-      if (treasure) return [treasure.text, `${treasure.source} · Tippe für weiter (${s.page}/${TREASURE.length})`]
+      if (s.page === 0) return [goal.text, s.modeFrame > 180 ? join(goal.source, 'Tippe, um die Truhe zu öffnen') : goal.source]
+      const page = treasure[s.page - 1]
+      if (page) return [page.text, join(page.source, `Tippe für weiter (${s.page}/${treasure.length})`)]
       const found = s.found.filter(Boolean).length
-      const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < FINDS.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alles gefunden!'
-      return [`${score(s)} von ${MAX_SCORE} Punkten. ${verdict}`, `Funde ${found}/${FINDS.length} · Fragen ${s.solved}/${QUESTIONS.length} · Gestolpert ${s.stumbles}-mal · Tippe für einen neuen Lauf`]
+      const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < finds.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alle Fundstücke!'
+      const last = s.sparks.length ? `Funken ${s.sparks.filter(k => k.got).length}/${s.sparks.length}` : `Gestolpert ${s.stumbles}-mal`
+      return [`${score(s)} von ${MAX_SCORE} Punkten. ${verdict}`, `Funde ${found}/${finds.length} · Fragen ${s.solved}/${questions.length} · ${last}`]
     }
   }
-  if (s.noteFrames > 0 && s.note) return [s.note.text, s.note.source]
-  if (s.dist >= STUCK) return ['Im Morgengrauen stoßen die Räder von den Wagen. Gleich seid ihr drüben!', '2. Mose 14,24–25']
-  if (s.dist >= SEA) return s.chased
-    ? ['Die Streitwagen folgen euch ins Meer.', '2. Mose 14,23']
-    : ['Auf trockenem Boden mitten durchs Meer. Die Wolke steht zwischen euch und dem Heer.', '2. Mose 14,19–22']
-  if (s.dist >= DESERT) return s.chased
-    ? ['Der Pharao bereut es und jagt euch nach. Wer stolpert, verliert Vorsprung!', '2. Mose 14,5–9']
-    : ['Eine Feuersäule leuchtet euch in der Nacht voran.', '2. Mose 13,21']
-  if (s.dist > 2500) return ['Hohe Vögel: ducken. Tiefe Vögel: springen.', '2. Mose 12,31–42']
-  return ['Passahnacht. Das Blut an den Türpfosten schützt Israels Häuser. Jetzt brecht ihr auf!', '2. Mose 12']
+  const line = s.noteFrames > 0 && s.note ? s.note : s.chapter.story.findLast(({ at }) => s.dist >= at)!
+  return [line.text, line.source]
 }
 
 function setText(element: HTMLElement, text: string) {
@@ -81,7 +137,8 @@ function setText(element: HTMLElement, text: string) {
 }
 
 function showStatus(s: State) {
-  const marks = [0, DESERT, SEA, END]
+  const { sections, intro, questions } = s.chapter
+  const marks = [0, ...sections.map(({ end }) => end)]
   parts.forEach((part, i) => {
     const done = Math.max(0, Math.min(1, (s.dist - marks[i]) / (marks[i + 1] - marks[i])))
     part.style.setProperty('--fill', `${done * 100}%`)
@@ -89,11 +146,10 @@ function showStatus(s: State) {
   })
   icons.forEach((icon, i) => icon.classList.toggle('found', s.found[i]))
   setText(points, `${score(s)} Punkte`)
-  cards.hidden = !(s.mode === 'title' && INTRO[s.line].finds)
+  cards.hidden = !(s.mode === 'title' && intro[s.line].finds)
   choices.hidden = s.mode !== 'quiz' || paused
-  document.body.classList.toggle('panel', !cards.hidden || !choices.hidden)
-  if (s.mode === 'quiz') answers.forEach((button, i) => setText(button, `${i + 1}. ${QUESTIONS[s.question].answers[i]}`))
-  progress.ariaValueNow = String(Math.floor((s.dist / END) * 100))
+  if (s.mode === 'quiz') answers.forEach((button, i) => setText(button, `${i + 1}. ${questions[s.question].answers[i]}`))
+  progress.ariaValueNow = String(Math.floor((s.dist / marks[3]) * 100))
   lead.style.visibility = s.chased ? 'visible' : 'hidden'
   lead.classList.toggle('low', s.lead <= 34)
   lead.querySelector('i')!.style.setProperty('--fill', `${s.lead}%`)
@@ -101,16 +157,8 @@ function showStatus(s: State) {
 
 function setPaused(value: boolean) {
   paused = value
-  input.jump = input.duck = false
+  input.jump = input.duck = tapped.jump = tapped.duck = false
   pauseButton.textContent = paused ? 'Weiter' : 'Pause'
-}
-
-function restart() {
-  if (state.mode !== 'end' || state.page <= TREASURE.length) return false
-  state = newGame(newSeed())
-  state.painted = DOOR_PARTS
-  state.mode = 'run' // Den Einstieg kennt man beim zweiten Lauf schon.
-  return true
 }
 
 function choose(choice: number) {
@@ -123,20 +171,22 @@ function choose(choice: number) {
 function press(action: 'jump' | 'duck') {
   audio.unlock()
   if (paused) return setPaused(false)
-  if (restart()) return
+  if (atResult()) return
   input[action] = tapped[action] = true
 }
 
 const KEYS: Record<string, 'jump' | 'duck'> = { Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', ArrowDown: 'duck', KeyS: 'duck' }
 addEventListener('keydown', e => {
   if (e.target instanceof HTMLButtonElement && (e.code === 'Space' || e.code === 'Enter')) return
-  if (e.code === 'KeyP' && !e.repeat) return setPaused(!paused)
+  if (e.code === 'KeyP' && !e.repeat && !home) return setPaused(!paused)
   if (e.code === 'KeyM' && !e.repeat) return soundButton.click()
-  if (state.mode === 'quiz' && !paused && (e.key === '1' || e.key === '2')) return choose(Number(e.key) - 1)
+  if (!home && state.mode === 'quiz' && !paused && (e.key === '1' || e.key === '2')) return choose(Number(e.key) - 1)
   const action = KEYS[e.code]
   if (!action) return
   e.preventDefault()
-  if (!e.repeat) press(action)
+  if (e.repeat) return
+  if (home) play(CHAPTERS[0])
+  else press(action)
 })
 addEventListener('keyup', e => {
   const action = KEYS[e.code]
@@ -146,7 +196,7 @@ addEventListener('keyup', e => {
 // Berühren: links ducken, rechts springen. Vor dem Lauf zählt jede Stelle als Springen.
 const touches = new Map<number, 'jump' | 'duck'>()
 addEventListener('pointerdown', e => {
-  if ((e.target as Element).closest('button')) return
+  if (home || (e.target as Element).closest('button')) return
   const action = state.mode === 'run' && e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 ? 'duck' : 'jump'
   touches.set(e.pointerId, action)
   press(action)
@@ -167,7 +217,7 @@ soundButton.onclick = () => {
   soundButton.textContent = muted ? 'Ton an' : 'Ton aus'
   soundButton.blur()
 }
-const pauseRun = () => { if (state.mode === 'run') setPaused(true) }
+const pauseRun = () => { if (!home && state.mode === 'run') setPaused(true) }
 addEventListener('blur', pauseRun)
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseRun() })
 
@@ -180,15 +230,21 @@ function loop(now: number) {
   last = now
   while (rest >= 1000 / 60) {
     rest -= 1000 / 60
-    if (paused) continue
+    if (home) homeFrame++
+    if (home || paused) continue
     step(state, { jump: input.jump || tapped.jump, duck: input.duck || tapped.duck })
     tapped.jump = tapped.duck = false
     audio.update(state)
   }
-  draw(state)
-  showStatus(state)
-  const [text, verse] = telling(state)
-  setText(story, paused ? 'Pause. Tippe zum Weiterlaufen.' : text)
+  if (!home) {
+    draw(state)
+    showStatus(state)
+  }
+  showMenu()
+  document.body.classList.toggle('home', home)
+  document.body.classList.toggle('panel', home || !cards.hidden || !choices.hidden || menu.childElementCount > 0)
+  const [text, verse] = home ? drawHome(homeFrame) : telling(state)
+  setText(story, paused ? 'Pause' : text)
   setText(source, paused ? '' : verse)
   requestAnimationFrame(loop)
 }
