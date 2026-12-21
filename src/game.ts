@@ -1,7 +1,7 @@
 // Spielregeln ohne Browser: ein Aufruf von step() ist 1/60 Sekunde.
 // Physik, Tempo und Abstände folgen dem Chrome-Dino-Spiel.
 
-import { INTRO } from './story.ts'
+import { FINDS, INTRO, QUESTIONS, TREASURE, type Line } from './story.ts'
 
 export const W = 600
 export const H = 150
@@ -32,6 +32,14 @@ const CHASE = [DESERT + 1500, SEA + 2500]
 export const SHORE_X = 230
 export const PART_FRAMES = 200
 
+/** Fundstücke schweben so hoch, dass man nur im Sprung herankommt. */
+export const FIND_Y = 58
+export const FIND_SIZE = 24
+const NOTE_FRAMES = 200
+/** Tippen am Türrahmen: linker Pfosten, rechter Pfosten, Schwelle. */
+export const DOOR_PARTS = 3
+export const MAX_SCORE = 1000
+
 export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
@@ -46,14 +54,25 @@ const KINDS: Kind[][] = [
 ]
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number }
-export type Mode = 'title' | 'run' | 'shore' | 'parting' | 'caught' | 'end'
-export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'shore' | 'part' | 'stuck' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'caught' | 'end'
+export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure'
 export type Input = { jump: boolean; duck: boolean }
 
 export type State = {
   mode: Mode
   /** Aktuelle Zeile des Einstiegsdialogs. */
   line: number
+  painted: number
+  found: boolean[]
+  question: number
+  wrong: boolean
+  /** Fragen, die im ersten Versuch richtig waren. */
+  solved: number
+  /** Hinweis nach Fundstück oder Antwort. Solange er steht, läuft alles langsamer. */
+  note: Line | null
+  noteFrames: number
+  /** Ende: 0 geschlossene Truhe, dann die Seiten des Schatzes, zuletzt das Ergebnis. */
+  page: number
   frame: number
   /** Frames seit dem letzten Moduswechsel. */
   modeFrame: number
@@ -82,7 +101,8 @@ export type State = {
 
 export function newGame(seed = 1): State {
   return {
-    mode: 'title', line: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
+    mode: 'title', line: 0, painted: 0, found: FINDS.map(() => false), question: 0, wrong: false, solved: 0,
+    note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false, ducking: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
     checkpoint: { dist: 0, speed: START_SPEED }, events: [], seed,
@@ -107,7 +127,7 @@ function setMode(s: State, mode: Mode) {
 function restart(s: State) {
   s.dist = s.checkpoint.dist
   s.speed = s.checkpoint.speed
-  Object.assign(s, { lead: 100, chased: false, y: BASE_Y, vy: 0, jumping: false, ducking: false, jumpBuffer: 0, hurt: 0 })
+  Object.assign(s, { lead: 100, chased: false, y: BASE_Y, vy: 0, jumping: false, ducking: false, jumpBuffer: 0, hurt: 0, noteFrames: 0 })
   s.obstacles = []
   s.trail = []
   setMode(s, 'run')
@@ -122,13 +142,15 @@ export function step(s: State, input: Input) {
 
   switch (s.mode) {
     case 'title':
-      if (pressed && ++s.line === INTRO.length) setMode(s, 'run')
-      return
-    case 'shore':
-      if (pressed && s.modeFrame > 40) {
-        setMode(s, 'parting')
-        s.events.push('part')
+      if (!pressed) return
+      if (INTRO[s.line].door) {
+        s.events.push('paint')
+        if (++s.painted < DOOR_PARTS) return
       }
+      if (s.line === INTRO.length - 1) setMode(s, 'run')
+      else s.line++
+      return
+    case 'quiz':
       return
     case 'parting':
       if (s.modeFrame >= PART_FRAMES) {
@@ -143,6 +165,10 @@ export function step(s: State, input: Input) {
       return
     case 'end':
       s.x = Math.min(s.x + 3, 480)
+      if (pressed && s.modeFrame > 180 && s.page <= TREASURE.length) {
+        s.page++
+        s.events.push(s.page > TREASURE.length ? 'end' : 'treasure')
+      }
       return
   }
 
@@ -151,6 +177,38 @@ export function step(s: State, input: Input) {
   moveHero(s, input)
   moveWorld(s)
 }
+
+export function answer(s: State, choice: number) {
+  // Wer noch mitten im Tippen ist, soll nicht aus Versehen antworten.
+  if (s.mode !== 'quiz' || s.modeFrame < 30) return
+  const { right, yes } = QUESTIONS[s.question]
+  if (choice !== right) {
+    s.wrong = true
+    s.events.push('wrong')
+    return
+  }
+  if (!s.wrong) s.solved++
+  s.wrong = false
+  s.note = yes
+  s.events.push('right')
+  if (s.question === 0) {
+    s.noteFrames = NOTE_FRAMES
+    setMode(s, 'run')
+  } else {
+    setMode(s, 'parting')
+    s.events.push('part')
+  }
+}
+
+export function score(s: State) {
+  const finds = s.found.filter(Boolean).length * 100
+  const door = s.painted === DOOR_PARTS ? 100 : 0
+  const steady = s.mode === 'end' ? Math.max(0, 100 - s.stumbles * 20) : 0
+  return finds + door + s.solved * 100 + steady
+}
+
+/** Tempo der Welt: langsamer nach einem Stolperer und solange ein Hinweis steht. */
+export const velocity = (s: State) => s.speed * (s.hurt > 45 || s.noteFrames > 0 ? 0.6 : 1)
 
 function moveHero(s: State, input: Input) {
   if (!s.jumping && s.jumpBuffer > 0) {
@@ -178,11 +236,11 @@ function moveHero(s: State, input: Input) {
 function moveWorld(s: State) {
   const before = s.dist
   const passed = (d: number) => before < d && s.dist >= d
-  // Kurz nach einem Stolperer läuft alles langsamer.
-  const v = s.speed * (s.hurt > 45 ? 0.6 : 1)
+  const v = velocity(s)
   s.dist += v
   s.speed = Math.min(MAX_SPEED, s.speed + ACCELERATION)
   if (s.hurt > 0) s.hurt--
+  if (s.noteFrames > 0) s.noteFrames--
 
   s.trail.push({ dist: s.dist, y: s.y, ducking: s.ducking })
   if (s.trail.length > 60) s.trail.shift()
@@ -191,10 +249,8 @@ function moveWorld(s: State) {
   s.obstacles = s.obstacles.filter(o => o.x + o.w > 0)
   spawn(s)
 
-  if (passed(DESERT)) {
-    s.checkpoint = { dist: DESERT, speed: s.speed }
-    s.events.push('checkpoint')
-  }
+  collect(s)
+
   if (CHASE.some(passed)) {
     s.chased = true
     s.lead = 60
@@ -215,12 +271,35 @@ function moveWorld(s: State) {
     }
   }
 
-  if (!s.seaOpen && s.dist >= SEA) stop(s, SEA, 'shore')
-  else if (s.dist >= END) stop(s, END, 'end')
+  if (passed(DESERT)) ask(s, 0, DESERT)
+  else if (passed(SEA)) ask(s, 1, SEA)
+  else if (s.dist >= END) {
+    stop(s, END, 'end')
+    s.events.push('end')
+  }
 }
 
-function stop(s: State, dist: number, mode: 'shore' | 'end') {
+function ask(s: State, question: number, dist: number) {
+  s.checkpoint = { dist, speed: s.speed }
+  s.question = question
+  stop(s, dist, 'quiz')
+  s.events.push('checkpoint')
+}
+
+function collect(s: State) {
+  FINDS.forEach((find, i) => {
+    const x = HERO_X + find.at - s.dist
+    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || s.ducking || s.y > FIND_Y + FIND_SIZE) return
+    s.found[i] = true
+    s.note = find
+    s.noteFrames = NOTE_FRAMES
+    s.events.push('find')
+  })
+}
+
+function stop(s: State, dist: number, mode: 'quiz' | 'end') {
   s.dist = dist
+  s.noteFrames = 0
   s.chased = false
   s.lead = 100
   s.hurt = 0
@@ -229,7 +308,6 @@ function stop(s: State, dist: number, mode: 'shore' | 'end') {
   s.vy = 0
   s.jumping = false
   setMode(s, mode)
-  s.events.push(mode)
 }
 
 function spawn(s: State) {
@@ -239,7 +317,9 @@ function spawn(s: State) {
   const section = sectionAt(s.dist)
   const sectionEnd = [DESERT, SEA, END][section]
   // Ruhe nach einem Kontrollpunkt und vor dem nächsten Abschnitt.
-  if (arrival < s.checkpoint.dist + 800 || arrival > sectionEnd - 250) return
+  if (arrival < s.checkpoint.dist + 800 || arrival > sectionEnd - 420) return
+  // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
+  if (FINDS.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
 
   // Zu Beginn nur Sprünge, geduckt wird erst nach der Eingewöhnung.
   const kinds = KINDS[section].filter(k => k !== 'bird' || s.dist > 2500)

@@ -303,6 +303,116 @@ k......wwwwwwwwww...kk.
 .....wwwwwwwwww......o.
 ........oooo...........
 .........oo............`,
+  bread: `
+............
+...uuuuuu...
+.uuccccccuu.
+uccckccccccu
+uccccccckccu
+uckccccccccu
+ucccccckcccu
+uccckccccctu
+.utccccccut.
+..ttttttt...
+............
+............`,
+  cup: `
+.wwwwwwwwww.
+.dwwwwwwwwd.
+.wddddddddd.
+.wwvwwwwwdd.
+..wvwwwwdd..
+..wwwwwwdd..
+...wwwwdd...
+.....wd.....
+.....wd.....
+.....wd.....
+...wwwwdd...
+..wwwwwwdd..`,
+  cloak: `
+...BB..BB...
+..BBByyBBB..
+.BBBByyBBBB.
+BBBBByyBBBBB
+BBxBByyBBxBB
+BB.BByyBB.BB
+...BByyBB...
+...BByyBB...
+..BBByyBBB..
+..BxByyBxB..
+..BxByyBxB..
+..yyyyyyyy..`,
+  chest: `
+............
+............
+.bbbbbbbbbb.
+bbbbbbbbbbbb
+byybbbbbbyyb
+hhhhhhhhhhhh
+byybbyybbyyb
+bbbbbyybbbbb
+bhbbbbbbbbhb
+bhbbbbbbbbhb
+bbbbbbbbbbbb
+hhhhhhhhhhhh`,
+  lamb: `
+............
+.......www..
+.......wwkk.
+..wwwwwwkkkk
+.wwwwwwwwkk.
+wwwdwwwwww..
+wwwwwwdwww..
+wwdwwwwwww..
+.wwwwwwwww..
+..kk...kk...
+..kk...kk...
+............`,
+  drum: `
+....yyyy....
+..rrccccrr..
+.rccccccccr.
+.yccccccccy.
+rccccccccccr
+rccccccccccr
+rccccccccccr
+.yccccccccy.
+.rccccccccr.
+..rrccccrr..
+....yyyy....
+............`,
+  treasure: `
+....................
+....................
+....................
+...bbbbbbbbbbbbbb...
+..bbbbbbbbbbbbbbbb..
+.yyybbbbbbbbbbbbyyy.
+.yyybbbbbbbbbbbbyyy.
+.yyyyyyyyyyyyyyyyyy.
+.hhhhhhhhhhhhhhhhhh.
+.yyybbbbyyyybbbbyyy.
+.yyybbbbykkybbbbyyy.
+.yyybbbbyyyybbbbyyy.
+.yyybbbbbbbbbbbbyyy.
+.yyyyyyyyyyyyyyyyyy.
+.hhhhhhhhhhhhhhhhhh.`,
+  treasureOpen: `
+..hhhhhhhhhhhhhhhh..
+.yyyhhhhhhhhhhhhyyy.
+.yyyhhhhhhhhhhhhyyy.
+.yyyhhhhhhhhhhhhyyy.
+.yyyyyyyyyyyyyyyyyy.
+..cccccccccccccccc..
+..cwcwcwcwcwcwcwcc..
+.yyyyyyyyyyyyyyyyyy.
+.hhhhhhhhhhhhhhhhhh.
+.yyybbbbyyyybbbbyyy.
+.yyybbbbykkybbbbyyy.
+.yyybbbbyyyybbbbyyy.
+.yyybbbbbbbbbbbbyyy.
+.yyyyyyyyyyyyyyyyyy.
+.hhhhhhhhhhhhhhhhhh.`,
 }
 
 export type Name = keyof typeof ART | `${'man' | 'woman'}${'' | 'Duck'}${'A' | 'B'}` | 'heroRaised'

@@ -1,5 +1,5 @@
-import { DESERT, END, GROUND, H, PART_FRAMES, SEA, SHORE_X, STUCK, W, follower, type State } from './game.ts'
-import { INTRO } from './story.ts'
+import { DESERT, DOOR_PARTS, END, FIND_Y, GROUND, H, HERO_X, PART_FRAMES, SEA, SHORE_X, STUCK, W, follower, type State } from './game.ts'
+import { FINDS, INTRO, TREASURE } from './story.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
 const HORIZON = 124
@@ -162,7 +162,7 @@ export function createRenderer(canvas: HTMLCanvasElement, calm: boolean) {
 
   function pillarOfFire(s: State) {
     // Voran in der Wüste (2Mo 13,21), dann zwischen Volk und Heer (14,19-20)
-    let x = 540 + Math.max(0, DESERT + 600 - s.dist) * 0.5
+    let x = 540 + Math.max(0, DESERT - s.dist) * 0.5
     if (s.mode === 'parting') x = 540 - clamp(s.modeFrame / 60) * 520
     else if (s.seaOpen) x = 20 - Math.max(0, s.dist - SEA - 1700) * 0.2
     if (x > W + 30 || x < -60) return
@@ -205,6 +205,51 @@ export function createRenderer(canvas: HTMLCanvasElement, calm: boolean) {
     }
   }
 
+  /** Das Haus im Vordergrund: Hier streicht der Spieler den Türrahmen. */
+  function house(s: State) {
+    const x = 270 - s.dist
+    if (x < -200) return
+    box('#a8705c', x, 34, 180, 100)
+    box('#c98d70', x, 34, 180, 6)
+    box('#7d4f50', x + 156, 40, 24, 94)
+    box('#ffcf6b', x + 114, 60, 22, 22)
+    box('#7d4f50', x + 124, 60, 2, 22)
+    box('#2d1c33', x + 40, 60, 40, 74)
+    const next = s.mode === 'title' && INTRO[s.line].door && (calm || s.frame % 40 < 24)
+    const frame = [[32, 60, 8, 74], [80, 60, 8, 74], [32, 52, 56, 8]]
+    frame.forEach(([dx, y, w, h], i) => {
+      box(i < s.painted ? '#c22f38' : next && i === s.painted ? '#ffe08a' : '#8d5a34', x + dx, y, w, h)
+    })
+    if (s.painted === DOOR_PARTS) box('#e0525a', x + 36, 54, 20, 2)
+  }
+
+  function finds(s: State) {
+    FINDS.forEach((find, i) => {
+      const x = HERO_X + find.at - s.dist
+      if (s.found[i] || x < -30 || x > W) return
+      const y = FIND_Y + (calm ? 0 : Math.round(Math.sin(s.frame * 0.08)) * 2)
+      g.globalAlpha = 0.3
+      box('#ffe08a', x - 6, y - 2, 36, 28)
+      box('#ffe08a', x - 2, y - 6, 32, 36)
+      g.globalAlpha = 1
+      sprite(find.sprite, x, y)
+    })
+  }
+
+  /** Schatztruhe am Ziel. Daraus steigt erst das Lamm, dann das Kreuz auf. */
+  function treasure(s: State) {
+    if (s.mode !== 'end') return
+    sprite(s.page ? 'treasureOpen' : 'treasure', 544, GROUND - 30)
+    if (!s.page) return
+    g.globalAlpha = 0.35
+    box('#fff3d0', 548, 0, 32, 114)
+    box('#fff3d0', 540, 0, 48, 90)
+    g.globalAlpha = 1
+    if (s.page < TREASURE.length) return sprite('lamb', 552, 66)
+    box('#8d5a34', 560, 44, 8, 54)
+    box('#8d5a34', 546, 58, 36, 8)
+  }
+
   /** Sprechblase über der Person, die im Einstieg gerade redet. */
   function speech(s: State) {
     const who = s.mode === 'title' && INTRO[s.line].who
@@ -219,6 +264,7 @@ export function createRenderer(canvas: HTMLCanvasElement, calm: boolean) {
     const dawn = Math.round(clamp((s.dist - STUCK) / (END - STUCK)) * 10) / 10
     sky(s, dawn)
     land(s, dawn)
+    house(s)
     sea(s, dawn)
     pillarOfFire(s)
     for (const o of s.obstacles) {
@@ -228,6 +274,8 @@ export function createRenderer(canvas: HTMLCanvasElement, calm: boolean) {
         sprite('jar', o.x + 18, o.y)
       } else sprite(o.kind === 'bird' ? `bird${flap}` : o.kind, o.x, o.y)
     }
+    finds(s)
+    treasure(s)
     if (s.chased) sprite(Math.floor(s.frame / 5) % 2 && s.mode === 'run' ? 'chariotA' : 'chariotB', 8 - s.lead, GROUND - 44)
     people(s)
     seaFront(s)

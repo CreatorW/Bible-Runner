@@ -1,7 +1,8 @@
 import { createAudio } from './audio.ts'
-import { DESERT, END, H, SEA, STUCK, W, newGame, step, type State } from './game.ts'
+import { DESERT, DOOR_PARTS, END, H, MAX_SCORE, SEA, STUCK, W, answer, newGame, score, step, type State } from './game.ts'
 import { createRenderer } from './render.ts'
-import { INTRO } from './story.ts'
+import { loadSprites } from './sprites.ts'
+import { FINDS, INTRO, QUESTIONS, TREASURE } from './story.ts'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const canvas = $<HTMLCanvasElement>('game')
@@ -10,11 +11,32 @@ const source = $('source')
 const progress = $('progress')
 const parts = progress.querySelectorAll('i')
 const lead = $('lead')
+const points = $('points')
+const cards = $('cards')
+const choices = $('choices')
+const answers = [...choices.querySelectorAll('button')]
 const pauseButton = $<HTMLButtonElement>('pause')
 const soundButton = $<HTMLButtonElement>('sound')
 
 const draw = createRenderer(canvas, matchMedia('(prefers-reduced-motion: reduce)').matches)
 const audio = createAudio()
+
+// Kleine Bilder oben für unterwegs, große mit Namen vor dem Start.
+const sprites = loadSprites()
+const icons = FINDS.map(find => {
+  const url = sprites[find.sprite].toDataURL()
+  const icon = new Image(24, 24)
+  const card = new Image(48, 48)
+  icon.src = card.src = url
+  icon.alt = find.name
+  card.alt = ''
+  $('finds').append(icon)
+  const item = document.createElement('li')
+  item.append(card, find.name)
+  cards.append(item)
+  return icon
+})
+
 const newSeed = () => Math.floor(Math.random() * 2 ** 31)
 let state = newGame(newSeed())
 let paused = false
@@ -26,15 +48,23 @@ const tapped = { jump: false, duck: false }
 function telling(s: State): [text: string, source: string] {
   switch (s.mode) {
     case 'title': {
-      const { who, text, source } = INTRO[s.line]
-      const next = s.line === INTRO.length - 1 ? 'Tippe zum Loslaufen' : `Tippe für weiter (${s.line + 1}/${INTRO.length})`
+      const { who, text, source, door } = INTRO[s.line]
+      const next = s.line === INTRO.length - 1 ? 'Tippe zum Loslaufen' : door ? `Tippe auf die Tür (${s.painted}/${DOOR_PARTS})` : `Tippe für weiter (${s.line + 1}/${INTRO.length})`
       return [who ? `${who}: „${text}“` : text, source ? `${source} · ${next}` : next]
     }
-    case 'shore': return ['Vor euch das Meer, hinter euch das Heer. „Fürchtet euch nicht, stehet fest.“ Springen hebt den Stab.', '2. Mose 14,10–16']
-    case 'parting': return ['Der HERR treibt das Meer durch einen starken Ostwind zurück.', '2. Mose 14,21']
+    case 'quiz': return [s.wrong ? QUESTIONS[s.question].no : QUESTIONS[s.question].text, '']
+    case 'parting': return [s.note!.text, s.note!.source]
     case 'caught': return ['Die Streitwagen haben euch eingeholt. Weiter geht es am letzten Kontrollpunkt.', '']
-    case 'end': return [`Frei! „Das Wasser war ihnen für Mauern zur Rechten und zur Linken.“ ${s.stumbles === 0 ? 'Du bist nie gestolpert.' : `Gestolpert: ${s.stumbles}-mal.`}`, '2. Mose 14,29']
+    case 'end': {
+      if (s.page === 0) return ['Frei! Ihr seid sicher am anderen Ufer. Doch was glänzt da? Ein Schatz!', s.modeFrame > 180 ? '2. Mose 14,29 · Tippe, um die Truhe zu öffnen' : '2. Mose 14,29']
+      const treasure = TREASURE[s.page - 1]
+      if (treasure) return [treasure.text, `${treasure.source} · Tippe für weiter (${s.page}/${TREASURE.length})`]
+      const found = s.found.filter(Boolean).length
+      const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < FINDS.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alles gefunden!'
+      return [`${score(s)} von ${MAX_SCORE} Punkten. ${verdict}`, `Funde ${found}/${FINDS.length} · Fragen ${s.solved}/${QUESTIONS.length} · Gestolpert ${s.stumbles}-mal · Tippe für einen neuen Lauf`]
+    }
   }
+  if (s.noteFrames > 0 && s.note) return [s.note.text, s.note.source]
   if (s.dist >= STUCK) return ['Im Morgengrauen stoßen die Räder von den Wagen. Gleich seid ihr drüben!', '2. Mose 14,24–25']
   if (s.dist >= SEA) return s.chased
     ? ['Die Streitwagen folgen euch ins Meer.', '2. Mose 14,23']
@@ -57,6 +87,12 @@ function showStatus(s: State) {
     part.style.setProperty('--fill', `${done * 100}%`)
     part.parentElement!.classList.toggle('here', s.dist >= marks[i])
   })
+  icons.forEach((icon, i) => icon.classList.toggle('found', s.found[i]))
+  setText(points, `${score(s)} Punkte`)
+  cards.hidden = !(s.mode === 'title' && INTRO[s.line].finds)
+  choices.hidden = s.mode !== 'quiz' || paused
+  document.body.classList.toggle('panel', !cards.hidden || !choices.hidden)
+  if (s.mode === 'quiz') answers.forEach((button, i) => setText(button, `${i + 1}. ${QUESTIONS[s.question].answers[i]}`))
   progress.ariaValueNow = String(Math.floor((s.dist / END) * 100))
   lead.style.visibility = s.chased ? 'visible' : 'hidden'
   lead.classList.toggle('low', s.lead <= 34)
@@ -70,10 +106,18 @@ function setPaused(value: boolean) {
 }
 
 function restart() {
-  if (state.mode !== 'end' || state.modeFrame < 180) return false
+  if (state.mode !== 'end' || state.page <= TREASURE.length) return false
   state = newGame(newSeed())
+  state.painted = DOOR_PARTS
   state.mode = 'run' // Den Einstieg kennt man beim zweiten Lauf schon.
   return true
+}
+
+function choose(choice: number) {
+  audio.unlock()
+  answer(state, choice)
+  audio.update(state)
+  state.events = []
 }
 
 function press(action: 'jump' | 'duck') {
@@ -88,6 +132,7 @@ addEventListener('keydown', e => {
   if (e.target instanceof HTMLButtonElement && (e.code === 'Space' || e.code === 'Enter')) return
   if (e.code === 'KeyP' && !e.repeat) return setPaused(!paused)
   if (e.code === 'KeyM' && !e.repeat) return soundButton.click()
+  if (state.mode === 'quiz' && !paused && (e.key === '1' || e.key === '2')) return choose(Number(e.key) - 1)
   const action = KEYS[e.code]
   if (!action) return
   e.preventDefault()
@@ -114,6 +159,7 @@ for (const type of ['pointerup', 'pointercancel'] as const) {
   })
 }
 
+answers.forEach((button, i) => { button.onclick = () => { choose(i); button.blur() } })
 pauseButton.onclick = () => { setPaused(!paused); pauseButton.blur() }
 soundButton.onclick = () => {
   muted = !muted
@@ -142,8 +188,7 @@ function loop(now: number) {
   draw(state)
   showStatus(state)
   const [text, verse] = telling(state)
-  const again = state.mode === 'end' && state.modeFrame >= 180 ? ' Tippe für einen neuen Lauf.' : ''
-  setText(story, paused ? 'Pause. Tippe zum Weiterlaufen.' : text + again)
+  setText(story, paused ? 'Pause. Tippe zum Weiterlaufen.' : text)
   setText(source, paused ? '' : verse)
   requestAnimationFrame(loop)
 }
