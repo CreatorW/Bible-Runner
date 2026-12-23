@@ -1,6 +1,7 @@
 import { DAY, HUMANS } from '../chapters/creation.ts'
-import { W, follower, type State } from '../game.ts'
+import { W, type State } from '../game.ts'
 import { BLUE, HORIZON, NIGHT, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
+import { spark } from './spark.ts'
 
 const DARK: RGB[] = [[10, 8, 24], [12, 10, 28], [16, 13, 34], [20, 17, 42]]
 const PALE: RGB[] = [[150, 146, 162], [182, 176, 184], [212, 204, 200], [238, 230, 210]]
@@ -10,7 +11,8 @@ const SHORE = DAY * 2 + 450
 const LAKE = [DAY * 4 + 500, DAY * 5 - 100]
 const ANIMALS = ['lamb', 'elephant', 'lion', 'lamb', 'lion', 'elephant', 'lamb'] as const
 
-export function creationScene({ g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree, sprite }: Painter): Scene {
+export function creationScene(painter: Painter): Scene {
+  const { g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree, sprite } = painter
   /** 0 bis 1: Wie weit ist das Werk dieses Tages schon zu sehen? */
   const shown = (s: State, day: number) => clamp((s.dist - (day - 1) * DAY - 120) / 480)
   /** Eine Nacht an Tag 4, damit Mond und Sterne zu sehen sind. */
@@ -96,21 +98,6 @@ export function creationScene({ g, calm, view, box, bands, stars, moon, ground, 
     for (let i = 0; i < 7; i++) box(i & 1 ? '#f2708a' : '#ffd257', x - 6 + i * 11, 112 + (i % 3) * 8, 4, 4)
   }
 
-  function spark(s: State) {
-    const glow = 0.3 + s.taps * 0.7 / 3
-    const y = s.y + 20 + (calm || s.jumping ? 0 : Math.round(Math.sin(s.frame * 0.12)) * 2)
-    if (s.mode === 'run') [16, 30, 42].forEach((behind, i) => {
-      box(i ? '#f2a24a' : '#ffd257', s.x + 14 - behind, follower(s, behind) + 29, 8 - i * 2, 8 - i * 2)
-    })
-    g.globalAlpha = glow * 0.22
-    box('#fff0b0', s.x - 14, y - 14, 52, 52)
-    box('#fff0b0', s.x - 6, y - 22, 36, 68)
-    box('#fff0b0', s.x - 22, y - 6, 68, 36)
-    g.globalAlpha = glow
-    sprite('spark', s.x, y)
-    g.globalAlpha = 1
-  }
-
   return {
     back(s) {
       sky(s)
@@ -128,6 +115,6 @@ export function creationScene({ g, calm, view, box, bands, stars, moon, ground, 
       box('#181436', 0, view.top, W, view.bottom - view.top)
       g.globalAlpha = 1
     },
-    front: spark,
+    front: spark(painter, ['#ffd257', '#f2a24a', '#f2a24a']),
   }
 }

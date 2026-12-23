@@ -23,10 +23,11 @@ import { cross } from '../src/chapters/cross.ts'
 import { easter } from '../src/chapters/easter.ts'
 import { pentecost } from '../src/chapters/pentecost.ts'
 import { paul } from '../src/chapters/paul.ts'
+import { newCreation } from '../src/chapters/newCreation.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, pentecost, paul, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, pentecost, paul, newCreation, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -144,7 +145,7 @@ for (const chapter of CHAPTERS) {
       while (idle.trick >= 0 && idle.mode === 'run') step(idle, WAIT)
       assert.equal(idle.mode, 'retry', `Stelle ${s.trick}: geht auch ohne Springen`)
     }
-    assert.deepEqual(reached, [0, 1, 2])
+    assert.deepEqual(reached, chapter === newCreation ? [] : [0, 1, 2])
   })
 }
 
@@ -397,6 +398,15 @@ test('an Pfingsten wird jedes Wort lesbar, in das man springt', () => {
   const [first, second] = pentecost.words!
   while (s.dist < second.at + 100) step(s, { jump: s.dist > first.at - 120 && s.dist < first.at })
   assert.deepEqual(s.sparks.slice(0, 2).map(k => k.got), [true, false])
+})
+
+test('in der neuen Schöpfung gibt es keine Hindernisse', () => {
+  const s = Object.assign(newGame(newCreation), { mode: 'run' })
+  while (s.mode !== 'end') {
+    step(s, WAIT)
+    if (s.mode === 'quiz') answer(s, newCreation.questions[s.question].right)
+    assert.equal(s.obstacles.length + s.pits.length + s.stumbles, 0)
+  }
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

@@ -8,7 +8,7 @@ export const H = 150
 export const GROUND = 140
 export const HERO_X = 150
 export const HERO_H = 48
-const BASE_Y = GROUND - HERO_H
+export const BASE_Y = GROUND - HERO_H
 
 const GRAVITY = 0.6
 const JUMP = -10

@@ -2105,6 +2105,32 @@ dd...dD...dD
 .dd..dD..dD.
 ..dddddddD..
 ....dDDD....`,
+  tear: `
+.....vv.....
+.....vv.....
+....vvvv....
+....vwvv....
+...vvwvvv...
+..vvwvvvvv..
+..vwvvvvvv..
+.vvwvvvvvVv.
+.vvvvvvvVVv.
+..vvvvVVVv..
+...vvVVVv...
+....vvvv....`,
+  pearl: `
+....dddd....
+..ddwwwwdd..
+.dwwwwwwwwd.
+.dwwwwwwwcd.
+dwwwwwwwwccd
+dwwwwwwwwccd
+dwwwwwwwcccd
+dwwwwwwccccd
+.dwwwwccccd.
+.dcccccccCd.
+..ddcccCdd..
+....dddd....`,
   iconPause: `
 ..........
 .ccc..ccc.
