@@ -1,20 +1,21 @@
 import { creation } from '../chapters/creation.ts'
 import { exodus } from '../chapters/exodus.ts'
-import { ACTION_TAPS, GROUND, H, W, newGame, type State } from '../game.ts'
+import { fall } from '../chapters/fall.ts'
+import { H, W, newGame, type State } from '../game.ts'
 import { DAWN, HORIZON, NIGHT, hash, mix, type Painter } from '../paint.ts'
 
-const SHOW = 300
-
-/** Bilderreigen auf dem Startbildschirm. Liefert zu jedem Bild den Text. */
+/** Startbild: sechs hochkante Szenen nebeneinander, auf hohen Bildschirmen in zwei Reihen. */
 export function homeScene(painter: Painter, draw: (s: State) => void) {
-  const { g, calm, box, bands, stars, ground, sprite } = painter
-  const garden = { ...newGame(creation), mode: 'run' as const, taps: ACTION_TAPS, sparks: [], found: creation.finds.map(() => true) }
-  const sea = { ...newGame(exodus), mode: 'run' as const, seaOpen: true, chased: true, lead: 25, found: exodus.finds.map(() => true) }
+  const { g, calm, view, box, bands, stars, ground, sprite } = painter
+  // Ohne Hauptfigur (x außerhalb): Hier zählt nur das Bild.
+  const garden = { ...newGame({ ...creation, finds: [] }), mode: 'run' as const, sparks: [], x: -300, dist: 17950 }
+  const tree = { ...newGame(fall), x: -300 }
+  const sea = { ...newGame({ ...exodus, finds: [] }), mode: 'run' as const, seaOpen: true }
 
   function waves(frame: number, top: number, color: string) {
     for (let i = 0; i <= W / 16; i++) {
       const y = top + Math.round(Math.sin(i * 0.8 + (calm ? 0 : frame * 0.05)) * 2) * 2
-      box(color, i * 16, y, 16, H - y)
+      box(color, i * 16, y, 16, view.bottom - y)
       box('#d9f1f2', i * 16, y, 16, 2)
     }
   }
@@ -106,23 +107,48 @@ export function homeScene(painter: Painter, draw: (s: State) => void) {
     for (let i = 0; i < 14; i++) box(['#f2708a', '#ffffff', '#ffd257'][i % 3], hash(i + 1) * 380, HORIZON + 6 + hash(i + 30) * 16, 4, 4)
   }
 
-  const scenes: [text: string, source: string, paint: (frame: number) => void][] = [
-    ['Gott erschafft die Welt.', '1. Mose 1–2', frame => draw({ ...garden, frame, dist: 17950 + frame })],
-    ['Gott rettet Noah und schenkt den Regenbogen.', '1. Mose 6–9', noah],
-    ['Gott befreit sein Volk und teilt das Meer.', '2. Mose 14', frame => draw({ ...sea, frame, dist: 24000 + frame * 4 })],
-    ['Jesus wird geboren.', 'Lukas 2', birth],
-    ['Jesus lebt!', 'Johannes 20', easter],
+  /** `x` ist die Mitte des Ausschnitts. */
+  const scenes: { x: number; paint: (frame: number) => void }[] = [
+    { x: 182, paint: frame => draw({ ...garden, frame }) },
+    { x: 348, paint: frame => draw({ ...tree, frame }) },
+    { x: 350, paint: noah },
+    { x: 132, paint: frame => draw({ ...sea, frame, dist: 22000 + ((calm ? 0 : frame * 4) % 2400) }) },
+    { x: 330, paint: birth },
+    { x: 440, paint: easter },
   ]
 
-  return (frame: number): [text: string, source: string] => {
-    const [text, source, paint] = scenes[Math.floor(frame / SHOW) % scenes.length]
-    const local = frame % SHOW
-    paint(local)
-    // Kurz über Schwarz blenden
-    const cover = Math.max(1 - local / 20, 1 - (SHOW - local) / 20, 0)
-    g.globalAlpha = cover
-    box('#181436', 0, 0, W, GROUND + 10)
+  return (frame: number) => {
+    const { top, bottom } = view
+    const rows = bottom - top > W ? 2 : 1
+    const columns = scenes.length / rows
+    const w = W / columns
+    const h = (bottom - top) / rows
+    const zoom = Math.max(1, w / 125)
+    box('#fff3d0', 0, top, W, bottom - top)
+    scenes.forEach(({ x, paint }, i) => {
+      const column = i % columns
+      const left = column * w
+      const y0 = top + Math.floor(i / columns) * h
+      g.save()
+      // Schräger Schnitt in Pixelstufen
+      g.beginPath()
+      for (let y = 0; y < h; y += 8) {
+        const shift = Math.round((0.5 - y / h) * 14) * 2
+        const from = column ? left + shift + 2 : 0
+        const to = column < columns - 1 ? left + w + shift - 2 : W
+        g.rect(from, y0 + y, to - from, Math.min(8, h - (i + columns < scenes.length ? 4 : 0) - y))
+      }
+      g.clip()
+      view.top = -Math.round((h / zoom - H) * 0.5)
+      view.bottom = view.top + Math.ceil(h / zoom)
+      g.translate(Math.round(left + w / 2 - x * zoom), Math.round(y0 - view.top * zoom))
+      g.scale(zoom, zoom)
+      paint(frame)
+      g.restore()
+    })
+    Object.assign(view, { top, bottom })
+    g.globalAlpha = 0.15
+    box('#181436', 0, top, W, bottom - top)
     g.globalAlpha = 1
-    return [text, source]
   }
 }

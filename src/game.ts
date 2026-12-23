@@ -9,7 +9,6 @@ export const GROUND = 140
 export const HERO_X = 150
 export const HERO_H = 48
 const BASE_Y = GROUND - HERO_H
-const DUCK_H = 26
 
 const GRAVITY = 0.6
 const JUMP = -10
@@ -32,21 +31,21 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
-  vine: [30, 106], thornVine: [30, 106], thistle: [28, 34], thorns: [30, 48],
+  vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
 }
-/** Ranken hängen vom oberen Rand herab, darunter kann man sich nur ducken. */
-const HANGING: Kind[] = ['vine', 'thornVine']
+/** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
+export const HANGING: Kind[] = ['vine', 'thornVine', 'banner']
 
-export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'caught' | 'end'
+export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number }
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'caught' | 'retry' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
-export type Input = { jump: boolean; duck: boolean }
+export type Input = { jump: boolean }
 
 export type Spark = { at: number; y: number; got: boolean }
 
@@ -80,15 +79,18 @@ export type State = {
   y: number
   vy: number
   jumping: boolean
-  ducking: boolean
   jumpHeld: boolean
   jumpBuffer: number
   hurt: number
   stumbles: number
   obstacles: Obstacle[]
-  /** Moses Haltung je zurückgelegter Strecke: Das Volk springt und duckt sich an derselben Stelle. */
-  trail: { dist: number; y: number; ducking: boolean }[]
-  checkpoint: { dist: number; speed: number }
+  pits: { x: number; w: number }[]
+  /** Laufende knifflige Stelle, sonst -1. */
+  trick: number
+  trickEnd: number
+  /** Moses Haltung je zurückgelegter Strecke: Wer folgt, springt an derselben Stelle. */
+  trail: { dist: number; y: number }[]
+  checkpoint: { dist: number; speed: number; chased: boolean; trick: number }
   events: Event[]
   seed: number
 }
@@ -98,9 +100,9 @@ export function newGame(chapter: Chapter, seed = 1): State {
     chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow),
     mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
-    chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false, ducking: false,
+    chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
-    checkpoint: { dist: 0, speed: START_SPEED }, events: [], seed,
+    pits: [], trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: START_SPEED, chased: false, trick: -1 }, events: [], seed,
   }
 }
 
@@ -121,11 +123,13 @@ function setMode(s: State, mode: Mode) {
 }
 
 function restart(s: State) {
-  s.dist = s.checkpoint.dist
-  s.speed = s.checkpoint.speed
-  Object.assign(s, { lead: 100, chased: false, y: BASE_Y, vy: 0, jumping: false, ducking: false, jumpBuffer: 0, hurt: 0, noteFrames: 0 })
+  const { dist, speed, chased, trick } = s.checkpoint
+  Object.assign(s, { dist, speed, chased, lead: chased ? 60 : 100, y: BASE_Y, vy: 0, jumping: false, jumpBuffer: 0, hurt: 0, noteFrames: 0 })
   s.obstacles = []
+  s.pits = []
   s.trail = []
+  s.trick = -1
+  if (trick >= 0) startTrick(s, trick)
   setMode(s, 'run')
 }
 
@@ -152,13 +156,18 @@ export function step(s: State, input: Input) {
     case 'parting':
       if (s.modeFrame >= PART_FRAMES) {
         s.seaOpen = true
-        s.checkpoint = { dist: s.dist, speed: s.speed }
+        s.checkpoint = { dist: s.dist, speed: s.speed, chased: false, trick: -1 }
         s.trail = []
         setMode(s, 'run')
       }
       return
     case 'caught':
       if (s.modeFrame > 150 || (pressed && s.modeFrame > 40)) restart(s)
+      return
+    case 'retry':
+      // Wer in eine Spalte tritt, versinkt darin.
+      if (s.pits.some(p => overPit(s, p))) s.y += 4
+      if (s.modeFrame > 50) restart(s)
       return
     case 'end':
       s.x = Math.min(s.x + 3, 480)
@@ -215,12 +224,9 @@ function moveHero(s: State, input: Input) {
     s.vy = JUMP - s.speed / 10
     s.events.push('jump')
   }
-  s.ducking = input.duck && !s.jumping
   if (!s.jumping) return
 
-  // Ducken in der Luft lässt schneller fallen, wie im Original.
-  if (input.duck && s.vy < 1) s.vy = 1
-  s.y += s.vy * (input.duck ? 3 : 1)
+  s.y += s.vy
   s.vy += GRAVITY
   const rise = BASE_Y - s.y
   if (s.vy < DROP && (rise > RISE_MAX || (rise > RISE_MIN && !input.jump))) s.vy = DROP
@@ -241,13 +247,26 @@ function moveWorld(s: State) {
   if (s.hurt > 0) s.hurt--
   if (s.noteFrames > 0) s.noteFrames--
 
-  s.trail.push({ dist: s.dist, y: s.y, ducking: s.ducking })
+  s.trail.push({ dist: s.dist, y: s.y })
   if (s.trail.length > 60) s.trail.shift()
 
-  for (const o of s.obstacles) o.x -= v
+  for (const o of s.obstacles) {
+    o.x -= v + (o.roll ?? 0)
+    if (o.hop !== undefined) o.y = hopY(s, o)
+  }
+  for (const p of s.pits) p.x -= v
   s.obstacles = s.obstacles.filter(o => o.x + o.w > 0)
+  s.pits = s.pits.filter(p => p.x + p.w > 0)
+  const trick = s.chapter.tricks.findIndex(({ at }) => passed(at))
+  if (trick >= 0) {
+    s.checkpoint = { dist: s.dist, speed: s.speed, chased: s.chased, trick }
+    startTrick(s, trick)
+    s.events.push('checkpoint')
+  } else if (s.trick >= 0 && s.dist > s.trickEnd) {
+    s.trick = -1
+    s.events.push('right')
+  }
   spawn(s)
-
   collect(s)
 
   if (chase) {
@@ -260,7 +279,13 @@ function moveWorld(s: State) {
     s.lead = Math.min(100, s.lead + (s.dist > chase.until ? 0.3 : 0.05))
   }
 
-  if (!s.hurt && s.obstacles.some(o => hits(s, o))) {
+  const hit = !s.hurt && s.obstacles.some(o => hits(s, o))
+  if (s.trick >= 0 && (hit || (!s.jumping && s.pits.some(p => overPit(s, p))))) {
+    s.stumbles++
+    s.events.push('stumble')
+    return setMode(s, 'retry')
+  }
+  if (hit) {
     s.hurt = 75
     s.stumbles++
     s.events.push('stumble')
@@ -281,7 +306,7 @@ function moveWorld(s: State) {
 }
 
 function ask(s: State, question: number, dist: number) {
-  s.checkpoint = { dist, speed: s.speed }
+  s.checkpoint = { dist, speed: s.speed, chased: false, trick: -1 }
   s.question = question
   stop(s, dist, 'quiz')
   s.events.push('checkpoint')
@@ -296,7 +321,7 @@ function collect(s: State) {
   }
   s.chapter.finds.forEach((find, i) => {
     const x = HERO_X + find.at - s.dist
-    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || s.ducking || s.y > FIND_Y + FIND_SIZE) return
+    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || s.y > FIND_Y + FIND_SIZE) return
     s.found[i] = true
     s.note = find
     s.noteFrames = NOTE_FRAMES
@@ -310,7 +335,6 @@ function stop(s: State, dist: number, mode: 'quiz' | 'end') {
   s.chased = false
   s.lead = 100
   s.hurt = 0
-  s.ducking = false
   s.y = BASE_Y
   s.vy = 0
   s.jumping = false
@@ -318,8 +342,9 @@ function stop(s: State, dist: number, mode: 'quiz' | 'end') {
 }
 
 function spawn(s: State) {
-  const { obstacles, sections, finds } = s.chapter
+  const { obstacles, sections, finds, tricks } = s.chapter
   if (!obstacles) return
+  if (s.trick >= 0) return
   const last = s.obstacles.at(-1)
   if (last && last.x + last.w + last.gap > W) return
   const arrival = s.dist + W - HERO_X // hier trifft das Hindernis auf Mose
@@ -330,26 +355,55 @@ function spawn(s: State) {
   // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
   if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
 
-  // Zu Beginn nur Sprünge, geduckt wird erst nach der Eingewöhnung.
+  if (tricks.some(t => arrival > t.at - 300 && s.dist < t.at)) return
+
+  // Hängendes und Fliegendes kommt erst nach der Eingewöhnung.
   const kinds = obstacles[section].filter(k => (k !== 'bird' && !HANGING.includes(k)) || s.dist > 2500)
   const kind = kinds[Math.floor(random(s) * kinds.length)]
   const [w, h] = SIZE[kind]
   const flying = kind === 'bird' || kind === 'fish'
-  const y = HANGING.includes(kind) ? 0 : !flying ? GROUND - h : random(s) < 0.65 ? 106 - h : 130 - h
+  // Hohe Flieger ziehen über den Kopf hinweg, über tiefe muss man springen.
+  const y = HANGING.includes(kind) ? 0 : !flying ? GROUND - h : random(s) < 0.5 ? 82 - h : 130 - h
   const minGap = w * s.speed + 120 * 0.6
   s.obstacles.push({ kind, x: W, y, w, h, gap: Math.max(210, minGap) * (1 + random(s) * 0.5) })
 }
 
+/** Vorderkante der Figur. */
+const front = (s: State) => s.x + 31
+
+function startTrick(s: State, index: number) {
+  s.trick = index
+  let last = 0
+  for (const part of s.chapter.tricks[index].parts) {
+    if ('pit' in part) {
+      s.pits.push({ x: front(s) + part.t * s.speed, w: part.pit * s.speed })
+      last = part.t + part.pit
+      continue
+    }
+    const { kind, hang, roll = 0, hop } = part
+    const [w, height] = SIZE[kind]
+    const h = hang ?? height
+    s.obstacles.push({ kind, x: front(s) + part.t * (s.speed + roll), y: HANGING.includes(kind) ? 0 : GROUND - h, w, h, gap: 0, roll, hop })
+    last = part.t
+  }
+  s.trickEnd = s.dist + (last + 30) * s.speed
+}
+
+/** Die Flugbahn hängt nur am Abstand zur Figur und ist darum bei jedem Versuch gleich. */
+function hopY(s: State, o: Obstacle) {
+  const frames = (o.x - front(s)) / s.speed
+  return GROUND - 18 - 96 * Math.abs(Math.sin(frames * 0.055 + (o.hop! * Math.PI) / 2))
+}
+
+const overPit = (s: State, p: { x: number; w: number }) => s.x + 17 > p.x && s.x + 25 < p.x + p.w
+
 function hits(s: State, o: Obstacle) {
-  const hero = s.ducking
-    ? { x: s.x + 6, y: GROUND - DUCK_H + 2, w: 42, h: DUCK_H - 4 }
-    : { x: s.x + 9, y: s.y + 4, w: 22, h: HERO_H - 6 }
+  const hero = { x: s.x + 9, y: s.y + 4, w: 22, h: HERO_H - 6 }
   return hero.x < o.x + o.w - 4 && hero.x + hero.w > o.x + 4 && hero.y < o.y + o.h - 2 && hero.y + hero.h > o.y + 4
 }
 
-/** Haltung des Volkes, das `behind` Pixel hinter Mose läuft. */
+/** Höhe einer Person, die `behind` Pixel hinter der Hauptfigur läuft. */
 export function follower(s: State, behind: number) {
-  const upright = { y: BASE_Y, ducking: false }
-  if (s.mode !== 'run' && s.mode !== 'caught') return upright
-  return s.trail.findLast(t => t.dist <= s.dist - behind) ?? upright
+  if (s.mode !== 'run' && s.mode !== 'caught' && s.mode !== 'retry') return BASE_Y
+  return s.trail.findLast(t => t.dist <= s.dist - behind)?.y ?? BASE_Y
 }

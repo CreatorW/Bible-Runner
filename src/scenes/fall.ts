@@ -1,5 +1,5 @@
 import { FIELD_END, GATE } from '../chapters/fall.ts'
-import { ACTION_TAPS, GROUND, W, follower, type State } from '../game.ts'
+import { ACTION_TAPS, W, follower, type State } from '../game.ts'
 import { BLUE, DAWN, HORIZON, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
 
 const DUST: RGB[] = [[112, 104, 128], [146, 130, 142], [178, 158, 150], [204, 186, 160]]
@@ -89,12 +89,9 @@ export function fallScene({ g, calm, box, bands, clouds, hills, tree, ground, sp
     const running = s.mode === 'run' || (s.mode === 'end' && s.x < 480)
     const frame = running && Math.floor(s.frame / 5) % 2 ? 'B' : 'A'
     const clothes = s.dist > GATE ? 'Fur' : 'Leaf'
-    const behind = follower(s, 42)
-    if (behind.ducking) sprite(`eve${clothes}Duck${frame}`, s.x - 48, GROUND - 26)
-    else sprite(`eve${clothes}${running ? frame : 'B'}`, s.x - 42, behind.y)
+    sprite(`eve${clothes}${running ? frame : 'B'}`, s.x - 42, follower(s, 42))
     if (s.hurt && Math.floor(s.hurt / 5) % 2) return
-    if (s.ducking) sprite(`adam${clothes}Duck${frame}`, s.x - 6, GROUND - 26)
-    else sprite(`adam${clothes}${running ? frame : 'B'}`, s.x, s.y)
+    sprite(`adam${clothes}${running ? frame : 'B'}`, s.x, s.y)
   }
 
   return {

@@ -22,7 +22,7 @@ export const exodus: Chapter = {
   ],
   story: [
     { at: 0, text: 'Passahnacht. Das Blut an den Türpfosten schützt Israels Häuser. Jetzt brecht ihr auf!', source: '2. Mose 12' },
-    { at: 2500, text: 'Hohe Vögel: ducken. Tiefe Vögel: springen.', source: '2. Mose 12,31–42' },
+    { at: 2500, text: 'Unter hohen Vögeln durchlaufen, über tiefe springen.', source: '2. Mose 12,31–42' },
     { at: DESERT, text: 'Eine Feuersäule leuchtet euch in der Nacht voran.', source: '2. Mose 13,21' },
     { at: DESERT + 1500, text: 'Der Pharao bereut es und jagt euch nach. Wer stolpert, verliert Vorsprung!', source: '2. Mose 14,5–9' },
     { at: SEA, text: 'Auf trockenem Boden mitten durchs Meer. Die Wolke steht zwischen euch und dem Heer.', source: '2. Mose 14,19–22' },
@@ -30,11 +30,11 @@ export const exodus: Chapter = {
     { at: STUCK, text: 'Im Morgengrauen stoßen die Räder von den Wagen. Gleich seid ihr drüben!', source: '2. Mose 14,24–25' },
   ],
   finds: [
-    { name: 'Brot', sprite: 'bread', at: 2000, text: 'Flaches Brot! Ihr musstet so schnell los, dass der Teig nicht aufgehen konnte.', source: '2. Mose 12,34.39' },
-    { name: 'Silber', sprite: 'cup', at: 3900, text: 'Ein Silberbecher! Die Ägypter gaben Israel Silber und Gold mit.', source: '2. Mose 12,35–36' },
-    { name: 'Kleid', sprite: 'cloak', at: 5600, text: 'Ein Kleid für die Reise! Auch Kleidung bekam Israel von den Ägyptern.', source: '2. Mose 12,35' },
+    { name: 'Brot', sprite: 'bread', at: 1700, text: 'Flaches Brot! Ihr musstet so schnell los, dass der Teig nicht aufgehen konnte.', source: '2. Mose 12,34.39' },
+    { name: 'Silber', sprite: 'cup', at: 3000, text: 'Ein Silberbecher! Die Ägypter gaben Israel Silber und Gold mit.', source: '2. Mose 12,35–36' },
+    { name: 'Kleid', sprite: 'cloak', at: 4300, text: 'Ein Kleid für die Reise! Auch Kleidung bekam Israel von den Ägyptern.', source: '2. Mose 12,35' },
     { name: 'Kiste', sprite: 'chest', at: 10800, text: 'Josefs Kiste! Mose nahm Josefs Gebeine mit, wie es ihm versprochen war.', source: '2. Mose 13,19' },
-    { name: 'Lamm', sprite: 'lamb', at: 14000, text: 'Ein Lamm! Das Volk nahm viele Schafe und Rinder mit.', source: '2. Mose 12,38' },
+    { name: 'Lamm', sprite: 'lamb', at: 14700, text: 'Ein Lamm! Das Volk nahm viele Schafe und Rinder mit.', source: '2. Mose 12,38' },
     { name: 'Tamburin', sprite: 'drum', at: 23000, text: 'Mirjams Tamburin! Damit feiert sie bald die Rettung.', source: '2. Mose 15,20' },
   ],
   questions: [
@@ -59,6 +59,17 @@ export const exodus: Chapter = {
     { text: 'Jesus gab sein Leben für uns. So wie Gott Israel aus Ägypten befreite, macht Jesus uns frei von Schuld und Tod.', source: '1. Korinther 5,7' },
   ],
   treasureSprite: 'lamb',
+  tricks: [
+    { at: 5300, hint: 'Tücher hängen über der Gasse! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
+      { t: 76, kind: 'bricks' }, { t: 74, kind: 'banner', hang: 30 }, { t: 122, kind: 'jars' }, { t: 160, kind: 'banner' },
+    ] },
+    { at: 12000, hint: 'Risse im Wüstenboden! Spring von Insel zu Insel.', parts: [
+      { t: 76, pit: 22 }, { t: 120, pit: 20 }, { t: 166, kind: 'boulder' },
+    ] },
+    { at: 24400, hint: 'Springende Fische! Unter den hohen durch, über die tiefen springen.', parts: [
+      { t: 76, kind: 'fish', hop: 0 }, { t: 116, kind: 'fish', hop: 1 }, { t: 154, kind: 'tallCoral' }, { t: 196, kind: 'fish', hop: 1 },
+    ] },
+  ],
   obstacles: [
     ['jar', 'jars', 'bricks', 'pillar', 'bird'],
     ['bush', 'rock', 'boulder', 'bird'],

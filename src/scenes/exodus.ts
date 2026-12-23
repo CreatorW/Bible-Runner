@@ -1,12 +1,12 @@
 import { DESERT, END, SEA, STUCK } from '../chapters/exodus.ts'
-import { ACTION_TAPS, GROUND, H, PART_FRAMES, W, follower, type State } from '../game.ts'
+import { ACTION_TAPS, GROUND, PART_FRAMES, W, follower, type State } from '../game.ts'
 import { DAWN, HORIZON, NIGHT, clamp, hash, mix, type Painter, type RGB, type Scene } from '../paint.ts'
 
 /** Bildschirm-x von Ufer und Gegenufer, wenn die Welt dort anhält. */
 const SHORE_X = 230
 const FAR_SHORE_X = 250
 
-export function exodusScene({ g, calm, box, bands, stars, moon, ground, sprite }: Painter): Scene {
+export function exodusScene({ g, calm, view, box, bands, stars, moon, ground, sprite }: Painter): Scene {
   function sky(s: State, dawn: number) {
     bands(NIGHT.map((night, i) => mix(night, DAWN[i], dawn)))
     if (dawn < 0.7) {
@@ -120,7 +120,7 @@ export function exodusScene({ g, calm, box, bands, stars, moon, ground, sprite }
       const w = Math.min(x1, (i + 1) * 16 - s.dist) - left
       if (w <= 0) continue
       const y = top + Math.round(Math.sin(i * 0.9 - (calm ? 0 : s.frame * 0.08))) * 2
-      box('#2a70a4', left, y, w, H - y)
+      box('#2a70a4', left, y, w, view.bottom - y)
       box('#d9f1f2', left, y, w, 2)
     }
   }
@@ -133,10 +133,10 @@ export function exodusScene({ g, calm, box, bands, stars, moon, ground, sprite }
     if (x > W + 30 || x < -60) return
     const t = calm ? 0 : Math.floor(s.frame / 6)
     g.globalAlpha = 0.18
-    box('#ffb347', x - 34, 0, 80, GROUND)
-    box('#ffb347', x - 20, 0, 52, GROUND)
+    box('#ffb347', x - 34, view.top, 80, GROUND - view.top)
+    box('#ffb347', x - 20, view.top, 52, GROUND - view.top)
     g.globalAlpha = 1
-    for (let i = 0; i < 17; i++) {
+    for (let i = Math.floor(view.top / 8); i < 17; i++) {
       const y = i * 8
       const sway = Math.round(hash(i + t) * 4) * 2 - 4
       box('#e2562f', x - 8 + sway, y, 28, 8)
@@ -150,16 +150,13 @@ export function exodusScene({ g, calm, box, bands, stars, moon, ground, sprite }
     const frame = running && Math.floor(s.frame / 5) % 2 ? 'B' : 'A'
     const other = frame === 'A' ? 'B' : 'A'
     for (const [who, behind, leg] of [['man', 78, other], ['woman', 40, frame]] as const) {
-      const { y, ducking } = follower(s, behind)
-      if (ducking) sprite(`${who}Duck${leg}`, s.x - behind - 6, GROUND - 26)
-      else sprite(`${who}${running ? leg : 'B'}`, s.x - behind, y)
+      sprite(`${who}${running ? leg : 'B'}`, s.x - behind, follower(s, behind))
     }
     if (s.hurt && Math.floor(s.hurt / 5) % 2) return
     if (s.mode === 'parting') {
       sprite('heroRaised', s.x, s.y)
       for (let i = 0; i < 12; i++) box('#8d5a34', s.x + 34 + i * 2, s.y + 30 - i * 5, 2, 6)
-    } else if (s.ducking) sprite(`duck${frame}`, s.x - 6, GROUND - 26)
-    else sprite(!running || s.jumping ? 'heroStand' : `hero${frame}`, s.x, s.y)
+    } else sprite(!running || s.jumping ? 'heroStand' : `hero${frame}`, s.x, s.y)
   }
 
   function wind(s: State) {

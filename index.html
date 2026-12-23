@@ -3,101 +3,89 @@
 <head>
 <meta charset="utf-8">
 <title>Bible Runner</title>
-<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Vom Startbildschirm geht es in drei Kapitel: Als Lichtfunke erlebt man die sieben Schöpfungstage, als Adam und Eva den Weg aus dem Garten Eden, als Mose den Auszug aus Ägypten mit Streitwagen und geteiltem Meer. Man springt, duckt sich, sammelt Fundstücke, beantwortet Fragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel.">
+<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Vom Startbildschirm geht es in drei Kapitel: Als Lichtfunke erlebt man die sieben Schöpfungstage, als Adam und Eva den Weg aus dem Garten Eden, als Mose den Auszug aus Ägypten mit Streitwagen und geteiltem Meer. Man springt, übt knifflige Stellen, sammelt Fundstücke, beantwortet Fragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+@font-face { font-family: Pixel; src: url(/src/font/jersey-10.woff2) format("woff2") }
 * { box-sizing: border-box }
 html { background: #181436; color-scheme: dark }
 body {
-  margin: 0; min-height: 100vh; min-height: 100dvh; padding-top: max(0px, calc((100vh - 560px) / 2)); /* fest, damit längere Texte das Spielfeld nicht verschieben */
-  color: #fff3d0; font: 17px/1.45 system-ui, sans-serif;
+  margin: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; overflow: hidden;
+  color: #fff3d0; font: 23px/1.05 Pixel, system-ui, sans-serif;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
-header, footer, #status { width: 100%; max-width: 1200px; margin: 0 auto; padding: 10px 16px }
-header { display: flex; align-items: center; gap: 8px }
-h1 { flex: 1; margin: 0; font-size: 22px; line-height: 1.1 }
-button {
-  min-width: 76px; min-height: 44px; padding: 0 12px; border: 2px solid #8f77b8; border-radius: 0;
-  background: #2e2459; color: inherit; font: inherit; font-size: 15px; cursor: pointer;
-}
-button:focus-visible { outline: 3px solid #e9b44c; outline-offset: 2px }
-#status { display: flex; align-items: end; gap: 16px; padding-block: 0 10px; font-size: 14px; line-height: 1.3 }
-#progress { flex: 3; display: flex; gap: 4px }
-#progress span { flex: 1; color: #b9a9d8 }
-#progress .here { color: #fff3d0 }
-#lead { flex: 1; color: #8fd694 }
-#lead.low { color: #ff8a7e }
-#status i { display: block; height: 10px; margin-top: 3px; border: 2px solid #8f77b8; background: linear-gradient(#e9b44c, #e9b44c) no-repeat 0 / var(--fill, 0%) 100% #2e2459 }
-#lead i { border-color: currentColor; background-image: linear-gradient(currentColor, currentColor) }
-#finds { display: flex; gap: 6px }
-#finds img { filter: brightness(0) invert(.45) }
-#finds img.found { filter: none }
-#points { min-width: 6.5em; text-align: right; color: #e9b44c; font-weight: 700 }
-img { image-rendering: pixelated }
 [hidden] { display: none !important }
-#cards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 15px; text-align: center }
-#cards li { width: 76px }
-#cards img { display: block; margin: 0 auto 4px }
-#choices, #menu { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px }
-#choices button { flex: 1 1 220px; min-height: 52px; font-size: 17px; border-color: #e9b44c }
+canvas, img { display: block; image-rendering: pixelated }
+#stage { position: relative; overflow: hidden }
+canvas { width: 100%; height: 100% }
+button { border: 0; color: inherit; font: inherit; cursor: pointer }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
+
+/* Eine Leiste für alles: Weg, Fundstücke an ihrer Stelle und Verfolger */
+#hud { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 2px 6px 0 20px; text-shadow: 2px 2px #181436 }
+#track { position: relative; flex: 1; height: 8px; margin-right: 16px; background: linear-gradient(#e9b44c, #e9b44c) no-repeat 0 / var(--done, 0%) 100% #181436; box-shadow: 0 0 0 2px #fff3d0, 0 0 0 4px #181436 }
+#track > * { position: absolute; top: 50%; transform: translate(-50%, -50%) }
+#track img { width: 22px; height: 22px; --edge: drop-shadow(1px 0 #fff3d0) drop-shadow(-1px 0 #fff3d0) drop-shadow(0 1px #fff3d0) drop-shadow(0 -1px #fff3d0); filter: brightness(0) invert(.2) var(--edge) }
+#track img.found { filter: var(--edge) }
+#track .mark { width: 4px; height: 8px; background: #fff3d0 }
+#track .me { left: var(--done, 0%); width: 10px; height: 16px; background: #fff3d0; box-shadow: 0 0 0 2px #181436 }
+#track .foe { width: 10px; height: 16px; background: #e2472f; box-shadow: 0 0 0 2px #181436 }
+#points { min-width: 2.4em; text-align: right; color: #ffd257 }
+#hud button { width: 40px; height: 44px; padding: 10px; background: none; filter: drop-shadow(2px 2px 0 #181436) }
+#hud button img { width: 20px; height: 20px }
+
+#heading { position: absolute; inset: 14% 0 auto; margin: 0; text-align: center; font-weight: 400; font-size: clamp(38px, 9vmin, 72px); line-height: 1; color: #ffd257; text-shadow: 3px 3px #8c2f35, 6px 6px #181436; pointer-events: none }
+
+/* Textkasten im Boden unter der Figur, für Fragen und Menüs als Fenster in der Mitte */
+#box { position: absolute; left: 50%; top: calc(var(--ground) + 4px); transform: translateX(-50%); width: min(100% - 16px, 720px); padding: 7px 12px; background: #181436; border: 2px solid #fff3d0; box-shadow: 0 0 0 2px #181436, inset 0 0 0 2px #181436, inset 0 0 0 3px #8f77b8 }
+#story { margin: 0 }
+#source { margin: 2px 0 0; color: #e9b44c; font-size: 19px }
+#source:empty { display: none }
+.panel #box { top: 50%; transform: translate(-50%, -50%); width: min(100% - 32px, 560px); padding: 14px 16px; text-align: center }
+#cards { list-style: none; margin: 10px 0 0; padding: 0; display: flex; justify-content: space-between; font-size: 19px }
+#cards img { width: 32px; height: 32px; margin: 0 auto 2px }
+#choices, #menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px }
 #menu:empty { display: none }
-#menu button { min-height: 52px; padding: 0 20px; font-size: 17px }
-#menu button:first-child { min-width: 180px; border-color: #e9b44c; background: #e9b44c; color: #181436; font-weight: 700 }
-.home #heading { font-size: 34px }
-.home :is(#finds, #points, #pause, #status) { display: none }
-.panel .keys, .panel #source:empty { display: none }
-canvas { display: block; width: 100%; max-width: 1200px; margin: 0 auto; image-rendering: pixelated }
-#story { margin: 0; min-height: 3em; font-size: 20px; line-height: 1.35; max-width: 62ch }
-#source { margin: 4px 0 0; min-height: 1.5em; color: #e9b44c }
-.keys { margin: 8px 0 0; color: #b9a9d8; font-size: 15px }
-.turn, .touch { display: none }
-@media (pointer: coarse) { .touch { display: block } .desk { display: none } }
+:is(#choices, #menu) button { min-height: 44px; padding: 4px 16px; background: #4a3a86; box-shadow: inset -3px -3px #2e2459, inset 3px 3px #8f77b8 }
+:is(#choices, #menu) button:active { box-shadow: inset 3px 3px #2e2459 }
+#choices button { flex: 1 1 180px }
+#menu button:first-child { background: #d8433f; box-shadow: inset -3px -3px #8c2f35, inset 3px 3px #ff8a7e }
+
+.home #hud { justify-content: end }
+.home :is(#track, #points, #pause) { display: none }
+.home #heading { inset: 14% 0 auto; font-size: clamp(60px, 19vmin, 140px); text-shadow: .06em .06em #8c2f35, .11em .11em #181436 }
+.home:not(.levels) #box { top: 58%; background: none; border: 0; box-shadow: none }
+.home:not(.levels) #menu { flex-direction: column; align-items: center; margin: 0 }
+.home:not(.levels) #menu button { min-width: 130px }
+.home:not(.levels) #menu button:first-child { font-size: 34px; min-width: 170px; min-height: 52px }
+.levels #heading { display: none }
 @media (orientation: portrait) and (max-width: 600px) {
-  .turn { display: block }
-  header { flex-wrap: wrap }
-  #finds { order: 1; flex: 1 }
-  #points { order: 1 }
-}
-@media (max-height: 460px) {
-  header, footer { padding-block: 4px }
-  #status { padding-block: 0 4px }
-  #story { min-height: 0; font-size: 16px }
-  .keys { display: none }
-  h1 { font-size: 16px }
-  .home #heading { font-size: 24px }
-  #menu button { min-height: 44px; font-size: 15px }
-  #cards { flex-wrap: nowrap; margin-top: 4px }
-  #cards img { width: 32px; height: 32px; margin-bottom: 0 }
-  canvas { width: min(100%, calc((100vh - 175px) * 4)) }
-  .panel canvas { width: min(100%, calc((100vh - 235px) * 4)) }
+  #hud { flex-wrap: wrap; justify-content: end; padding-left: 14px }
+  #track { order: 1; flex: 1 0 calc(100% - 20px); margin: 6px 12px 0 6px }
+  #track img { width: 17px; height: 17px }
+  .home #heading { font-size: 26vmin; line-height: .85 }
+  .home:not(.levels) #menu::after { content: 'Quer gehalten wird das Spiel größer.'; font-size: 19px; text-shadow: 2px 2px #181436 }
 }
 </style>
 </head>
 <body>
-<header>
-  <h1 id="heading">Bible Runner</h1>
-  <div id="finds"></div>
-  <span id="points"></span>
-  <button id="sound">Ton aus</button>
-  <button id="pause">Pause</button>
-</header>
-<div id="status">
-  <div id="progress" role="progressbar" aria-label="Weg durch das Kapitel" aria-valuemin="0" aria-valuemax="100">
-    <span>Ägypten<i></i></span><span>Wüste<i></i></span><span>Meer<i></i></span>
+<main id="stage">
+  <canvas id="game" role="img" aria-label="Bilder aus der Bibel"></canvas>
+  <div id="hud">
+    <div id="track" role="progressbar" aria-label="Weg durch das Level" aria-valuemin="0" aria-valuemax="100"></div>
+    <span id="points" aria-label="Punkte"></span>
+    <button id="sound" aria-label="Ton"><img alt=""></button>
+    <button id="pause" aria-label="Pause"><img alt=""></button>
   </div>
-  <div id="lead">Vorsprung<i></i></div>
-</div>
-<canvas id="game" role="img" aria-label="Bilder aus der Bibel"></canvas>
-<footer>
-  <p id="story" aria-live="polite"></p>
-  <p id="source"></p>
-  <ul id="cards" hidden></ul>
-  <div id="choices" hidden><button></button><button></button></div>
-  <div id="menu"></div>
-  <p class="keys desk">Springen: Leertaste oder ↑. Ducken: ↓. Pause: P. Ton: M.</p>
-  <p class="keys touch">Rechts tippen: springen. Links halten: ducken.</p>
-  <p class="keys turn">Quer gehalten wird das Spiel größer.</p>
-</footer>
+  <h1 id="heading">Bible Runner</h1>
+  <div id="box">
+    <p id="story" aria-live="polite"></p>
+    <p id="source"></p>
+    <ul id="cards" hidden></ul>
+    <div id="choices" hidden><button></button><button></button></div>
+    <div id="menu"></div>
+  </div>
+</main>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ export const fall: Chapter = {
   ],
   story: [
     { at: 0, text: 'Adam und Eva haben Angst. Sie verstecken sich vor Gott zwischen den Bäumen.', source: '1. Mose 3,8' },
-    { at: 2500, text: 'Hängende Ranken: ducken. Steine: springen.', source: '1. Mose 3,8' },
+    { at: 2500, text: 'Unter den Ranken einfach durchlaufen. Dort nicht springen!', source: '1. Mose 3,8' },
     { at: CALLED, text: 'Adam gibt Eva die Schuld, und Eva gibt sie der Schlange. Nun wachsen Dornen und Disteln.', source: '1. Mose 3,12–18' },
     { at: 12000, text: 'Adam und Eva müssen den Garten verlassen.', source: '1. Mose 3,23' },
     { at: GATE, text: 'Engel und ein flammendes Schwert bewachen jetzt den Garten.', source: '1. Mose 3,24' },
@@ -52,6 +52,17 @@ export const fall: Chapter = {
     { text: 'Am Kreuz trug Jesus eine Krone aus Dornen. Er hat das Böse besiegt und macht den Weg zu Gott wieder frei.', source: 'Johannes 19,2 und 14,6' },
   ],
   treasureSprite: 'star',
+  tricks: [
+    { at: 2900, hint: 'Steine unter Ranken! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
+      { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 116, kind: 'vine' }, { t: 152, kind: 'rock' }, { t: 150, kind: 'vine', hang: 30 },
+    ] },
+    { at: 11700, hint: 'Der Boden reißt auf! Spring von Insel zu Insel.', parts: [
+      { t: 76, pit: 20 }, { t: 118, pit: 24 }, { t: 162, pit: 18 },
+    ] },
+    { at: 20700, hint: 'Rollende Steine! Sie kommen dir schneller entgegen.', parts: [
+      { t: 76, kind: 'roller', roll: 3 }, { t: 124, kind: 'thorns' }, { t: 172, kind: 'roller', roll: 4 },
+    ] },
+  ],
   obstacles: [
     ['rock', 'rock', 'vine'],
     ['rock', 'bush', 'thistle', 'vine'],

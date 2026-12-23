@@ -3,6 +3,20 @@ import type { Name } from './sprites.ts'
 
 export type Line = { who?: 'Mose' | 'Frau'; text: string; source: string }
 
+/** Ein Teil einer kniffligen Stelle. `t`: So viele Bilder nach dem Beginn erreicht ihn die Figur. */
+export type TrickPart = { t: number } & (
+  | { pit: number } // Spalte im Boden, Breite in Bildern
+  | {
+      kind: Kind
+      /** Länge, falls das Hindernis von oben hängt. */
+      hang?: number
+      /** Rollt der Figur mit diesem Tempo entgegen. */
+      roll?: number
+      /** Springt auf und ab. 0: bei Ankunft unten, 1: bei Ankunft oben. */
+      hop?: number
+    }
+)
+
 /** Alles, was ein Kapitel ausmacht. Strecken sind Pixel seit dem Start. */
 export type Chapter = {
   number: number
@@ -22,6 +36,8 @@ export type Chapter = {
   /** Die Brücke von dieser Geschichte zu Jesus Christus. */
   treasure: Line[]
   treasureSprite: Name
+  /** Feste Stellen, die man üben muss. Wer scheitert, beginnt an der Stelle neu. */
+  tricks: { at: number; hint: string; parts: TrickPart[] }[]
   /** Hindernisse je Abschnitt. */
   obstacles?: Kind[][]
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */

@@ -3,7 +3,7 @@ import type { Chapter } from '../chapter.ts'
 /** Ein Schöpfungstag dauert so viele Pixel. */
 export const DAY = 3000
 export const HUMANS = 17800
-export const GARDEN_END = 20500
+export const GARDEN_END = 21000
 
 export const creation: Chapter = {
   number: 1,
@@ -29,7 +29,7 @@ export const creation: Chapter = {
     { name: 'Wolke', sprite: 'cloud', at: 4500, text: 'Eine Wolke! Den weiten Raum über dir nennt Gott Himmel.', source: '1. Mose 1,8' },
     { name: 'Baum', sprite: 'tree', at: 7500, text: 'Ein Obstbaum! In seinen Früchten steckt Samen für neue Bäume.', source: '1. Mose 1,11–12' },
     { name: 'Sonne', sprite: 'sun', at: 10500, text: 'Die Sonne! Sie leuchtet am Tag. In der Nacht leuchten Mond und Sterne.', source: '1. Mose 1,16' },
-    { name: 'Fisch', sprite: 'smallFish', at: 13500, text: 'Ein Fisch! Gott segnet die Tiere im Wasser: Es sollen viele werden.', source: '1. Mose 1,21–22' },
+    { name: 'Fisch', sprite: 'smallFish', at: 13900, text: 'Ein Fisch! Gott segnet die Tiere im Wasser: Es sollen viele werden.', source: '1. Mose 1,21–22' },
     { name: 'Löwe', sprite: 'lion', at: 16500, text: 'Ein Löwe! Gott macht jedes Tier auf seine eigene Art.', source: '1. Mose 1,25' },
   ],
   questions: [
@@ -53,5 +53,16 @@ export const creation: Chapter = {
     { text: 'Viele Jahre später sagt Jesus: „Ich bin das Licht der Welt.“ Wer ihm nachfolgt, muss nicht im Dunkeln bleiben.', source: 'Johannes 8,12' },
   ],
   treasureSprite: 'light',
-  sparks: [700, 2300, 3700, 5300, 6700, 8300, 9900, 11300, 12700, 14300, 15700, 17200, 18800, 19700],
+  sparks: [700, 2300, 3700, 8300, 9900, 11300, 14900, 15700, 17200],
+  tricks: [
+    { at: 5400, hint: 'Felsen tauchen auf! Landen und gleich wieder springen.', parts: [
+      { t: 76, kind: 'rock' }, { t: 122, kind: 'boulder' }, { t: 168, kind: 'rock' },
+    ] },
+    { at: 11950, hint: 'Springende Fische! Unter den hohen durch, über die tiefen springen.', parts: [
+      { t: 76, kind: 'fish', hop: 1 }, { t: 112, kind: 'fish', hop: 0 }, { t: 152, kind: 'fish', hop: 1 }, { t: 186, kind: 'fish', hop: 0 },
+    ] },
+    { at: 18800, hint: 'Niedrige Zweige! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
+      { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 122, kind: 'bush' }, { t: 120, kind: 'vine', hang: 30 }, { t: 168, kind: 'rock' }, { t: 166, kind: 'vine', hang: 30 },
+    ] },
+  ],
 }

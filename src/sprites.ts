@@ -42,25 +42,6 @@ const RUN_B = `
 .......sss..........b.
 .......kkkk.........b.`
 
-const DUCK_BODY = `
-.................cccccc......
-................cccccccc.....
-......rrrrrrr..ccCCCCCCC.....
-...rrrrrrrrrrrrccssssss......
-..rrrrrrrrrrrrrccsskssk......
-.rrRrrrrrrrrrrrcwsssssss.....
-.rrRrrrrrrrrrrrwwwssss.......
-.rrrRrrrrrrrrrrwwwwwww.......
-..rryyyyrrrrrrr.wwww.........
-..rrrrrrrrrrrrsss............
-bbbbbbbbbbbbbbsssbbbbbbbbbbbb`
-const DUCK_A = `
-...ss........ss..............
-..kk..........kkk............`
-const DUCK_B = `
-......ss..ss.................
-.......kk.kkk................`
-
 const CHARIOT = `
 ..............................kk........
 .............................hhhk.......
@@ -96,8 +77,6 @@ const ART = {
   heroStand: HERO_BODY + STAND,
   heroA: HERO_BODY + RUN_A,
   heroB: HERO_BODY + RUN_B,
-  duckA: DUCK_BODY + DUCK_A,
-  duckB: DUCK_BODY + DUCK_B,
   chariotA: CHARIOT + CHARIOT_A,
   chariotB: CHARIOT + CHARIOT_B,
   jar: `
@@ -521,7 +500,7 @@ D.ddddddddddd...dd
 ..ddd...ddd.......
 ..DDD...DDD.......
 ..DDD...DDD.......`,
-vine: `
+  vine: `
 ......bg.......
 ....gggb.......
 ......bbggg....
@@ -549,6 +528,81 @@ vine: `
 ..b...bhb..b...
 ......bh.......
 .......b.......`,
+  banner: `
+.rrrrryyyrrrrr.
+.rrrrryyyrrrrR.
+.nnnnnyyynnnnn.
+.nnnnnyyynnnnx.`.repeat(11) + `
+.rrrrryyyrrrrr.
+.rrrrryyyrrrrR.
+.yyyyyyyyyyyyy.
+.rrrrryyyrrrrr.
+.RrrrryyyrrrrR.
+.yyyyyyyyyyyyy.
+.c.c.c.c.c.c.c.
+.c.c.c.c.c.c.c.
+.C.C.C.C.C.C.C.`,
+  roller: `
+.....dddddd.....
+...dddddddddd...
+..ddddDDdddddd..
+.dddddddddddDdd.
+.ddDdddddddddDd.
+ddddddddDDddddDD
+dddddddDDDDddddD
+ddDDddddDDdddddD
+ddDDdddddddddDDD
+dddddddddddddDDD
+ddddDddddddDDDDD
+.dddddddddddDDD.
+.DdddddDDddDDDD.
+..DddddddDDDDD..
+...DDDDDDDDDD...
+.....DDDDDD.....`,
+  iconPause: `
+..........
+.ccc..ccc.
+.ccc..ccc.
+.ccc..ccc.
+.ccc..ccc.
+.ccc..ccc.
+.ccc..ccc.
+.ccc..ccc.
+.ccc..ccc.
+..........`,
+  iconPlay: `
+..........
+..cc......
+..cccc....
+..cccccc..
+..ccccccc.
+..ccccccc.
+..cccccc..
+..cccc....
+..cc......
+..........`,
+  iconSound: `
+....c.....
+...cc..c..
+.cccc...c.
+.cccc.c..c
+.cccc.c..c
+.cccc.c..c
+.cccc.c..c
+.cccc...c.
+...cc..c..
+....c.....`,
+  iconMute: `
+....c.....
+...cc.....
+.cccc.....
+.cccc.r..r
+.cccc..rr.
+.cccc..rr.
+.cccc.r..r
+.cccc.....
+...cc.....
+....c.....`,
   thistle: `
 ....l....l....
 ...lpl..lpl...
@@ -710,7 +764,7 @@ bb..bhbb..bb
 }
 
 type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur'
-export type Name = keyof typeof ART | `${Person}${'' | 'Duck'}${'A' | 'B'}` | 'heroRaised'
+export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised'
 
 function paint(art: string, swap: Record<string, string> = {}) {
   const rows = art.trim().split('\n')
@@ -743,7 +797,6 @@ export function loadSprites() {
   for (const [who, swap] of Object.entries(people) as [Person, Record<string, string>][]) {
     for (const leg of ['A', 'B'] as const) {
       sprites[`${who}${leg}`] = paint(ART[`hero${leg}`], swap)
-      sprites[`${who}Duck${leg}`] = paint(ART[`duck${leg}`], swap)
     }
   }
   sprites.heroRaised = paint(ART.heroStand, { b: '.' })

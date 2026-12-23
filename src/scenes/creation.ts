@@ -1,5 +1,5 @@
 import { DAY, HUMANS } from '../chapters/creation.ts'
-import { GROUND, H, W, follower, type State } from '../game.ts'
+import { W, follower, type State } from '../game.ts'
 import { BLUE, HORIZON, NIGHT, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
 
 const DARK: RGB[] = [[10, 8, 24], [12, 10, 28], [16, 13, 34], [20, 17, 42]]
@@ -10,7 +10,7 @@ const SHORE = DAY * 2 + 450
 const LAKE = [DAY * 4 + 500, DAY * 5 - 100]
 const ANIMALS = ['lamb', 'elephant', 'lion', 'lamb', 'lion', 'elephant', 'lamb'] as const
 
-export function creationScene({ g, calm, box, bands, stars, moon, ground, clouds, hills, tree, sprite }: Painter): Scene {
+export function creationScene({ g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree, sprite }: Painter): Scene {
   /** 0 bis 1: Wie weit ist das Werk dieses Tages schon zu sehen? */
   const shown = (s: State, day: number) => clamp((s.dist - (day - 1) * DAY - 120) / 480)
   /** Eine Nacht an Tag 4, damit Mond und Sterne zu sehen sind. */
@@ -42,7 +42,7 @@ export function creationScene({ g, calm, box, bands, stars, moon, ground, clouds
       const w = Math.min(x1, (i + 1) * 16 - s.dist) - left
       if (w <= 0) continue
       const y = HORIZON + Math.round(Math.sin(i * 0.7 + (calm ? 0 : s.frame * 0.05)) * 1.5) * 2
-      box(deep, left, Math.min(y, HORIZON), w, H - Math.min(y, HORIZON))
+      box(deep, left, Math.min(y, HORIZON), w, view.bottom - Math.min(y, HORIZON))
       box(foam, left, y, w, 2)
       if (hash(i) > 0.5) box(foam, left, y + 8 + Math.floor(hash(i + 9) * 6) * 2, Math.min(w, 8), 2)
     }
@@ -98,10 +98,9 @@ export function creationScene({ g, calm, box, bands, stars, moon, ground, clouds
 
   function spark(s: State) {
     const glow = 0.3 + s.taps * 0.7 / 3
-    const y = (s.ducking ? GROUND - 24 : s.y + 20) + (calm || s.jumping ? 0 : Math.round(Math.sin(s.frame * 0.12)) * 2)
+    const y = s.y + 20 + (calm || s.jumping ? 0 : Math.round(Math.sin(s.frame * 0.12)) * 2)
     if (s.mode === 'run') [16, 30, 42].forEach((behind, i) => {
-      const past = follower(s, behind)
-      box(i ? '#f2a24a' : '#ffd257', s.x + 14 - behind, (past.ducking ? GROUND - 24 : past.y + 20) + 9, 8 - i * 2, 8 - i * 2)
+      box(i ? '#f2a24a' : '#ffd257', s.x + 14 - behind, follower(s, behind) + 29, 8 - i * 2, 8 - i * 2)
     })
     g.globalAlpha = glow * 0.22
     box('#fff0b0', s.x - 14, y - 14, 52, 52)
@@ -126,7 +125,7 @@ export function creationScene({ g, calm, box, bands, stars, moon, ground, clouds
       animals(s)
       humans(s)
       g.globalAlpha = dark * 0.35
-      box('#181436', 0, 0, W, H)
+      box('#181436', 0, view.top, W, view.bottom - view.top)
       g.globalAlpha = 1
     },
     front: spark,

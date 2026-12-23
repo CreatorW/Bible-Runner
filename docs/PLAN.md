@@ -1,10 +1,10 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Startbildschirm, Kapitel 1 (Schöpfung), 2 (Sündenfall) und 8 (Auszug) sind spielbar. Start mit `npm install` und `npm run dev`, Test mit `npm test`.
+Status: Startbildschirm, Kapitel 1 (Schöpfung), 2 (Sündenfall) und 8 (Auszug) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 
-Ein Endlos-Läufer wie das Chrome-Dino-Spiel, aber mit Ziel: Man läuft in 25 Kapiteln vom Garten Eden bis zur neuen Schöpfung. Springen und Ducken bleiben immer gleich. Jedes Kapitel bringt genau **eine** neue Spielidee, die aus der Geschichte selbst kommt.
+Ein Endlos-Läufer wie das Chrome-Dino-Spiel, aber mit Ziel: Man läuft in 25 Kapiteln vom Garten Eden bis zur neuen Schöpfung. Gesteuert wird mit einer einzigen Taste: Springen, kurz getippt niedrig, lang gehalten hoch. Jedes Kapitel bringt genau **eine** neue Spielidee, die aus der Geschichte selbst kommt.
 
 **Roter Faden:** Gottes Plan und seine Bünde. Eine Leiste am oberen Rand füllt sich mit fünf Bundeszeichen: Regenbogen (Noah), Stern (Abraham), Steintafeln (Mose), Krone (David), Kelch (neuer Bund).
 
@@ -15,7 +15,7 @@ Aus dem Chromium-Quellcode (`components/neterror/resources/dino_game`), als Star
 | Größe | Wert |
 |---|---|
 | Spielfläche | 600 × 150 Pixel, 60 Bilder/s |
-| Figur | 44 × 47, geduckt 59 breit |
+| Figur | 44 × 47 (das Ducken des Originals gibt es hier nicht) |
 | Kleines / großes Hindernis | 17 × 35 / 25 × 50 |
 | Fliegendes Hindernis | 46 × 40, drei Höhen |
 | Schwerkraft / Absprung | 0,6 / −10 (bei hohem Tempo etwas stärker) |
@@ -30,7 +30,9 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 - Länge 60 bis 90 Sekunden, zusammen rund 30 Minuten.
 - Ablauf: ein Satz Einleitung, Lauf, Schlussbild mit Bibelstelle.
 - Bei einem Fehler geht es am letzten Kontrollpunkt weiter, nicht am Kapitelanfang.
-- Heilige Momente sind keine Punktejagd: In Kapitel 1, 21 und 25 kann man nicht scheitern.
+- Drei knifflige Stellen je Kapitel (`tricks`), eine pro Abschnitt, die man üben muss. Wer scheitert, beginnt genau dort neu. Ein Test prüft, dass jede schaffbar ist und dass man sie nicht ohne Springen übersteht.
+- Anzeige, Texte, Fragen und Menüs liegen im Spielbild, nie daneben. Eine einzige Leiste zeigt Weg, Fundstücke und Verfolger.
+- Heilige Momente sind keine Punktejagd: In Kapitel 21 und 25 kann man nicht scheitern.
 - Wo die Bibel nichts sagt, erfindet das Spiel keine Aussage. Spielerische Zutaten bleiben als solche erkennbar.
 - Jesus wird nie gesteuert. Man spielt Menschen, die ihm begegnen.
 
@@ -40,7 +42,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 
 | # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
 |---|---|---|---|---|---|---|
-| 1 | Schöpfung | 1Mo 1–2 | Ein Lichtfunke (Adam gibt es erst am sechsten Tag) | Ohne Hindernisse: Funken sammeln, die Welt entsteht Tag für Tag | Schwarz, dann volle Farben | Gott schafft alles gut |
+| 1 | Schöpfung | 1Mo 1–2 | Ein Lichtfunke (Adam gibt es erst am sechsten Tag) | Funken sammeln, Hindernisse nur an den kniffligen Stellen, die Welt entsteht Tag für Tag | Schwarz, dann volle Farben | Gott schafft alles gut |
 | 2 | Sündenfall | 1Mo 3 | Adam und Eva | Erste Dornen, die Farben verblassen beim Laufen | Garten wird karg | Erste Verheißung (3,15) |
 | 3 | Noah | 1Mo 6–9 | Noah | Tierpaare einsammeln, das Wasser steigt hinter einem | Regen, dann Regenbogen | **Bund mit Noah** (9,8–17) |
 | 4 | Babel | 1Mo 11,1–9 | Ein Bauarbeiter | Vertraute Symbole werden plötzlich unlesbar | Ziegelrot, Turm im Hintergrund | Die Völker werden zerstreut |

@@ -26,16 +26,19 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
     g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h))
   }
 
+  /** Sichtbare Höhe. Das Spielfeld reicht von 0 bis H, der Rest ist mehr Himmel und mehr Boden. */
+  const view = { top: 0, bottom: H }
+
   /** Streifen von oben bis zum Horizont. */
   function bands(colors: string[]) {
-    const heights = [0, 34, 66, 94, HORIZON]
+    const heights = [0, 34, 66, 94, HORIZON].map(y => Math.round(HORIZON - ((HORIZON - y) * (HORIZON - view.top)) / HORIZON))
     colors.forEach((color, i) => box(color, 0, heights[i], W, heights[i + 1] - heights[i]))
   }
 
   function stars(frame: number) {
     for (let i = 0; i < 46; i++) {
       const blink = !calm && hash(i + Math.floor(frame / 40)) > 0.93
-      if (!blink) box(i % 5 ? '#b9a9d8' : '#fff3d0', hash(i) * W, 6 + hash(i + 99) * 80, 2, 2)
+      if (!blink) box(i % 5 ? '#b9a9d8' : '#fff3d0', hash(i) * W, view.top + 6 + hash(i + 99) * (80 - view.top), 2, 2)
     }
   }
 
@@ -48,8 +51,24 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
 
   function ground(dist: number, fill: string, line: string, x0: number, x1: number) {
     if (x1 <= x0) return
-    box(fill, x0, HORIZON, x1 - x0, H - HORIZON)
+    box(fill, x0, HORIZON, x1 - x0, view.bottom - HORIZON)
+    // Tiefer im Boden wird die Erde dunkler.
+    g.globalAlpha = 0.16
+    for (const y of [H + 6, H + 34, H + 80]) box('#181436', x0, y, x1 - x0, Math.max(0, view.bottom - y))
+    g.globalAlpha = 1
     box(line, x0, HORIZON, x1 - x0, 2)
+    // Steine in der Erde, wo der Bildschirm mehr Boden zeigt
+    for (let y = H + 20, row = 0; y < view.bottom; y += 22, row++) {
+      for (let i = Math.floor(dist / 90); i < (dist + W) / 90; i++) {
+        const x = i * 90 - dist + hash(i * 7 + row) * 60
+        if (x < x0 || x > x1 - 24) continue
+        g.globalAlpha = 0.2
+        box('#181436', x, y, 12 + Math.floor(hash(i + row * 5) * 6) * 2, 6)
+        g.globalAlpha = 0.12
+        box('#ffffff', x + 2, y, 8, 2)
+      }
+    }
+    g.globalAlpha = 1
     const first = Math.floor(dist / 26)
     for (let i = first; i < first + 26; i++) {
       const x = i * 26 - dist + hash(i) * 20
@@ -99,7 +118,7 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
   }
 
   return {
-    g, calm, box, bands, stars, moon, ground, clouds, hills, tree,
+    g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
     sprite: (name: Name, x: number, y: number) => g.drawImage(sprites[name], Math.round(x), Math.round(y)),
   }
 }
