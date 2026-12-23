@@ -79,4 +79,21 @@ export const exodus: Chapter = {
     from: [DESERT + 1500, SEA + 2500], until: STUCK,
     caught: 'Die Streitwagen haben euch eingeholt. Weiter geht es am letzten Kontrollpunkt.',
   },
+  extra: {
+    at: [26750], title: 'Die Wagen kommen!', length: 8800, from: 17800, obstacles: ['coral', 'tallCoral'],
+    chase: { from: [200, 2700, 5200], until: 8000, caught: 'Die Streitwagen haben euch eingeholt. Gleich noch einmal!' },
+    story: [{ at: 0, text: 'Die Ägypter jagen euch mitten ins Meer nach. Dreimal wird es knapp!', source: '2. Mose 14,23' }],
+    tricks: [
+      { at: 1000, hint: 'Eins von drei! Die Wagen jagen heran.', parts: [
+        { t: 76, kind: 'coral' }, { t: 114, kind: 'tallCoral' }, { t: 152, pit: 18 }, { t: 196, kind: 'coral' },
+      ] },
+      { at: 3500, hint: 'Zwei von drei! Unter den hohen Fischen durch, über die tiefen springen.', parts: [
+        { t: 76, kind: 'fish', hop: 1 }, { t: 110, pit: 20 }, { t: 158, kind: 'tallCoral' }, { t: 194, kind: 'fish', hop: 0 },
+      ] },
+      { at: 6000, hint: 'Drei von drei! Noch einmal alles geben.', parts: [
+        { t: 76, kind: 'coral' }, { t: 111, pit: 14 }, { t: 154, kind: 'tallCoral' }, { t: 189, pit: 22 }, { t: 240, kind: 'coral' },
+      ] },
+    ],
+    done: { text: 'Mose sagt: Habt keine Angst! Der HERR kämpft für euch.', source: '2. Mose 14,13–14' },
+  },
 }

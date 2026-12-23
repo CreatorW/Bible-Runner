@@ -1,7 +1,7 @@
 // Spielregeln ohne Browser: ein Aufruf von step() ist 1/60 Sekunde.
 // Physik, Tempo und Abstände folgen dem Chrome-Dino-Spiel.
 
-import type { Chapter, Line } from './chapter.ts'
+import type { Chapter, Extra, Line } from './chapter.ts'
 
 export const W = 600
 export const H = 150
@@ -44,7 +44,7 @@ const SIZE: Record<Kind, [w: number, h: number]> = {
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number; /** Im Dunkeln erst aus der Nähe zu sehen. */ dim?: boolean }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'caught' | 'retry' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'caught' | 'retry' | 'extra' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
@@ -118,9 +118,18 @@ export type State = {
   checkpoint: { dist: number; speed: number; chased: boolean; trick: number }
   events: Event[]
   seed: number
+  /** Der Lauf im Extra, sobald es begonnen hat, und das Bild, in dem es zu Ende war. */
+  extra: State | null
+  left: number
+  /** Nur im Extra selbst: seine Angaben, das letzte aufgesammelte Licht und der Stand beim Vers. */
+  detour: Extra | null
+  lit: number
+  word: number
+  tries: number
+  sign: { at: number; up: boolean } | null
 }
 
-export function newGame(chapter: Chapter, seed = 1): State {
+export function newGame(chapter: Chapter, seed = 1, detour: Extra | null = null): State {
   return {
     chapter,
     sparks: chapter.words?.map(({ at }) => ({ at, y: 48, got: false })) ?? (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
@@ -129,7 +138,84 @@ export function newGame(chapter: Chapter, seed = 1): State {
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
     pits: [], steps: [], base: BASE_Y, camera: 0, trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: chapter.pace?.[0].speed ?? START_SPEED, chased: false, trick: -1 }, events: [], seed,
+    extra: null, left: -IRIS, detour, lit: 0, word: 0, tries: 0, sign: null,
   }
+}
+
+/** So lange schließt und öffnet sich die Blende. */
+export const IRIS = 36
+const FAREWELL = 100
+/** Der Lauf, der gerade zu sehen ist. */
+export const current = (s: State) => s.mode === 'extra' ? s.extra! : s
+const finish = (s: State) => s.chapter.sections.at(-1)!.end
+
+function enterExtra(s: State) {
+  const extra = s.chapter.extra!
+  const { chased, lead } = s
+  const chapter: Chapter = {
+    finds: [], tricks: [], ...extra,
+    number: (extra.land ?? s.chapter).number, scene: '', intro: [], questions: [], goal: extra.done, treasure: [],
+    sections: [{ name: extra.title, end: extra.length }], obstacles: extra.obstacles && [extra.obstacles], extra: undefined,
+  }
+  // Bilder und Taste laufen weiter, damit Musik und Tippen nicht stocken.
+  s.extra = { ...newGame(chapter, s.seed, extra), mode: 'run', frame: s.frame, lit: s.frame, jumpHeld: s.jumpHeld }
+  stop(s, s.dist, 'extra')
+  Object.assign(s, { chased, lead })
+}
+
+function runExtra(s: State, input: Input) {
+  const sub = s.extra!
+  if (s.modeFrame < IRIS) return void sub.frame++
+  step(sub, input)
+  s.events = sub.events.map(e => e === 'end' ? 'right' : e)
+  if (sub.mode !== 'end' || sub.modeFrame < FAREWELL + IRIS) return
+  s.left = s.frame
+  if (s.dist === finish(s)) {
+    s.page = 1
+    s.events.push('treasure')
+    return setMode(s, 'end')
+  }
+  s.note = sub.chapter.goal
+  s.noteFrames = NOTE_FRAMES
+  s.checkpoint = { dist: s.dist, speed: s.speed, chased: s.chased, trick: -1 }
+  s.trail = []
+  s.obstacles = []
+  setMode(s, 'run')
+}
+/** Von 0 (zu) bis 1 (offen). */
+export function iris(s: State) {
+  const sub = s.extra
+  if (s.mode !== 'extra' || !sub) return Math.min(1, (s.frame - s.left) / IRIS)
+  if (s.modeFrame < IRIS) return 1 - s.modeFrame / IRIS
+  if (sub.mode === 'end' && sub.modeFrame > FAREWELL) return Math.max(0, 1 - (sub.modeFrame - FAREWELL) / IRIS)
+  return Math.min(1, (s.modeFrame - IRIS) / IRIS)
+}
+
+/** So weit läuft der Begleiter hinterher, und so viele Bilder später springt er. */
+export const PARTNER_BEHIND = 46
+export const partnerY = (s: State) => s.trail.at(-13)?.y ?? BASE_Y
+
+/** Zusätzliches Tempo der Hindernisse in einer Böe. */
+export const gust = (s: State) => s.detour?.wind && s.trick < 0 ? Math.max(0, Math.sin(s.dist / 420)) * 3.5 : 0
+
+/** Vom ersten Wort an hat man Zeit, sich den Vers zu merken. */
+const VERSE_FROM = 1900
+/** Beim Vers steht ein Wort oben und eins unten. Man springt oder läuft in das richtige. */
+function spell(s: State) {
+  const { verse } = s.detour!
+  s.sign ??= { at: Math.max(s.dist + W + 100, VERSE_FROM), up: random(s) < 0.5 }
+  const x = HERO_X + s.sign.at - s.dist - s.x
+  const took = x > 28 ? '' : s.y < 50 ? 'up' : s.y > 62 ? 'down' : ''
+  if (!took) return
+  const right = (took === 'up') === s.sign.up
+  s.sign = null
+  s.events.push(right ? 'spark' : 'wrong')
+  // Nach zwei falschen gibt es das Wort geschenkt.
+  if (!right && ++s.tries < 2) return
+  s.tries = 0
+  if (++s.word < verse!.length) return
+  stop(s, s.dist, 'end')
+  s.events.push('end')
 }
 
 /** Fünf Funken entlang einer Sprungkurve. */
@@ -181,6 +267,8 @@ export function step(s: State, input: Input) {
       return
     case 'quiz':
       return
+    case 'extra':
+      return runExtra(s, input)
     case 'parting':
       if (s.modeFrame >= PART_FRAMES) {
         s.seaOpen = true
@@ -207,6 +295,7 @@ export function step(s: State, input: Input) {
       return
     case 'end':
       if (!s.chapter.walk) s.x = Math.min(s.x + 3, 480)
+      if (pressed && s.modeFrame > 180 && s.page === 0 && !s.extra && s.chapter.extra?.at[0] === s.dist) return enterExtra(s)
       if (pressed && s.modeFrame > 180 && s.page <= treasure.length) {
         s.page++
         if (!s.chapter.walk) s.events.push(s.page > treasure.length ? 'end' : 'treasure')
@@ -509,7 +598,7 @@ function moveWorld(s: State) {
   if (s.trail.length > 60) s.trail.shift()
 
   for (const o of s.obstacles) {
-    o.x -= v + (o.roll ?? 0)
+    o.x -= v + (o.roll ?? 0) + gust(s)
     if (o.hop !== undefined) o.y = hopY(s, o)
   }
   for (const p of [...s.pits, ...s.steps]) p.x -= v
@@ -536,6 +625,9 @@ function moveWorld(s: State) {
   }
   spawn(s)
   collect(s)
+  if (s.detour?.verse) return spell(s)
+  const { extra } = s.chapter
+  if (extra && !s.extra && s.dist < finish(s) && (extra.at.length > 1 ? extra.at.some(at => reached(s, at, [FIND_Y])) : passed(extra.at[0]))) return enterExtra(s)
   if (s.chapter.serve && passed(s.chapter.serve.from)) return stop(s, s.chapter.serve.from, 'serve')
   if (s.chapter.sneak && passed(s.chapter.sneak.from)) return stop(s, s.chapter.sneak.from, 'sneak')
   if (s.chapter.still && passed(s.chapter.still.at)) return stop(s, s.chapter.still.at, 'still')
@@ -554,7 +646,7 @@ function moveWorld(s: State) {
     s.lead = Math.min(100, s.lead + (s.dist > chase.until ? 0.3 : 0.05))
   }
 
-  const hit = !s.hurt && s.obstacles.some(o => hits(s, o))
+  const hit = !s.hurt && s.obstacles.some(o => hits(s, o) || (s.detour?.partner && hits({ x: s.x - PARTNER_BEHIND, y: partnerY(s) }, o)))
   if ((s.trick >= 0 && hit) || (!s.jumping && s.pits.some(p => overPit(s, p)))) {
     s.stumbles++
     s.events.push('stumble')
@@ -590,11 +682,17 @@ function ask(s: State, question: number, dist: number) {
 /** Bei zwei Wegen liegt ein Fundstück auf beiden. */
 export const findHeights = ({ y = FIND_Y, alsoY }: Chapter['finds'][number]) => alsoY === undefined ? [y] : [y, alsoY]
 
+const reached = (s: State, at: number, heights: number[]) => {
+  const x = HERO_X + at - s.dist
+  return x <= s.x + 38 && x + FIND_SIZE >= s.x && heights.some(y => s.y <= y + FIND_SIZE && s.y + HERO_H >= y)
+}
+
 function collect(s: State) {
   for (const spark of s.sparks) {
     const x = HERO_X + spark.at - s.dist
     if (spark.got || x > s.x + 38 || x + 8 < s.x || s.y > spark.y + 8 || s.y + HERO_H < spark.y) continue
     spark.got = true
+    s.lit = s.frame
     s.stones++
     const { ration } = s.chapter
     const spare = ration ? s.sparks.filter(k => k.got).length - ration.enough : -1
@@ -604,8 +702,7 @@ function collect(s: State) {
     s.noteFrames = NOTE_FRAMES
   }
   s.chapter.finds.forEach((find, i) => {
-    const x = HERO_X + find.at - s.dist
-    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || !findHeights(find).some(y => s.y <= y + FIND_SIZE && s.y + HERO_H >= y)) return
+    if (s.found[i] || !reached(s, find.at, findHeights(find))) return
     s.found[i] = true
     s.note = find
     s.noteFrames = NOTE_FRAMES
@@ -613,7 +710,7 @@ function collect(s: State) {
   })
 }
 
-function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' | 'sneak' | 'serve') {
+function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' | 'sneak' | 'serve' | 'extra') {
   s.dist = dist
   s.noteFrames = 0
   s.chased = false
@@ -652,6 +749,7 @@ function spawn(s: State) {
   if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return
   if (s.chapter.gaps?.some(at => arrival > at - 500 && arrival < at + 700)) return
   if (s.chapter.forks?.some(({ at }) => arrival > at - 500 && arrival < at + FORK_W + 500)) return
+  if (s.chapter.extra?.at.some(at => arrival > at - 400 && arrival < at + 500)) return
   if (halt && arrival > halt - 400 && arrival < halt + 500) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 
@@ -702,7 +800,7 @@ function hopY(s: State, o: Obstacle) {
 
 const overPit = (s: State, p: { x: number; w: number }) => s.y >= BASE_Y && s.x + 17 > p.x && s.x + 25 < p.x + p.w
 
-function hits(s: State, o: Obstacle) {
+function hits(s: { x: number; y: number }, o: Obstacle) {
   const hero = { x: s.x + 9, y: s.y + 4, w: 22, h: HERO_H - 6 }
   return hero.x < o.x + o.w - 4 && hero.x + hero.w > o.x + 4 && hero.y < o.y + o.h - 2 && hero.y + hero.h > o.y + 4
 }

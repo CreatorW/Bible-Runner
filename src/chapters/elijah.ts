@@ -89,4 +89,13 @@ export const elijah: Chapter = {
     ['jars', 'boulder', 'stump', 'rock'],
     ['rock', 'boulder', 'thorns', 'thistle'],
   ],
+  extra: {
+    at: [SENT], title: 'Elisa kommt mit', length: 9000, from: 27500, hero: 'elijah', partner: 'man', obstacles: ['rock', 'bush', 'stump'],
+    story: [
+      { at: 0, text: 'Elisa pflügt auf dem Feld. Da wirft Elia ihm seinen Mantel um.', source: '1. Könige 19,19' },
+      { at: 1500, text: 'Elisa läuft mit! Er springt kurz nach dir. Spring darum etwas früher.', source: '1. Könige 19,20' },
+      { at: 5500, text: 'Elisa lässt alles zurück und hilft Elia.', source: '1. Könige 19,21' },
+    ],
+    done: { text: 'Elia ist nicht mehr allein. Siebentausend andere halten auch noch zu Gott.', source: '1. Könige 19,18.21' },
+  },
 }

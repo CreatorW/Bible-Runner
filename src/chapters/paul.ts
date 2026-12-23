@@ -94,4 +94,20 @@ export const paul: Chapter = {
     ['rock', 'jars', 'cart', 'stump'],
     ['wave', 'crest', 'wave', 'fish'],
   ],
+  extra: {
+    at: [15100], title: 'Drei Gefahren', length: 8300, from: -9500, hero: 'paul', obstacles: ['rock', 'boulder'],
+    story: [{ at: 0, text: 'Paulus reist und reist. Er schreibt von vielen Gefahren. Schaffst du drei?', source: '2. Korinther 11,26' }],
+    tricks: [
+      { at: 1000, hint: 'Gefahr auf Flüssen! Spring von Stein zu Stein.', parts: [
+        { t: 80, pit: 130 }, { t: 94, step: 20, y: 116 }, { t: 134, step: 18, y: 88 }, { t: 174, step: 19, y: 124 },
+      ] },
+      { at: 3400, hint: 'Gefahr in der Wüste! Manche Büsche rollen, andere stehen fest.', parts: [
+        { t: 76, kind: 'thorns' }, { t: 113, kind: 'tumbleweed', roll: 5 }, { t: 147, kind: 'scorpion' }, { t: 182, kind: 'tumbleweed', roll: 2 }, { t: 215, kind: 'thorns' },
+      ] },
+      { at: 5800, hint: 'Gefahr in der Stadt! Karren, Krüge und Tücher.', parts: [
+        { t: 76, kind: 'cart', roll: 5 }, { t: 110, kind: 'boulder' }, { t: 146, kind: 'banner' }, { t: 180, kind: 'jars' }, { t: 214, kind: 'cart', roll: 3 },
+      ] },
+    ],
+    done: { text: 'Später schreibt Paulus: Aus allem hat mich der Herr gerettet!', source: '2. Timotheus 3,11' },
+  },
 }

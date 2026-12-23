@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { david } from './david.ts'
 
 export const WALL = 6300
 export const BUILD = 8000
@@ -78,4 +79,14 @@ export const nehemiah: Chapter = {
     ['bricks', 'planks', 'bucket', 'ladder'],
     ['jars', 'bricks', 'boulder', 'banner'],
   ],
+  extra: {
+    at: [5550], title: 'Heimlich bei Nacht', length: 9000, land: david, from: 27500, hero: 'nehemiah', crew: ['man', 'builder'], night: 0.55, item: 'lamp', obstacles: ['bricks', 'boulder', 'rock'],
+    sparks: [900, 2400, 3900, 5400, 6900, 8300],
+    story: [
+      { at: 0, text: 'Nachts geht Nehemia heimlich los. Sammle Lampen, dann bleibt es hell!', source: 'Nehemia 2,12' },
+      { at: 3500, text: 'Die Mauer ist zerrissen, und die Tore sind verbrannt.', source: 'Nehemia 2,13' },
+      { at: 6300, text: 'An einer Stelle kommt nicht einmal sein Reittier durch.', source: 'Nehemia 2,14' },
+    ],
+    done: { text: 'Noch weiß niemand davon. Bald sagt Nehemia: Kommt, wir bauen die Mauer auf!', source: 'Nehemia 2,16–17' },
+  },
 }

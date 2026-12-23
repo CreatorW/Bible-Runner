@@ -25,7 +25,7 @@ import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
 import { noah } from './chapters/noah.ts'
-import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, stillStage, watch, type State } from './game.ts'
+import { ACTION_TAPS, MAX_SCORE, W, answer, current, newGame, score, step, stillStage, watch, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
@@ -102,7 +102,6 @@ function play(chapter: Chapter, again = false) {
   saved = false
   home = levels = false
   setPaused(false)
-  setText(heading, `Level ${CHAPTERS.indexOf(chapter) + 1}: ${chapter.title}`)
   canvas.ariaLabel = `Spielfeld: ${chapter.scene}`
   cards.replaceChildren(...chapter.finds.map(find => {
     const item = document.createElement('li')
@@ -179,6 +178,7 @@ function telling(s: State): [text: string, source: string] {
   const { intro, questions, treasure, finds, tricks, chase, goal } = s.chapter
   const join = (source: string, hint: string) => (source ? `${source} · ${hint}` : hint)
   switch (s.mode) {
+    case 'extra': return telling(s.extra!)
     case 'title': {
       const { who, text, source, action } = intro[s.line]
       const hint = action ? `${action} (${s.taps}/${ACTION_TAPS})` : s.line === intro.length - 1 ? `Tippe zum ${s.chapter.walk ? 'Losgehen' : 'Loslaufen'}` : `Tippe für weiter (${s.line + 1}/${intro.length})`
@@ -207,6 +207,7 @@ function telling(s: State): [text: string, source: string] {
     case 'caught': return [chase!.caught, '']
     case 'retry': return [`Fast! Gleich noch einmal. ${tricks[s.trick]?.hint ?? 'Spring über die Lücke!'}`, '']
     case 'end': {
+      if (s.detour) return [goal.text, goal.source]
       if (s.page === 0) return [goal.text, s.modeFrame > 180 ? join(goal.source, s.chapter.walk ? 'Tippe für weiter' : 'Tippe, um die Truhe zu öffnen') : goal.source]
       const page = treasure[s.page - 1]
       if (page) return [page.text, join(page.source, `Tippe für weiter (${s.page}/${treasure.length})`)]
@@ -215,8 +216,13 @@ function telling(s: State): [text: string, source: string] {
       const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < finds.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alle Fundstücke!'
       const last = s.sparks.length && !s.chapter.loop ? `${s.chapter.sparkName ?? 'Funken'} ${s.sparks.filter(k => k.got).length}/${s.chapter.ration?.enough ?? s.sparks.length}` : `Gestolpert ${s.stumbles}-mal`
       const compared = record === undefined ? '' : score(s) > record ? ' Neuer Rekord!' : ` Dein Rekord: ${record}.`
-      return [`${score(s)} von ${MAX_SCORE} Punkten.${compared} ${verdict}`, `Funde ${found}/${finds.length} · Fragen ${s.solved}/${questions.length} · ${last}`]
+      return [`${score(s)} von ${MAX_SCORE} Punkten.${compared} ${verdict}`, `Funde ${found}/${finds.length} · Fragen ${s.solved}/${questions.length} · ${last}${s.chapter.extra!.at.length > 1 ? ` · Geheimtür ${s.extra ? 1 : 0}/1` : ''}`]
     }
+  }
+  const verse = s.detour?.verse
+  if (verse) {
+    const words = verse.map(([right]) => right)
+    return [s.sign && s.sign.at - s.dist < 600 || s.word ? `Welches Wort kommt jetzt? „${[...words.slice(0, s.word), '…'].join(' ')}“` : `Merke dir den Vers: „${words.join(' ')}“`, s.chapter.story[0].source]
   }
   if (s.trick >= 0) return [tricks[s.trick].hint, '']
   const line = s.noteFrames > 0 && s.note ? s.note : s.chapter.story.findLast(({ at }) => s.dist >= at)!
@@ -243,15 +249,18 @@ function setText(element: HTMLElement, text: string) {
 }
 
 function showStatus(s: State) {
-  const { sections, intro, questions } = s.chapter
-  const done = (s.dist / sections.at(-1)!.end) * 100
+  const { intro, questions } = s.chapter
+  const run = current(s)
+  const { detour } = run
+  const done = (detour?.verse ? run.word / detour.verse.length : run.dist / run.chapter.sections.at(-1)!.end) * 100
+  track.classList.toggle('extra', !!detour)
   track.style.setProperty('--done', `${done}%`)
   track.ariaValueNow = String(Math.floor(done))
   // Der Verfolger rückt auf der Leiste an die eigene Marke heran.
-  foe.hidden = !s.chased
-  foe.style.left = `${done - s.lead * 0.15}%`
+  foe.hidden = !run.chased
+  foe.style.left = `${done - run.lead * 0.15}%`
   icons.forEach((icon, i) => icon.classList.toggle('found', s.found[i]))
-  setText(points, s.chapter.walk ? '' : String(score(s)))
+  setText(points, s.chapter.walk ? '' : detour?.item ? `${run.sparks.filter(k => k.got).length}/${run.sparks.length}` : String(score(s)))
   cards.hidden = !(s.mode === 'title' && intro[s.line].finds)
   choices.hidden = s.mode !== 'quiz' || paused
   if (s.mode === 'quiz') answers.forEach((button, i) => setText(button, `${i + 1}. ${questions[s.question].answers[i]}`))
@@ -322,7 +331,7 @@ soundButton.onclick = () => {
   store(save)
   soundButton.blur()
 }
-const pauseRun = () => { if (!home && state.mode === 'run') setPaused(true) }
+const pauseRun = () => { if (!home && (state.mode === 'run' || state.mode === 'extra')) setPaused(true) }
 addEventListener('blur', pauseRun)
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseRun() })
 
@@ -342,7 +351,7 @@ function loop(now: number) {
     step(state, { jump: held || tapped })
     tapped = false
     saveResult()
-    audio.update(state)
+    audio.update(state.mode === 'extra' ? { ...state.extra!, events: state.events } : state)
   }
   if (!home) {
     draw(state)
@@ -353,7 +362,9 @@ function loop(now: number) {
   document.body.classList.toggle('home', home)
   document.body.classList.toggle('levels', levels)
   document.body.classList.toggle('panel', panel)
-  heading.hidden = !home && (panel || state.mode !== 'title')
+  const extra = !home && state.mode === 'extra' && state.modeFrame < 170 ? state.extra : null
+  heading.hidden = !home && (panel || (state.mode !== 'title' && !extra))
+  if (!home) setText(heading, extra ? extra.chapter.title : `Level ${CHAPTERS.indexOf(state.chapter) + 1}: ${state.chapter.title}`)
   if (home) drawHome(homeFrame)
   const [text, verse] = home ? [levels ? 'Welches Level?' : '', ''] : paused ? ['Pause', state.chapter.walk ? 'Gehen: gedrückt halten oder Leertaste' : 'Springen: tippen oder Leertaste'] : telling(state)
   const shown = home || paused ? text : garble(state, text)

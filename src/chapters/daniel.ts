@@ -86,4 +86,10 @@ export const daniel: Chapter = {
     ['boulder', 'jars', 'bricks', 'banner'],
     ['cart', 'jars', 'boulder', 'bricks'],
   ],
+  extra: {
+    at: [7400], title: 'Daniels Dank', length: 99999, from: 27500, pace: [{ at: 0, speed: 5.5 }],
+    verse: [['Gepriesen', 'Vergessen'], ['sei', 'war'], ['der Name', 'das Gold'], ['Gottes', 'des Königs'], ['von Ewigkeit', 'von gestern'], ['zu Ewigkeit!', 'bis morgen!']],
+    story: [{ at: 0, text: 'Merke dir den Vers!', source: 'Daniel 2,20' }],
+    done: { text: 'Gott hat Daniel nachts den Traum gezeigt. Darum lobt und dankt er ihm.', source: 'Daniel 2,19–23' },
+  },
 }

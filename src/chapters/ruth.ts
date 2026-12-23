@@ -83,4 +83,15 @@ export const ruth: Chapter = {
     ['sheaf', 'jars', 'bush'],
     ['jars', 'rock', 'cart', 'bush'],
   ],
+  extra: {
+    at: [16800], title: 'Zurück zu Noomi', length: 8000, from: 16600, back: true, hero: 'rut', waiting: 'noomi', obstacles: ['sheaf', 'rock', 'bird'],
+    story: [
+      { at: 0, text: 'Es ist Abend. Rut läuft mit dem Korn zurück zu Noomi.', source: 'Rut 2,17–18' },
+      { at: 5500, text: 'Auch von ihrem Essen hat sie etwas für Noomi aufgehoben.', source: 'Rut 2,18' },
+    ],
+    tricks: [{ at: 3300, hint: 'Vorsicht, Karren! Dazwischen ist ein Graben.', parts: [
+      { t: 76, kind: 'sheaf' }, { t: 112, pit: 18 }, { t: 158, kind: 'cart', roll: 4 }, { t: 196, kind: 'sheaf' }, { t: 232, kind: 'cart', roll: 2 },
+    ] }],
+    done: { text: 'Noomi staunt: Gesegnet sei, der so freundlich zu dir war!', source: 'Rut 2,19' },
+  },
 }

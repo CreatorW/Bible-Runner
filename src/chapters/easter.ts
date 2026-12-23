@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { jacob } from './jacob.ts'
 
 export const GARDEN = 8000
 export const GRAVE = 17000
@@ -79,4 +80,21 @@ export const easter: Chapter = {
     ['rock', 'bush', 'stump', 'thorns'],
     ['rock', 'bush', 'boulder', 'jars'],
   ],
+  extra: {
+    at: [22800], title: 'Zurück aus Emmaus', length: 8800, land: jacob, from: 38000, back: true, hero: 'man', crew: ['simon'], item: 'heart', obstacles: ['rock', 'bush', 'bird'],
+    sparks: [1300, 5000, 7900],
+    story: [
+      { at: 0, text: 'In Emmaus bricht Jesus das Brot, und zwei Jünger erkennen ihn! Schnell zurück!', source: 'Lukas 24,30–33' },
+      { at: 4200, text: 'Unterwegs hatte er ihnen die Schrift erklärt. Da brannte ihr Herz!', source: 'Lukas 24,27.32' },
+    ],
+    tricks: [
+      { at: 2100, hint: 'Der Heimweg am Abend! Steine rollen, und ein Graben ist breit.', parts: [
+        { t: 76, kind: 'rock' }, { t: 112, kind: 'rockfall', roll: 4 }, { t: 146, pit: 24 }, { t: 196, kind: 'bush' }, { t: 230, kind: 'boulder' },
+      ] },
+      { at: 5800, hint: 'Über den Bach! Spring von Stein zu Stein.', parts: [
+        { t: 80, pit: 130 }, { t: 95, step: 18, y: 130 }, { t: 134, step: 18, y: 110 }, { t: 174, step: 18, y: 130 },
+      ] },
+    ],
+    done: { text: 'In Jerusalem hören sie: Der Herr ist wirklich auferstanden!', source: 'Lukas 24,33–34' },
+  },
 }

@@ -69,4 +69,20 @@ export const babel: Chapter = {
     ['bricks', 'bucket', 'planks', 'ladder'],
     ['jars', 'rock', 'bush', 'boulder'],
   ],
+  extra: {
+    at: [15100], title: 'Drei Stockwerke', length: 8000, from: 8600, obstacles: ['bricks', 'planks'],
+    story: [{ at: 0, text: 'Der Turm soll bis an den Himmel reichen. Hinauf, Stockwerk für Stockwerk!', source: '1. Mose 11,4' }],
+    tricks: [
+      { at: 1000, hint: 'Das erste Stockwerk! Zwei Stufen, dann weit hinunter.', parts: [
+        { t: 80, pit: 96 }, { t: 93, step: 22, y: 106 }, { t: 134, step: 20, y: 74 }, { t: 222, kind: 'bricks' },
+      ] },
+      { at: 3400, hint: 'Das zweite Stockwerk! Drei Stufen, jede höher als die letzte.', parts: [
+        { t: 80, pit: 136 }, { t: 92, step: 24, y: 106 }, { t: 136, step: 24, y: 70 }, { t: 180, step: 24, y: 34 },
+      ] },
+      { at: 5700, hint: 'Das dritte Stockwerk! Die Stufen sind schmal. Hinauf und wieder hinunter.', parts: [
+        { t: 78, pit: 162 }, { t: 92, step: 16, y: 122 }, { t: 130, step: 16, y: 88 }, { t: 168, step: 16, y: 62 }, { t: 208, step: 14, y: 118 },
+      ] },
+    ],
+    done: { text: 'So hoch! Und doch steigt Gott erst herab, um den Turm zu sehen.', source: '1. Mose 11,5' },
+  },
 }

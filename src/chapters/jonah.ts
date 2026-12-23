@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { paul } from './paul.ts'
 
 export const SHIP = 2450
 export const SWALLOWED = 8000
@@ -78,4 +79,12 @@ export const jonah: Chapter = {
     ['coral', 'tallCoral', 'fish'],
     ['rock', 'boulder', 'jars', 'cart'],
   ],
+  extra: {
+    at: [24650], title: 'Der heiße Wind', length: 9000, land: paul, from: -9500, hero: 'jonah', wind: '#f0a04a', obstacles: ['tumbleweed', 'bird', 'scorpion'],
+    story: [
+      { at: 0, text: 'Gott schickt einen heißen Ostwind. In den Böen kommt alles schneller heran!', source: 'Jona 4,8' },
+      { at: 4500, text: 'Die Sonne brennt. Jona ist ganz matt.', source: 'Jona 4,8' },
+    ],
+    done: { text: 'Gott fragt Jona: Ist es recht, dass du so zornig bist?', source: 'Jona 4,9' },
+  },
 }

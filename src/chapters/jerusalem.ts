@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { easter } from './easter.ts'
 
 export const RIDE = 6000
 export const TEMPLE = 8000
@@ -78,4 +79,15 @@ export const jerusalem: Chapter = {
     ['stall', 'jars', 'sheep', 'cart'],
     ['jar', 'jars', 'bricks', 'cart'],
   ],
+  extra: {
+    at: [SUPPER], title: 'Nachts im Garten', length: 9000, land: easter, from: -9800, hero: 'john', night: 0, item: 'lamp', obstacles: ['rock', 'bush', 'stump'],
+    sparks: [900, 2400, 3900, 5400, 6900, 8300],
+    story: [
+      { at: 0, text: 'Sie gehen in den Garten Gethsemane. Sammle Lampen, dann bleibt es hell.', source: 'Matthäus 26,30.36' },
+      { at: 2600, text: 'Jesus betet: Vater, nicht mein Wille soll geschehen, sondern deiner!', source: 'Lukas 22,42' },
+      { at: 4900, text: 'Die Jünger sollen wach bleiben und beten. Aber sie schlafen ein.', source: 'Lukas 22,40.45' },
+      { at: 6900, text: 'Bewaffnete Männer nehmen Jesus gefangen. Da fliehen alle Jünger.', source: 'Matthäus 26,47–56' },
+    ],
+    done: { text: 'Jesus wehrt sich nicht. Er weiß: So haben es die Propheten vorausgesagt.', source: 'Matthäus 26,52–56' },
+  },
 }

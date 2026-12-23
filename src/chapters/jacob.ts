@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { david } from './david.ts'
 
 export const BETHEL = 8000
 export const AWAKE = 15400
@@ -77,4 +78,16 @@ export const jacob: Chapter = {
     ['rock', 'bush', 'boulder'],
     ['rock', 'bush', 'jars', 'boulder'],
   ],
+  extra: {
+    at: [16200], title: 'Bei Laban', length: 7500, land: david, from: 300, hero: 'jacob', waiting: 'rahel', obstacles: ['rock', 'bush', 'stump'],
+    story: [
+      { at: 0, text: 'Jakob kommt zu Laban. Am Brunnen trifft er Rahel mit ihren Schafen.', source: '1. Mose 29,9–10' },
+      { at: 2200, text: 'Sieben Jahre arbeitet Jakob für Rahel. Sie kommen ihm vor wie ein paar Tage.', source: '1. Mose 29,20' },
+      { at: 5600, text: 'Doch Laban betrügt ihn. Jakob muss noch einmal sieben Jahre arbeiten.', source: '1. Mose 29,25–27' },
+    ],
+    tricks: [{ at: 3600, hint: 'Labans Schafe hüpfen durcheinander! Drüber oder drunter durch?', parts: [
+      { t: 76, kind: 'sheep', hop: 0 }, { t: 112, kind: 'sheep', hop: 1 }, { t: 147, kind: 'boulder' }, { t: 184, kind: 'sheep', hop: 0 }, { t: 220, kind: 'sheep', hop: 1 },
+    ] }],
+    done: { text: 'Rahel wird seine Frau. Später sagt Gott: Geh wieder nach Hause, ich bin bei dir!', source: '1. Mose 29,28 und 31,3' },
+  },
 }

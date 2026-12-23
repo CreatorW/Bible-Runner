@@ -25,7 +25,7 @@ import { pentecost } from '../src/chapters/pentecost.ts'
 import { paul } from '../src/chapters/paul.ts'
 import { newCreation } from '../src/chapters/newCreation.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, current, gust, FIND_Y, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
 const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, pentecost, paul, newCreation, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
@@ -103,29 +103,39 @@ function createPlayer() {
     }
     if (plan.length) return { jump: plan.shift()! }
     const front = s.x + 31
+    if (s.detour?.verse) return { jump: !!s.sign?.up && HERO_X + s.sign.at - s.dist - s.x < 28 + velocity(s) * 14 }
+    const door = s.chapter.extra && s.chapter.extra.at.length > 1 && !s.extra && s.chapter.extra.at.find(at => HERO_X + at + FIND_SIZE - s.dist > s.x)
+    if (door && HERO_X + door - s.dist - front < velocity(s) * 11) return { jump: true }
     const fork = s.chapter.forks?.find(f => s.dist > f.at - 200 && s.dist < f.at + 480)
     if (fork) return { jump: fork.up && s.y === 92 && s.dist > fork.at - 90 && s.dist < fork.at }
     const find = s.chapter.finds.find((f, i) => !s.found[i] && HERO_X + f.at + FIND_SIZE - s.dist > s.x)
-    if (find && HERO_X + find.at - s.dist - front < velocity(s) * 11) return { jump: true }
+    if (find && HERO_X + find.at - s.dist - front < velocity(s) * 9) return { jump: true }
     const spark = s.sparks.find(k => !k.got && HERO_X + k.at + 8 - s.dist > s.x)
     const full = s.chapter.ration && s.sparks.filter(k => k.got).length >= s.chapter.ration.enough
     if (spark && (full || !s.chapter.ration) && HERO_X + spark.at - s.dist - front < (s.chapter.words ? velocity(s) * 11 : full ? velocity(s) * 4 : 0)) return { jump: true }
     const next = s.obstacles.find(o => o.x + o.w > s.x + 6 && !HANGING.includes(o.kind) && o.y + o.h > 90)
-    return { jump: !!next && next.x - front < velocity(s) * 11 }
+    return { jump: !!next && next.x - front < (velocity(s) + gust(s)) * (s.detour?.partner ? 15 : 11) }
   }
 }
+
+/** Nach dem Tippen am Ziel folgt manchmal noch das Extra. */
+const over = (s: State) => s.mode === 'end' && (s.extra !== null || s.chapter.extra!.at[0] !== s.dist)
 
 for (const chapter of CHAPTERS) {
   test(`${chapter.title}: jeder Zufallsverlauf ist mit voller Punktzahl zu schaffen`, () => {
     for (let seed = 1; seed <= 200; seed++) {
       const s = newGame(chapter, seed)
       const player = createPlayer()
-      for (let i = 0; i < 9000 && s.mode !== 'end'; i++) {
-        step(s, player(s))
+      for (let i = 0; i < 14000 && !over(s); i++) {
+        step(s, player(current(s)))
         if (s.mode === 'quiz') answer(s, chapter.questions[s.question].right)
       }
       assert.equal(s.mode, 'end', `Verlauf ${seed} endet bei ${s.dist}`)
       assert.equal(s.stumbles, 0, `Verlauf ${seed} erzwingt ein Stolpern`)
+      const { extra } = s
+      assert.ok(extra, 'Das Extra kommt immer')
+      assert.equal(extra.stumbles, 0, `Verlauf ${seed} erzwingt ein Stolpern im Extra`)
+      assert.ok(extra.found.every(Boolean) && extra.sparks.every(k => k.got), `Verlauf ${seed}: im Extra fehlt ${extra.sparks.filter(k => !k.got).map(k => k.at)}`)
       assert.equal(score(s), MAX_SCORE, `Verlauf ${seed}: ${s.found} ${s.sparks.filter(k => !k.got).map(k => k.at)}`)
     }
   })
@@ -134,17 +144,21 @@ for (const chapter of CHAPTERS) {
     const s = newGame(chapter, 1)
     const player = createPlayer()
     const reached: number[] = []
-    while (s.mode !== 'end') {
-      const before = s.trick
-      step(s, player(s))
+    const detours: number[] = []
+    while (!over(s)) {
+      const before = current(s).trick
+      step(s, player(current(s)))
       if (s.mode === 'quiz') answer(s, chapter.questions[s.question].right)
-      if (s.trick < 0 || s.trick === before) continue
-      reached.push(s.trick)
-      for (let offset = 0; offset < 5; offset++) assert.ok(solve(s, 5, offset), `Stelle ${s.trick}: zu enges Zeitfenster`)
-      const idle = copy(s)
+      const run = current(s)
+      if (run.trick < 0 || run.trick === before) continue
+      ;(run.detour ? detours : reached).push(run.trick)
+      const where = `${run.detour?.title ?? ''} Stelle ${run.trick}`
+      for (let offset = 0; offset < 5; offset++) assert.ok(solve(run, 5, offset), `${where}: zu enges Zeitfenster`)
+      const idle = copy(run)
       while (idle.trick >= 0 && idle.mode === 'run') step(idle, WAIT)
-      assert.equal(idle.mode, 'retry', `Stelle ${s.trick}: geht auch ohne Springen`)
+      assert.equal(idle.mode, 'retry', `${where}: geht auch ohne Springen`)
     }
+    assert.deepEqual(detours, (chapter.extra!.tricks ?? []).map((_, i) => i))
     assert.deepEqual(reached, chapter === newCreation ? [] : [0, 1, 2])
   })
 }
@@ -183,7 +197,7 @@ test('vor Jericho wird es von Tag zu Tag dichter', () => {
 
 test('auf Ruts Feld geht es im Kreis, bis genug Ähren gesammelt sind', () => {
   const start = () => {
-    const s = newGame({ ...ruth, tricks: [], obstacles: undefined })
+    const s = newGame({ ...ruth, tricks: [], obstacles: undefined, extra: undefined })
     return Object.assign(s, { mode: 'run', dist: ruth.loop!.from })
   }
   const { from, to, need, laps } = ruth.loop!
@@ -427,4 +441,53 @@ test('die Streitwagen holen ein, wer oft stolpert', () => {
   s.dist = exodus.chase!.from[0] - 1
   while (s.mode === 'run') step(s, WAIT)
   assert.equal(s.mode, 'caught')
+})
+
+/** Läuft bis ins Extra, ohne sich um den Rest zu kümmern. */
+function enter(chapter: State['chapter'], jumpAtDoor = true) {
+  const at = chapter.extra!.at
+  const s = newGame({ ...chapter, tricks: [], obstacles: undefined })
+  Object.assign(s, { mode: 'run', dist: at[0] - 300 })
+  while (s.mode === 'run') step(s, { jump: jumpAtDoor && at.length > 1 && s.dist > at[0] - 80 })
+  while (s.mode === 'end' && at[0] === s.dist) step(s, { jump: s.frame % 2 === 0 })
+  return s
+}
+
+test('beim Vers kommt ein falsches Wort noch einmal, danach hilft das Spiel', () => {
+  const s = enter(david)
+  const wrong = () => {
+    const { word, tries } = s.extra!
+    while (s.extra!.word === word && s.extra!.tries === tries) step(s, { jump: !!s.extra!.sign && !s.extra!.sign.up && HERO_X + s.extra!.sign.at - s.extra!.dist - s.extra!.x < 105 })
+  }
+  wrong()
+  assert.equal(s.extra!.word, 0)
+  wrong()
+  assert.equal(s.extra!.word, 1)
+})
+
+test('wer die geheimen Türen verpasst, kommt trotzdem ans Ziel', () => {
+  const s = enter(sinai, false)
+  assert.equal(s.mode, 'end')
+  assert.equal(s.extra, null)
+})
+
+test('nach dem Extra geht der Lauf an derselben Stelle weiter, am Ziel öffnet sich die Truhe', () => {
+  for (const [chapter, mode] of [[fall, 'run'], [nativity, 'end']] as const) {
+    const s = enter({ ...chapter, extra: { ...chapter.extra!, obstacles: undefined, tricks: [] } })
+    const { dist, stumbles } = s
+    while (s.mode === 'extra') step(s, WAIT)
+    assert.equal(s.mode, mode)
+    assert.equal(s.dist, dist)
+    assert.equal(s.stumbles, stumbles)
+    assert.equal(s.page, mode === 'end' ? 1 : 0)
+  }
+})
+
+test('auch der Begleiter darf nicht hängen bleiben', () => {
+  const s = enter({ ...noah, extra: { ...noah.extra!, obstacles: undefined } })
+  while (s.extra!.dist < 500) step(s, WAIT)
+  s.extra!.obstacles.push({ kind: 'rock', x: 100, y: 114, w: 36, h: 26, gap: 0 })
+  step(s, WAIT)
+  assert.equal(s.extra!.stumbles, 1)
+  assert.equal(s.stumbles, 0)
 })

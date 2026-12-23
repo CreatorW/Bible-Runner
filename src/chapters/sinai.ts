@@ -81,4 +81,14 @@ export const sinai: Chapter = {
     ['rock', 'boulder', 'bush'],
     ['rock', 'boulder', 'thorns', 'scorpion'],
   ],
+  extra: {
+    at: [24900, 25500], title: 'Die Felsspalte', length: 6600, from: 9700, hero: 'hero', obstacles: ['rock', 'boulder', 'rockfall'],
+    platforms: [{ at: 2510, w: 280, y: 84 }, { at: 2850, w: 360, y: 44 }],
+    finds: [{ name: 'Gottes Güte', sprite: 'smallCloud', at: 3000, y: 8, text: 'Gottes Güte zieht vorüber! Seine Hand deckt Mose zu, bis er vorbei ist.', source: '2. Mose 33,19.22' }],
+    story: [
+      { at: 0, text: 'Geheimer Weg gefunden! Mose bittet Gott: Lass mich deine Herrlichkeit sehen!', source: '2. Mose 33,18' },
+      { at: 2200, text: 'Gott stellt Mose in eine Felsspalte. Spring hinauf!', source: '2. Mose 33,21–22' },
+    ],
+    done: { text: 'Gott ruft: Der HERR ist barmherzig, gnädig, geduldig und voller Treue!', source: '2. Mose 34,6' },
+  },
 }

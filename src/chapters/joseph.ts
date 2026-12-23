@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { jerusalem } from './jerusalem.ts'
 
 export const EGYPT = 4300
 export const PALACE = 8000
@@ -74,4 +75,14 @@ export const joseph: Chapter = {
     ['jars', 'sack'],
     ['rock', 'thistle', 'thorns', 'boulder'],
   ],
+  extra: {
+    at: [6900], title: 'Im Gefängnis', length: 9000, land: jerusalem, from: 28000, hero: 'josephSlave', night: 0.3, item: 'lamp', obstacles: ['jar', 'jars', 'boulder'],
+    sparks: [900, 2400, 3900, 5400, 6900, 8300],
+    story: [
+      { at: 0, text: 'Josef ist unschuldig im Gefängnis! Sammle Lampen, dann bleibt es hell.', source: '1. Mose 39,20 und 40,15' },
+      { at: 3500, text: 'Aber Gott ist auch hier bei Josef.', source: '1. Mose 39,21' },
+      { at: 6000, text: 'Josef erklärt zwei Gefangenen ihre Träume. Alles kommt genau so.', source: '1. Mose 40,5–22' },
+    ],
+    done: { text: 'Endlich lässt der Pharao Josef holen. Schnell heraus aus dem Gefängnis!', source: '1. Mose 41,14' },
+  },
 }

@@ -37,6 +37,8 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 - Wo die Bibel nichts sagt, erfindet das Spiel keine Aussage. Spielerische Zutaten bleiben als solche erkennbar.
 - Jesus wird nie gesteuert. Man spielt Menschen, die ihm begegnen.
 
+- **Etwas Eigenes je Level:** Jedes Level außer dem Kreuz hat eine Zusatzstrecke (`extra` im Kapitel): zweiter Akt, Rückweg, Prüfung in drei Stufen, geheime Tür, Helfer-Auftrag, Begleiter, Nacht, Bibelvers oder Wind. Sie kostet keine Punkte.
+
 ## 4. Storyboard
 
 ### Akt I: Anfang

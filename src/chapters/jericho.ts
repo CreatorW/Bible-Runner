@@ -72,4 +72,14 @@ export const jericho: Chapter = {
     ['rock', 'bush', 'jars', 'boulder'],
     ['rock', 'bush', 'jars', 'boulder', 'thorns'],
   ],
+  extra: {
+    at: [6300, 7100], title: 'Rahabs Fenster', length: 6600, from: 10600, hero: 'man', crew: ['simon'], night: 0.55, obstacles: ['rock', 'bush', 'boulder'],
+    finds: [{ name: 'Rahabs Vertrauen', sprite: 'heart', at: 3300, text: 'Rahab sagt: Euer Gott ist Gott, oben im Himmel und unten auf der Erde!', source: 'Josua 2,11' }],
+    story: [
+      { at: 0, text: 'Geheimer Weg gefunden! So entkamen die zwei Kundschafter aus Jericho.', source: 'Josua 2,1–2.15' },
+      { at: 2000, text: 'Rahab versteckt sie auf dem Dach und lässt sie am Seil durchs Fenster hinab.', source: 'Josua 2,6.15' },
+      { at: 4600, text: 'Drei Tage bleiben sie in den Bergen. Niemand findet sie.', source: 'Josua 2,22' },
+    ],
+    done: { text: 'Sie sagen zu Josua: Gott hat uns das ganze Land gegeben!', source: 'Josua 2,24' },
+  },
 }

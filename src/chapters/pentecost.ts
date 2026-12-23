@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { solomon } from './solomon.ts'
 
 export const CITY = 4300
 export const WIND = 8000
@@ -79,4 +80,13 @@ export const pentecost: Chapter = {
     ['jars', 'cart', 'bricks', 'tumbleweed'],
     ['jars', 'cart', 'boulder', 'bricks'],
   ],
+  extra: {
+    at: [BAPTISM], title: 'Er kann springen!', length: 7600, land: solomon, from: -4000, hero: 'mason', partner: 'man', obstacles: ['jar', 'rock', 'jars'],
+    story: [
+      { at: 0, text: 'Ein Mann konnte nie laufen. Petrus sagt: Im Namen von Jesus, steh auf!', source: 'Apostelgeschichte 3,2.6' },
+      { at: 1500, text: 'Er springt vor Freude, immer kurz nach dir. Spring darum etwas früher!', source: 'Apostelgeschichte 3,8' },
+      { at: 5000, text: 'Er geht mit in den Tempel und lobt Gott.', source: 'Apostelgeschichte 3,8' },
+    ],
+    done: { text: 'Alle staunen. Petrus sagt: Jesus hat diesen Mann gesund gemacht!', source: 'Apostelgeschichte 3,10.16' },
+  },
 }

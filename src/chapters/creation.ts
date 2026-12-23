@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { nativity } from './nativity.ts'
 
 /** Ein Schöpfungstag dauert so viele Pixel. */
 export const DAY = 3000
@@ -65,4 +66,14 @@ export const creation: Chapter = {
       { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 122, kind: 'bush' }, { t: 120, kind: 'vine', hang: 30 }, { t: 168, kind: 'rock' }, { t: 166, kind: 'vine', hang: 30 },
     ] },
   ],
+  extra: {
+    at: [10950], title: 'Sterne in der Nacht', length: 9000, land: nativity, from: 27500, night: 0, item: 'star', obstacles: ['bush', 'rock', 'boulder'],
+    sparks: [900, 2400, 3900, 5400, 6900, 8300],
+    story: [
+      { at: 0, text: 'Es ist Nacht. Fang die Sterne, dann bleibt es hell um dich!', source: '1. Mose 1,16' },
+      { at: 3500, text: 'Gott macht auch ein kleineres Licht für die Nacht: den Mond.', source: '1. Mose 1,16' },
+      { at: 6300, text: 'Die Lichter am Himmel zeigen Tage und Jahre an.', source: '1. Mose 1,14' },
+    ],
+    done: { text: 'Mond und Sterne leuchten über der Erde. Und Gott sieht, dass es gut ist.', source: '1. Mose 1,16–18' },
+  },
 }

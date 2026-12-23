@@ -1,4 +1,5 @@
 import type { Chapter } from '../chapter.ts'
+import { joseph } from './joseph.ts'
 
 export const CAMP = 8000
 export const PROMISE = 17000
@@ -70,4 +71,12 @@ export const abraham: Chapter = {
     ['rock', 'jars', 'bush', 'boulder'],
     ['rock', 'jars', 'bush', 'boulder'],
   ],
+  extra: {
+    at: [5550], title: 'Durch die Wüste', length: 9000, land: joseph, from: -9500, hero: 'abraham', crew: ['sara'], wind: '#d9b36c', obstacles: ['tumbleweed', 'bird'],
+    story: [
+      { at: 0, text: 'Der Weg ist weit und windig. In den Böen kommt alles schneller heran!', source: '1. Mose 12,4–5' },
+      { at: 4500, text: 'Abraham weiß nicht, wohin er kommt. Aber er vertraut Gott.', source: 'Hebräer 11,8' },
+    ],
+    done: { text: 'Im Land Kanaan sagt Gott: Deinen Nachkommen will ich dieses Land geben!', source: '1. Mose 12,7' },
+  },
 }

@@ -1,5 +1,5 @@
 import type { Kind } from './game.ts'
-import type { Name } from './sprites.ts'
+import type { Name, Person } from './sprites.ts'
 
 export type Line = { who?: 'Mose' | 'Frau'; text: string; source: string }
 
@@ -17,6 +17,37 @@ export type TrickPart = { t: number } & (
       hop?: number
     }
 )
+
+/** Das Besondere eines Levels: eine eigene kleine Strecke mitten im Lauf. Sie kostet keine Punkte. */
+export type Extra = Pick<Partial<Chapter>, 'finds' | 'tricks' | 'platforms' | 'sparks' | 'chase' | 'pace'> & {
+  /** Hier beginnt es, am Ziel des Levels erst nach dem Tippen. Mehrere Stellen sind geheime Türen: Man muss hineinspringen. */
+  at: number[]
+  title: string
+  length: number
+  story: Chapter['story']
+  done: Line
+  /** Landschaft, sonst die eigene, ab der Strecke `from`. */
+  land?: Chapter
+  from: number
+  /** Es geht zurück, nach links. */
+  back?: true
+  /** Wer läuft, und wer hinterher. Ohne Angabe wie im Level. */
+  hero?: Person | 'hero'
+  crew?: Person[]
+  /** Springt kurz nach der Figur, und auch er darf nicht hängen bleiben. */
+  partner?: Name | Person
+  /** Steht am Ende und wartet. */
+  waiting?: Person
+  /** Nur ein Lichtkreis ist zu sehen. Er schrumpft, Funken machen ihn wieder groß. Die Zahl verdunkelt eine helle Landschaft. */
+  night?: number
+  /** Böen in dieser Farbe treiben die Hindernisse schneller heran. */
+  wind?: string
+  /** So sehen die Funken aus. */
+  item?: Name
+  obstacles?: Kind[]
+  /** Der Vers, Stück für Stück: das richtige Wort und ein falsches. */
+  verse?: [right: string, wrong: string][]
+}
 
 /** Alles, was ein Kapitel ausmacht. Strecken sind Pixel seit dem Start. */
 export type Chapter = {
@@ -44,6 +75,7 @@ export type Chapter = {
   garbleFrom?: number
   /** Ebenen, auf denen man landen und weiterlaufen kann. `y` ist die Oberkante. */
   platforms?: { at: number; w: number; y: number; /** So hoch, dass darunter ein eigener Weg mit Hindernissen läuft. */ over?: boolean }[]
+  extra?: Extra
   /** Hindernisse je Abschnitt. */
   obstacles?: Kind[][]
   /** Hier beginnt jede Runde. Von Runde zu Runde stehen die Hindernisse dichter. */

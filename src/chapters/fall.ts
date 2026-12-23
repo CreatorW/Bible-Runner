@@ -68,4 +68,13 @@ export const fall: Chapter = {
     ['rock', 'bush', 'thistle', 'vine'],
     ['bush', 'thistle', 'thorns', 'boulder', 'thornVine'],
   ],
+  extra: {
+    at: [24300], title: 'Brot vom Acker', length: 9000, from: 27500, hero: 'adamFur', waiting: 'eveFur', item: 'grain', obstacles: ['thistle', 'thorns', 'rock'],
+    sparks: [900, 2400, 3900, 5400, 6900, 8300],
+    story: [
+      { at: 0, text: 'Adam arbeitet auf dem Feld. Sammle Körner, damit es Brot gibt!', source: '1. Mose 3,18–19' },
+      { at: 4500, text: 'Überall wachsen Dornen und Disteln. Die Arbeit ist mühsam.', source: '1. Mose 3,17–18' },
+    ],
+    done: { text: 'Mit viel Mühe gibt es Brot. Und Eva wird die Mutter aller Menschen.', source: '1. Mose 3,19–20' },
+  },
 }

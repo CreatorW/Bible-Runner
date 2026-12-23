@@ -75,4 +75,21 @@ export const nativity: Chapter = {
     ['rock', 'thorns', 'bush', 'stump'],
     ['jars', 'cart', 'boulder', 'bricks'],
   ],
+  extra: {
+    at: [MANGER], title: 'Erzählt es allen!', length: 8800, from: 25500, back: true, hero: 'shepherd', item: 'song', obstacles: ['jar', 'boulder', 'rock'],
+    sparks: [1000, 4900, 8000],
+    story: [
+      { at: 0, text: 'Die Hirten haben das Kind gesehen. Jetzt laufen sie zurück und erzählen es!', source: 'Lukas 2,17' },
+      { at: 4200, text: 'Alle, die es hören, staunen.', source: 'Lukas 2,18' },
+    ],
+    tricks: [
+      { at: 1900, hint: 'Zurück durch die Gassen! Unter den Tüchern nicht springen.', parts: [
+        { t: 76, kind: 'jars' }, { t: 112, kind: 'banner' }, { t: 146, kind: 'cart', roll: 5 }, { t: 180, kind: 'boulder' }, { t: 216, kind: 'jar' },
+      ] },
+      { at: 5700, hint: 'Hinaus aufs Feld! Gräben und Schafe.', parts: [
+        { t: 76, pit: 16 }, { t: 118, kind: 'sheep', hop: 0 }, { t: 152, pit: 22 }, { t: 202, kind: 'sheep', hop: 1 }, { t: 236, kind: 'boulder' },
+      ] },
+    ],
+    done: { text: 'Die Hirten loben Gott für alles, was sie gehört und gesehen haben.', source: 'Lukas 2,20' },
+  },
 }

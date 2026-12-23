@@ -75,4 +75,13 @@ export const solomon: Chapter = {
     ['planks', 'jars', 'boulder', 'cart'],
     ['rock', 'boulder', 'thorns', 'thistle'],
   ],
+  extra: {
+    at: [9600], title: 'Helfer am Bau', length: 9000, from: -4000, waiting: 'builder', item: 'gem', obstacles: ['planks', 'boulder', 'log'],
+    sparks: [900, 2400, 3900, 5400, 6900, 8300],
+    story: [
+      { at: 0, text: 'Die Bauleute brauchen kostbare Steine für den Tempel. Bring sie ihnen!', source: '1. Könige 5,31–32' },
+      { at: 4500, text: 'Alle Steine werden schon im Steinbruch fertig behauen.', source: '1. Könige 6,7' },
+    ],
+    done: { text: 'Geschafft! Große, kostbare Steine tragen nun Gottes Haus.', source: '1. Könige 5,31' },
+  },
 }

@@ -70,4 +70,12 @@ export const noah: Chapter = {
     ['stump', 'rock', 'boulder', 'bird'],
   ],
   chase: { from: [9500], until: 16200, caught: 'Das Wasser hat euch eingeholt. Gleich noch einmal!' },
+  extra: {
+    at: [8700], title: 'Immer zwei und zwei', length: 9000, from: -9500, hero: 'noah', partner: 'lionRun', obstacles: ['planks', 'rock', 'stump'],
+    story: [
+      { at: 0, text: 'Der Löwe läuft mit! Er springt kurz nach dir. Spring darum etwas früher.', source: '1. Mose 7,8–9' },
+      { at: 4500, text: 'Die Tiere kommen zu Noah, Männchen und Weibchen.', source: '1. Mose 7,15–16' },
+    ],
+    done: { text: 'Immer zwei und zwei gehen sie in die Arche, so wie Gott es gesagt hat.', source: '1. Mose 7,9' },
+  },
 }

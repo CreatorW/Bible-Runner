@@ -27,6 +27,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
 #track > * { position: absolute; top: 50%; transform: translate(-50%, -50%) }
 #track img { width: 22px; height: 22px; --edge: drop-shadow(1px 0 #fff3d0) drop-shadow(-1px 0 #fff3d0) drop-shadow(0 1px #fff3d0) drop-shadow(0 -1px #fff3d0); filter: brightness(0) invert(.2) var(--edge) }
 #track img.found { filter: var(--edge) }
+#track.extra :is(img, .mark) { display: none }
 #track .mark { width: 4px; height: 8px; background: #fff3d0 }
 #track .me { left: var(--done, 0%); width: 10px; height: 16px; background: #fff3d0; box-shadow: 0 0 0 2px #181436 }
 #track .foe { width: 10px; height: 16px; background: #e2472f; box-shadow: 0 0 0 2px #181436 }

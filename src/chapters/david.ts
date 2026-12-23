@@ -81,4 +81,10 @@ export const david: Chapter = {
     ['rock', 'bush', 'boulder', 'thorns'],
     ['jars', 'boulder', 'bush', 'cart'],
   ],
+  extra: {
+    at: [6900], title: 'Davids Lied', length: 99999, from: -9000, pace: [{ at: 0, speed: 5.5 }],
+    verse: [['Der HERR', 'Der König'], ['ist', 'war'], ['mein', 'kein'], ['Hirte;', 'Feind;'], ['mir wird', 'dir wird'], ['nichts', 'alles'], ['mangeln.', 'gehören.']],
+    story: [{ at: 0, text: 'Merke dir den Vers!', source: 'Psalm 23,1' }],
+    done: { text: 'David singt: „Der HERR ist mein Hirte; mir wird nichts mangeln.“', source: 'Psalm 23,1' },
+  },
 }

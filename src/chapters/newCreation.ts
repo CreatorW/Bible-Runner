@@ -61,4 +61,10 @@ export const newCreation: Chapter = {
   sparks: [800, 2900, 3190, 3480, 4300, 6200, 7100, 8900, 9500, 11700, 12020, 12340, 12660, 13600, 15700, 16200, 18100, 18700, 20600, 20960, 21320, 21680, 22040, 22900, 25200],
   sparkName: 'Lichter',
   tricks: [],
+  extra: {
+    at: [25550], title: 'Keine Tränen mehr', length: 99999, from: 27500, pace: [{ at: 0, speed: 5.5 }],
+    verse: [['Und Gott', 'Und keiner'], ['wird', 'wollte'], ['abwischen', 'vergessen'], ['alle', 'wenige'], ['Tränen', 'Steine'], ['von ihren', 'vor fremden'], ['Augen', 'Türen']],
+    story: [{ at: 0, text: 'Merke dir den Vers!', source: 'Offenbarung 21,4' }],
+    done: { text: 'Kein Tod, kein Leid und kein Schmerz mehr. Alles ist neu!', source: 'Offenbarung 21,4–5' },
+  },
 }

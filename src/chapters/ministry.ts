@@ -83,4 +83,13 @@ export const ministry: Chapter = {
     ['wave', 'crest', 'wave', 'fish'],
     ['rock', 'bush', 'boulder', 'stump'],
   ],
+  extra: {
+    at: [FULL], title: 'Zwölf Körbe', length: 9000, from: 27500, hero: 'andreas', waiting: 'jesus', item: 'bread', obstacles: ['rock', 'bush', 'stump'],
+    sparks: [900, 2400, 3900, 5400, 6900, 8300],
+    story: [
+      { at: 0, text: 'Jesus sagt: Sammelt die Reste ein, damit nichts verloren geht!', source: 'Johannes 6,12' },
+      { at: 4500, text: 'Tausende sind satt geworden, und es ist noch Brot da!', source: 'Johannes 6,10–13' },
+    ],
+    done: { text: 'Zwölf Körbe voll! Und am Anfang waren es nur fünf Brote.', source: 'Johannes 6,13' },
+  },
 }
