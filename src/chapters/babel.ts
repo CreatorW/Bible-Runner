@@ -1,0 +1,72 @@
+import type { Chapter } from '../chapter.ts'
+
+export const TOWN = 8000
+export const TOWER = 17000
+export const FAR_END = 26000
+
+export const babel: Chapter = {
+  number: 4,
+  title: 'Babel',
+  scene: 'Zwei Bauarbeiter laufen nach rechts an einem Turm vorbei, der immer höher wird',
+  sections: [{ name: 'Ziegel', end: TOWN }, { name: 'Turm', end: TOWER }, { name: 'In alle Welt', end: FAR_END }],
+  intro: [
+    { text: 'Nach der Flut gibt es wieder viele Menschen. Alle sprechen dieselbe Sprache.', source: '1. Mose 11,1' },
+    { text: 'In einer großen Ebene wollen sie eine Stadt bauen und einen Turm, der bis an den Himmel reicht.', source: '1. Mose 11,2–4' },
+    { text: 'Du arbeitest auf der Baustelle mit. Staple die ersten Ziegel!', source: '1. Mose 11,3', action: 'Tippe zum Stapeln' },
+    { text: 'Lauf los, sieh dir alles genau an und finde diese sechs Dinge!', source: '', finds: true },
+  ],
+  story: [
+    { at: 0, text: 'Aus Lehm werden harte Ziegel gebrannt. Erdharz klebt sie zusammen.', source: '1. Mose 11,3' },
+    { at: TOWN, text: 'Der Turm wächst und wächst. Alle wollen damit berühmt werden.', source: '1. Mose 11,4' },
+    { at: 15600, text: 'Gott sieht genau, was die Menschen vorhaben.', source: '1. Mose 11,5–6' },
+    { at: TOWER, text: 'Alle rufen durcheinander, aber keiner versteht ein Wort!', source: '1. Mose 11,7' },
+    { at: 21900, text: 'Die Menschen ziehen fort, in alle Länder der Erde.', source: '1. Mose 11,8' },
+    { at: 24300, text: 'Die Stadt heißt jetzt Babel. Aber Gott vergisst die Menschen nicht.', source: '1. Mose 11,9' },
+  ],
+  finds: [
+    { name: 'Ziegel', sprite: 'brick', at: 1800, text: 'Ein Ziegel! Die Leute nehmen gebrannte Ziegel statt Steine.', source: '1. Mose 11,3' },
+    { name: 'Erdharz', sprite: 'pitch', at: 5000, text: 'Ein Topf Erdharz! Das ist zäh und schwarz und hält die Ziegel fest.', source: '1. Mose 11,3' },
+    { name: 'Tafel', sprite: 'tablet', at: 10500, text: 'Eine Schreibtafel! „Wir wollen uns einen Namen machen“, sagen die Leute.', source: '1. Mose 11,4' },
+    { name: 'Wolke', sprite: 'cloud', at: 14200, text: 'Eine Wolke! Gott muss erst herabkommen, um den Turm zu sehen. So klein ist er für ihn.', source: '1. Mose 11,5' },
+    { name: 'Bündel', sprite: 'bundle', at: 19400, text: 'Ein Reisebündel! Jetzt brechen viele auf und suchen ein neues Zuhause.', source: '1. Mose 11,8' },
+    { name: 'Erde', sprite: 'globe', at: 23300, text: 'Die ganze Erde! Dort sollten die Menschen wohnen, nicht nur an einem Ort.', source: '1. Mose 9,1 und 11,9' },
+  ],
+  questions: [
+    {
+      text: 'Alle sagen: „Mit unserem Turm werden wir berühmt!“ Was wäre besser?',
+      answers: ['Noch höher bauen', 'Fragen, was Gott will'], right: 1,
+      yes: { text: 'Richtig! Gott hatte gesagt: Breitet euch aus auf der ganzen Erde. Daran denkt hier keiner.', source: '1. Mose 9,1 und 11,4' },
+      no: 'Noch nicht ganz: Ein hoher Turm macht niemanden wirklich groß. Wen haben die Leute vergessen?',
+    },
+    {
+      text: 'Gott will den stolzen Plan stoppen. Was tut er?',
+      answers: ['Er wirft den Turm um', 'Er verwirrt ihre Sprache'], right: 1, parts: true,
+      yes: { text: 'Richtig! Keiner versteht mehr den anderen, und sie müssen aufhören zu bauen.', source: '1. Mose 11,7–8' },
+      no: 'Noch nicht ganz: Vom Umwerfen steht hier nichts in der Bibel. Hör einmal genau hin, was die Leute sagen!',
+    },
+  ],
+  goal: { text: 'Geschafft! Der Turm wird nie fertig. Aber Gott hat schon einen Plan, der allen Völkern Gutes bringt.', source: '1. Mose 11,8 und 12,3' },
+  treasure: [
+    { text: 'Die Menschen wollten sich selbst groß machen und bis an den Himmel kommen. Das ging schief.', source: '1. Mose 11,4–8' },
+    { text: 'Jesus machte es umgekehrt: Er kam vom Himmel zu uns herunter und machte sich klein.', source: 'Philipper 2,6–8' },
+    { text: 'Jesus starb am Kreuz und lebt. An Pfingsten schenkt er den Heiligen Geist, und alle hören in ihrer Sprache von Gott.', source: 'Apostelgeschichte 2,4–11 und 2,32–33' },
+  ],
+  treasureSprite: 'flame',
+  garbleFrom: TOWER,
+  tricks: [
+    { at: 2900, hint: 'Strickleitern! Darunter nicht springen, dazwischen schon.', parts: [
+      { t: 76, kind: 'ladder' }, { t: 114, kind: 'bricks' }, { t: 150, kind: 'ladder' }, { t: 188, kind: 'bricks' },
+    ] },
+    { at: 11700, hint: 'Eimer am Seil! Unter den hohen durch, über die tiefen springen.', parts: [
+      { t: 76, kind: 'bucket', hop: 0 }, { t: 114, kind: 'bucket', hop: 1 }, { t: 150, pit: 20 }, { t: 202, kind: 'bucket', hop: 0 },
+    ] },
+    { at: 20600, hint: 'Karren kommen dir entgegen! Der zweite ist schneller.', parts: [
+      { t: 76, kind: 'cart', roll: 3 }, { t: 118, kind: 'jars' }, { t: 160, kind: 'cart', roll: 6 }, { t: 198, pit: 24 },
+    ] },
+  ],
+  obstacles: [
+    ['bricks', 'jars', 'bucket', 'planks'],
+    ['bricks', 'bucket', 'planks', 'ladder'],
+    ['jars', 'rock', 'bush', 'boulder'],
+  ],
+}

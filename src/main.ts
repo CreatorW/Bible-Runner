@@ -1,5 +1,6 @@
 import { createAudio } from './audio.ts'
 import type { Chapter } from './chapter.ts'
+import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
 import { fall } from './chapters/fall.ts'
@@ -8,7 +9,7 @@ import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, type State } f
 import { createRenderer } from './render.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, exodus]
+const CHAPTERS = [creation, fall, noah, babel, exodus]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -161,6 +162,21 @@ function telling(s: State): [text: string, source: string] {
   return [line.text, line.source]
 }
 
+const SIGNS = '¥§Ð¿æØ¤Þµ¶'
+let said = ''
+let saidAt = 0
+/** Nach der Sprachverwirrung ist jeder neue Text kurz fremd und wird von vorn an lesbar. Tipps bleiben klar. */
+function garble(s: State, text: string) {
+  const { garbleFrom } = s.chapter
+  if (garbleFrom === undefined || s.dist < garbleFrom || s.trick >= 0 || (s.mode !== 'run' && s.mode !== 'parting')) return text
+  if (text !== said) {
+    said = text
+    saidAt = s.frame
+  }
+  const clear = (s.frame - saidAt - 25) * 2
+  return [...text].map((c, i) => i < clear || !/\p{L}/u.test(c) ? c : SIGNS[(i * 7 + (s.frame >> 4)) % SIGNS.length]).join('')
+}
+
 function setText(element: HTMLElement, text: string) {
   if (element.textContent !== text) element.textContent = text
 }
@@ -274,7 +290,10 @@ function loop(now: number) {
   heading.hidden = !home && (panel || state.mode !== 'title')
   if (home) drawHome(homeFrame)
   const [text, verse] = home ? [levels ? 'Welches Level?' : '', ''] : paused ? ['Pause', 'Springen: tippen oder Leertaste'] : telling(state)
-  setText(story, text)
+  const shown = home || paused ? text : garble(state, text)
+  // Vorgelesen wird nur der lesbare Text.
+  story.ariaLive = shown === text ? 'polite' : 'off'
+  setText(story, shown)
   setText(source, verse)
   requestAnimationFrame(loop)
 }

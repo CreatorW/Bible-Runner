@@ -3,6 +3,7 @@ import { HORIZON, createPainter, type Scene } from './paint.ts'
 import { creationScene } from './scenes/creation.ts'
 import { fallScene } from './scenes/fall.ts'
 import { noahScene } from './scenes/noah.ts'
+import { babelScene } from './scenes/babel.ts'
 import { exodusScene } from './scenes/exodus.ts'
 import { homeScene } from './scenes/home.ts'
 import type { Name } from './sprites.ts'
@@ -10,7 +11,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 8: exodusScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 8: exodusScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -48,6 +49,9 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
         g.rotate((-Math.floor(s.frame / 6) % 4) * (Math.PI / 2))
         sprite(o.kind, -16, -16)
         g.restore()
+      } else if (o.kind === 'bucket' && o.hop !== undefined) {
+        box('#5b3a2e', o.x + 9, view.top, 2, o.y - view.top)
+        sprite('bucket', o.x, o.y)
       } else sprite(o.kind === 'bird' ? `bird${flap}` : o.kind, o.x, o.y)
     }
   }

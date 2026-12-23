@@ -38,6 +38,8 @@ export type Chapter = {
   treasureSprite: Name
   /** Feste Stellen, die man üben muss. Wer scheitert, beginnt an der Stelle neu. */
   tricks: { at: number; hint: string; parts: TrickPart[] }[]
+  /** Ab hier erscheinen Texte erst in fremden Zeichen und werden dann lesbar. */
+  garbleFrom?: number
   /** Hindernisse je Abschnitt. */
   obstacles?: Kind[][]
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */

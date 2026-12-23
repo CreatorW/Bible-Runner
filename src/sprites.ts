@@ -713,6 +713,101 @@ royBl..lByor
 royBl..lByor
 wwwwl..lwwww
 .www....www.`,
+  ladder: `
+.bb.........bb.
+.bh.........bh.
+.bbuuuuuuuuubb.
+.hbbbbbbbbbbhb.`.repeat(11) + `
+.bb.........bb.
+.bh.........bh.
+.bbuuuuuuuuubb.
+.hbbbbbbbbbbhb.
+.bb.........bb.
+.bh.........bh.
+.bbuuuuuuuuubb.
+.hbbbbbbbbbbhb.
+.h...........h.`,
+  cart: `
+......uuuu.uuuu.....
+......tttt.tttt.....
+...uuuu.uuuu.uuuu...
+...tttt.tttt.tttt...
+bb.uuu.uuuu.uuuu.b..
+.bbttt.tttt.tttt.bb.
+..bbbbbbbbbbbbbbbbb.
+..bhhhhhhhhhhhhhhhb.
+..bbbbbbbbbbbbbbbbb.
+.....hhhh....hhhh...
+....hh..hh..hh..hh..
+....h.hh.h..h.hh.h..
+....h.hh.h..h.hh.h..
+....hh..hh..hh..hh..
+.....hhhh....hhhh...`,
+  brick: `
+............
+............
+...uuuuuuuuu
+..uuuuuuuuuT
+.uuuuuuuuuTT
+ttttttttttTT
+tTtttttTttTT
+ttttTtttttT.
+tttttttttt..
+TTTTTTTTTT..
+............
+............`,
+  tablet: `
+.uuuuuuuuuu.
+uuuuuuuuuuub
+uTuTTuTuTuub
+uuuuuuuuuuub
+uTTuTuuTTuub
+uuuuuuuuuuub
+uTuTuTTuTuub
+uuuuuuuuuuub
+uTTTuTuuuuub
+uuuuuuuuuuub
+.bbbbbbbbbb.
+............`,
+  bundle: `
+b...........
+.b..........
+..b.kk......
+...brrr.....
+...rbrrrr...
+..rrrbrRrr..
+.rrcrrbrrrr.
+.rrrrrrbrcr.
+.rRrrcrrbrr.
+.rrrrrrRrbr.
+..rrRrrrr.b.
+...rrrrr...b`,
+  globe: `
+....BBBB....
+..BBggBBBB..
+.BgggggBBgB.
+.BggggBBggB.
+BBgggBBBgggB
+BBBggBBBBggB
+BBBBgBBBBBBB
+BBBggggBBBgB
+.BBggggBBBB.
+.BBBggBBBgB.
+..BBgBBBBB..
+....BBBB....`,
+  flame: `
+.....r......
+.....rr.....
+....rrr.....
+...rror.r...
+...roorrr...
+..rroooorr..
+..rooyooor..
+.rrooyyoorr.
+.rooyyyyoor.
+.rooycyyoor.
+..rooyyyor..
+...rroorr...`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -917,7 +1012,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -948,6 +1043,8 @@ export function loadSprites() {
     adamFur: { ...adam, r: 'b', R: 'H', y: 'c' },
     noah: { b: '.', r: 'm', R: 'b', y: 'h', c: 'd', C: 'D' },
     noahWife: { b: '.', w: 'p', c: 'p', C: 'P', r: 'V', R: 'n', y: 'c' },
+    builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
+    mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },
   }
   for (const [who, swap] of Object.entries(people) as [Person, Record<string, string>][]) {
