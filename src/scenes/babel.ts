@@ -3,7 +3,7 @@ import { ACTION_TAPS, HERO_X, W, follower, type State } from '../game.ts'
 import { BLUE, DAWN, HORIZON, NIGHT, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
 
 /** Zeichen in den Sprechblasen, 5 × 4 Punkte. Das erste ist ein Ziegel, den alle verstehen. */
-const SIGNS = [
+export const SIGNS = [
   ['#####', '#.#.#', '#####', '.....'],
   ['#.#.#', '.###.', '#...#', '.###.'],
   ['..#..', '#####', '..#.#', '###..'],

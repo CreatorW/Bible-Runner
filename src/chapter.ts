@@ -72,6 +72,8 @@ export type Chapter = {
   chase?: { from: number[]; until: number; caught: string }
   /** Mitte jeder Funkenreihe. Ersetzt die Punkte fürs Nicht-Stolpern. */
   sparks?: number[]
+  /** Worte in fremder Schrift. Wer hineinspringt, macht sie lesbar. Sie zählen wie Funken. */
+  words?: { at: number; text: string }[]
   /** Name der Funken im Ergebnis, sonst „Funken“. */
   sparkName?: string
   /**

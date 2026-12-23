@@ -21,10 +21,11 @@ import { ministry } from '../src/chapters/ministry.ts'
 import { jerusalem } from '../src/chapters/jerusalem.ts'
 import { cross } from '../src/chapters/cross.ts'
 import { easter } from '../src/chapters/easter.ts'
+import { pentecost } from '../src/chapters/pentecost.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, pentecost, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -106,7 +107,7 @@ function createPlayer() {
     if (find && HERO_X + find.at - s.dist - front < velocity(s) * 11) return { jump: true }
     const spark = s.sparks.find(k => !k.got && HERO_X + k.at + 8 - s.dist > s.x)
     const full = s.chapter.ration && s.sparks.filter(k => k.got).length >= s.chapter.ration.enough
-    if (spark && (full || !s.chapter.ration) && HERO_X + spark.at - s.dist - front < (full ? velocity(s) * 4 : 0)) return { jump: true }
+    if (spark && (full || !s.chapter.ration) && HERO_X + spark.at - s.dist - front < (s.chapter.words ? velocity(s) * 11 : full ? velocity(s) * 4 : 0)) return { jump: true }
     const next = s.obstacles.find(o => o.x + o.w > s.x + 6 && !HANGING.includes(o.kind) && o.y + o.h > 90)
     return { jump: !!next && next.x - front < velocity(s) * 11 }
   }
@@ -388,6 +389,13 @@ test('Petrus zieht davon, wenn man stolpert, aber am Grab ist Johannes zuerst', 
   const [behind, still] = at(true)
   assert.ok(behind > clean + 80, `${behind} ${clean}`)
   assert.ok(first < -90 && still < -90)
+})
+
+test('an Pfingsten wird jedes Wort lesbar, in das man springt', () => {
+  const s = Object.assign(newGame({ ...pentecost, tricks: [], obstacles: undefined, finds: [] }), { mode: 'run', dist: 8700 })
+  const [first, second] = pentecost.words!
+  while (s.dist < second.at + 100) step(s, { jump: s.dist > first.at - 120 && s.dist < first.at })
+  assert.deepEqual(s.sparks.slice(0, 2).map(k => k.got), [true, false])
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

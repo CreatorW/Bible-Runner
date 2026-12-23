@@ -122,7 +122,8 @@ export type State = {
 
 export function newGame(chapter: Chapter, seed = 1): State {
   return {
-    chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
+    chapter,
+    sparks: chapter.words?.map(({ at }) => ({ at, y: 48, got: false })) ?? (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
     mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, rival: 70, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: chapter.pace?.[0].speed ?? START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,

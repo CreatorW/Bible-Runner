@@ -5,6 +5,7 @@ import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
 import { ministry } from './chapters/ministry.ts'
+import { pentecost } from './chapters/pentecost.ts'
 import { easter } from './chapters/easter.ts'
 import { cross } from './chapters/cross.ts'
 import { jerusalem } from './chapters/jerusalem.ts'
@@ -27,7 +28,7 @@ import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, cross, easter]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, cross, easter, pentecost]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
