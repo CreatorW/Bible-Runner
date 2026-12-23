@@ -256,7 +256,7 @@ export function createAudio() {
       const i = position++ % 32
       nextNote = s.frame + Math.round(66 / s.speed)
       // Wird der Lauf langsamer, wird auch die Musik leiser.
-      const quiet = walk ? 0.8 : s.chapter.pace ? Math.min(1, s.speed / s.chapter.pace[0].speed) ** 2 : 1
+      const quiet = walk ? 0.8 : s.chapter.pace && s.chapter.pace.at(-1)!.speed < 6 ? Math.min(1, s.speed / 8) ** 2 : 1
       const bass = MUSIC[s.chapter.number].bass[i % 16]
       const tune = MUSIC[s.chapter.number].tune[i >> 4][i % 16]
       if (bass !== undefined) tone((D3 / 2) * 2 ** (bass / 12), 0.16, 0.22 * quiet, 'triangle')
