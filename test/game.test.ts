@@ -13,10 +13,11 @@ import { ruth } from '../src/chapters/ruth.ts'
 import { david } from '../src/chapters/david.ts'
 import { solomon } from '../src/chapters/solomon.ts'
 import { elijah } from '../src/chapters/elijah.ts'
+import { jonah } from '../src/chapters/jonah.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -251,6 +252,16 @@ test('Ahabs Wagen verschwindet nach dem Wettlauf', () => {
   assert.equal(s.chased, true)
   while (s.dist < elijah.chase!.until + 1810) step(s, WAIT)
   assert.deepEqual([s.chased, s.lead], [false, 100])
+})
+
+test('während Jona umkehrt, ist der Weg frei', () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    const s = Object.assign(newGame({ ...jonah, tricks: [] }, seed), { mode: 'run', dist: jonah.leftUntil! - 1500 })
+    while (s.dist < jonah.leftUntil! + 350) {
+      step(s, WAIT)
+      if (s.dist > jonah.leftUntil!) assert.ok(s.obstacles.every(o => o.x < s.x || o.x > s.x + 100), `Verlauf ${seed}`)
+    }
+  }
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

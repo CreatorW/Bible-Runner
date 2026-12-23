@@ -1,11 +1,12 @@
 import { findHeights, GROUND, H, HANGING, HERO_X, W, platforms, type State } from './game.ts'
-import { HORIZON, createPainter, type Scene } from './paint.ts'
+import { HORIZON, clamp, createPainter, type Scene } from './paint.ts'
 import { creationScene } from './scenes/creation.ts'
 import { fallScene } from './scenes/fall.ts'
 import { noahScene } from './scenes/noah.ts'
 import { babelScene } from './scenes/babel.ts'
 import { abrahamScene } from './scenes/abraham.ts'
 import { jacobScene } from './scenes/jacob.ts'
+import { jonahScene } from './scenes/jonah.ts'
 import { elijahScene } from './scenes/elijah.ts'
 import { solomonScene } from './scenes/solomon.ts'
 import { davidScene } from './scenes/david.ts'
@@ -20,7 +21,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter), 15: jonahScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -52,7 +53,7 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
       } else if (HANGING.includes(o.kind)) {
         // Der Strang wiederholt sich nach oben, bis er aus dem Bild ragt.
         for (let y = o.y + o.h - 106; y > view.top - 106; y -= 88) sprite(o.kind as 'vine', o.x, y)
-      } else if (o.kind === 'roller' || o.kind === 'log' || o.kind === 'tumbleweed' || o.kind === 'rockfall') {
+      } else if (o.kind === 'roller' || o.kind === 'log' || o.kind === 'barrel' || o.kind === 'tumbleweed' || o.kind === 'rockfall') {
         g.save()
         g.translate(Math.round(o.x) + 16, o.y + 16)
         g.rotate((-Math.floor(s.frame / 6) % 4) * (Math.PI / 2))
@@ -113,10 +114,21 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
     box('#8d5a34', 546, 58, 36, 8)
   }
 
+  /** Wer falsch herum läuft, läuft nach links. Beim Umkehren klappt das Bild wie eine Buchseite um. */
+  function turn({ dist, chapter: { leftUntil } }: State) {
+    if (!leftUntil || dist > leftUntil + 350) return
+    const part = clamp((dist - leftUntil) / 350)
+    const side = calm ? (part < 0.5 ? -1 : 1) : -Math.cos(part * Math.PI)
+    box('#1c1026', 0, view.top, W, view.bottom - view.top)
+    g.translate((W / 2) * (1 - side), 0)
+    g.scale(side, 1)
+  }
+
   function draw(s: State) {
     const scene = scenes[s.chapter.number]
     const camera = Math.round(s.camera)
     g.save()
+    turn(s)
     g.translate(0, camera)
     view.top -= camera
     view.bottom -= camera

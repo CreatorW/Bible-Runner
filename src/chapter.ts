@@ -51,6 +51,8 @@ export type Chapter = {
   sling?: { at: number; hint: Line; miss: Line; hit: Line }
   /** Hier darf man nicht tippen, bis alle `stages` vorbei sind. Wer tippt, beginnt die laufende von vorn. */
   still?: { at: number; stages: Line[]; hush: Line; done: Line }
+  /** Bis hier läuft die Figur nach links, dann dreht sich das Bild um. */
+  leftUntil?: number
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */
   chase?: { from: number[]; until: number; caught: string }
   /** Mitte jeder Funkenreihe. Ersetzt die Punkte fürs Nicht-Stolpern. */

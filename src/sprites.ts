@@ -1568,6 +1568,88 @@ wwvwwwvwwwvw
 ..B...B..B..
 .B...B..B...
 ............`,
+  barrel: `
+.....hhhhhh.....
+...hhbbbbbbhh...
+..hbbbmbbbbbbh..
+.hbbbbmbbbbbbbh.
+.hbbkkkkkkkkbbh.
+hbbkbbbmbbbbkbbh
+hbbkbbbmbbbbkbbh
+hbbkbbbmbbbbkbbh
+hbbkbbbmkkbbkbbh
+hbbkbbbmkkbbkbbh
+hbbkbbbmbbbbkbbh
+.hbbkkkkkkkkbbh.
+.hbbbbmbbbbbbbh.
+..hbbbmbbbbbbh..
+...hhbbbbbbhh...
+.....hhhhhh.....`,
+  lots: `
+............
+............
+...wwww.....
+..wwwwwd....
+..wkwwwd....
+..wwwkwd....
+..wwwwwdttt.
+...dddd.uttT
+...rrr.utktT
+..rRRRruttkT
+..rrwrrutttT
+...rrr..TTT.`,
+  seaweed: `
+..g......g..
+..gg....gg..
+...g....g...
+..gg.g..gg..
+..g..gg..g..
+..gg..g.gg..
+...g.gg.g...
+..gg.g..gg..
+..g..gg..g..
+..gg..g.gg..
+...gGgGgg...
+....GGGG....`,
+  sackcloth: `
+............
+...bb..bb...
+..bCbbbbCb..
+.bbbCbbCbbb.
+bbCbbbbbbCbb
+bb.bCbbCb.bb
+b..bbbbbb..b
+...bCbbCb...
+...bbbbbb...
+..bbCbbCbb..
+..bCbbbbCb..
+..b.bb.b.b..`,
+  castor: `
+.....gg.....
+.gg.gggg.gg.
+ggggGggGgggg
+.gggGGGGggg.
+gg.ggGGgg.gg
+ggggGggGgggg
+.gGg.gg.gGg.
+.....gG.....
+.....gG.....
+.....gG.....
+....bbbb....
+...bhbbhb...`,
+  bigFish: `
+............
+.....x......
+....xBBx...B
+..BBBBBBB.BB
+.BBBBBBBBBBB
+BwkBBBBBBBB.
+BBBBBxBBBBB.
+.kkBxxBBBBBB
+BvvvvvvvB.BB
+.vvvvvvv...B
+...vvvv.....
+............`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -1772,7 +1854,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote' | 'elijah'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote' | 'elijah' | 'jonah'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised' | 'ravenA' | 'ravenB'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -1822,6 +1904,7 @@ export function loadSprites() {
     davidKing: { b: '.', w: 'h', r: 'l', R: 'L', y: 'y', c: 'y', C: 'm' },
     bote: { b: '.', w: 'h', r: 'V', R: 'n', y: 'y', c: 'r', C: 'R' },
     elijah: { b: '.', w: 'd', r: 'b', R: 'H', y: 'k', c: 'c', C: 'C' },
+    jonah: { b: '.', w: 'h', r: 'v', R: 'V', y: 'b', c: 'w', C: 'd' },
     builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
     mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },

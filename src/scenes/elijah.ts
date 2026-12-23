@@ -5,7 +5,7 @@ import { BLUE, DAWN, HORIZON, NIGHT, clamp, hash, mix, mixRGB, type Painter, typ
 const DUST: RGB[] = [[150, 178, 196], [196, 200, 184], [226, 208, 164], [244, 222, 166]]
 const RAIN: RGB[] = [[56, 66, 92], [78, 90, 114], [104, 118, 138], [138, 150, 160]]
 
-export function elijahScene({ g, calm, view, box, bands, stars, clouds, hills, ground, sprite }: Painter): Scene {
+export function elijahScene({ g, calm, view, box, bands, stars, clouds, hills, ground, sprite, rainfall }: Painter): Scene {
   const rain = (s: State) => clamp((s.dist - RACE + 700) / 900) * (1 - clamp((s.dist - JEZREEL + 200) / 900))
   /** Auf dem Berg ist es Nacht, danach wird es Morgen. */
   const night = (s: State) => clamp((s.dist - 23200) / 1700) * (1 - clamp((s.dist - HOREB - 60) / 700))
@@ -103,18 +103,6 @@ export function elijahScene({ g, calm, view, box, bands, stars, clouds, hills, g
     for (const [dx, y, w] of [[84, 66, 140], [92, 54, 120], [108, 44, 84]]) box('#241a30', x + dx, y, w, HORIZON + 2 - y)
   }
 
-  function rainfall(s: State) {
-    const strength = rain(s)
-    if (!strength) return
-    g.globalAlpha = 0.5
-    const t = calm ? 0 : s.frame
-    for (let i = 0; i < 70 * strength; i++) {
-      const y = view.top + ((hash(i) * 900 + t * 9) % (GROUND - view.top))
-      box('#b4d2e4', (((hash(i + 80) * W - t * 3) % W) + W) % W, y, 2, 10)
-    }
-    g.globalAlpha = 1
-  }
-
   /** Sturm, Erdbeben, Feuer und zuletzt die Stille. */
   function quiet(s: State) {
     if (s.mode !== 'still') return
@@ -154,7 +142,7 @@ export function elijahScene({ g, calm, view, box, bands, stars, clouds, hills, g
       sprite(!calm && Math.floor(s.frame / 12 + i) % 2 ? 'ravenA' : 'ravenB', s.x + 44 + i * 54, 62 - (i % 2) * 22 + bob)
       box('#e0a860', s.x + 40 + i * 54, 74 - (i % 2) * 22 + bob, 10, 6)
     }
-    rainfall(s)
+    rainfall(s.frame, rain(s))
     quiet(s)
   }
 

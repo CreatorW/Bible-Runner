@@ -1,4 +1,4 @@
-import { H, W, type Platform, type State } from './game.ts'
+import { GROUND, H, W, type Platform, type State } from './game.ts'
 import type { Name } from './sprites.ts'
 
 export const HORIZON = 124
@@ -169,7 +169,18 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
     }
   }
 
+  /** `strength` von 0 bis 1 */
+  function rainfall(frame: number, strength: number) {
+    g.globalAlpha = 0.5
+    const t = calm ? 0 : frame
+    for (let i = 0; i < 70 * strength; i++) {
+      const y = view.top + ((hash(i) * 900 + t * 9) % (GROUND - view.top))
+      box('#b4d2e4', (((hash(i + 80) * W - t * 3) % W) + W) % W, y, 2, 10)
+    }
+    g.globalAlpha = 1
+  }
+
   return {
-    city, carryArk, sprite, ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
+    rainfall, city, carryArk, sprite, ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
   }
 }
