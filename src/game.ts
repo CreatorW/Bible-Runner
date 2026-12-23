@@ -31,19 +31,19 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze' | 'sheep'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40], sheep: [24, 24],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 
-export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number }
+export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number; /** Im Dunkeln erst aus der Nähe zu sehen. */ dim?: boolean }
 export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'caught' | 'retry' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Platform = { x: number; w: number; y: number }
@@ -344,9 +344,15 @@ export const gathered = (s: State) => s.gathered + s.sparks.filter(k => k.got).l
 /** Tempo der Welt: langsamer nach einem Stolperer und solange ein Hinweis steht. */
 export const velocity = (s: State) => s.speed * (s.hurt > 45 || s.noteFrames > 0 ? 0.6 : 1)
 
+/** Der obere Weg einer Gabelung: schon mit einem kurzen Tippen zu erreichen und hoch genug, um darunter durchzulaufen. */
+export const FORK_W = 460
+export const FORK_Y = 90
+
 /** Alle Ebenen, an ihrer Stelle auf dem Bildschirm. */
-export const platforms = (s: State): Platform[] =>
-  [...(s.chapter.platforms ?? []).map(({ at, w, y }) => ({ x: HERO_X + at - s.dist, w, y })), ...s.steps]
+export const platforms = (s: State): Platform[] => {
+  const forks = (s.chapter.forks ?? []).map(({ at }) => ({ at, w: FORK_W, y: FORK_Y }))
+  return [...(s.chapter.platforms ?? []), ...forks].map(({ at, w, y }): Platform => ({ x: HERO_X + at - s.dist, w, y })).concat(s.steps)
+}
 
 /** Höhe der Figur auf der obersten Ebene zwischen `from` und `to`, sonst unendlich. */
 function landing(s: State, from: number, to: number) {
@@ -454,6 +460,12 @@ function moveWorld(s: State) {
     s.events.push('right')
   }
   if (s.chapter.gaps) fillGaps(s, passed)
+  // Den falschen Weg versperren Dornen, zu viele für einen Sprung.
+  const fork = s.chapter.forks?.find(({ at }) => passed(at - 460))
+  if (fork) for (let i = 0; i < 9; i++) {
+    const [w, h] = SIZE.thorns
+    s.obstacles.push({ kind: 'thorns', x: HERO_X + fork.at + 100 + i * 38 - s.dist, y: (fork.up ? GROUND : FORK_Y) - h, w, h, gap: 300, dim: true })
+  }
   spawn(s)
   collect(s)
   if (s.chapter.sneak && passed(s.chapter.sneak.from)) return stop(s, s.chapter.sneak.from, 'sneak')
@@ -566,6 +578,7 @@ function spawn(s: State) {
   const { sneak } = s.chapter
   if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return
   if (s.chapter.gaps?.some(at => arrival > at - 500 && arrival < at + 700)) return
+  if (s.chapter.forks?.some(({ at }) => arrival > at - 500 && arrival < at + FORK_W + 500)) return
   if (halt && arrival > halt - 400 && arrival < halt + 500) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 

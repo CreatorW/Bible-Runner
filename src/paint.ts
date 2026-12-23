@@ -138,7 +138,7 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
     })
   }
 
-  const sprite = (name: Name, x: number, y: number) => g.drawImage(sprites[name], Math.round(x), Math.round(y))
+  const sprite = (name: Name, x: number, y: number, scale = 1) => g.drawImage(sprites[name], Math.round(x), Math.round(y), sprites[name].width * scale, sprites[name].height * scale)
 
   /** Zwei Priester tragen die Bundeslade an Stangen. */
   function carryArk(x: number, back: number, front: number, leg: 'A' | 'B') {

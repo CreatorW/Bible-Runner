@@ -55,6 +55,8 @@ export type Chapter = {
   sneak?: { from: number; to: number; hint: Line; warn: Line; caught: Line; done: Line }
   /** Lücken im Weg. Die gesammelten Funken sind Steine und schließen sie, was fehlt, muss man überspringen. */
   gaps?: number[]
+  /** Der Weg teilt sich in oben und unten. Nur einer ist frei, ein Licht zeigt ihn. */
+  forks?: { at: number; up: boolean }[]
   /** Bis hier läuft die Figur nach links, dann dreht sich das Bild um. */
   leftUntil?: number
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */

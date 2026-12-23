@@ -16,10 +16,11 @@ import { elijah } from '../src/chapters/elijah.ts'
 import { jonah } from '../src/chapters/jonah.ts'
 import { daniel } from '../src/chapters/daniel.ts'
 import { nehemiah } from '../src/chapters/nehemiah.ts'
+import { nativity } from '../src/chapters/nativity.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -93,6 +94,8 @@ function createPlayer() {
     }
     if (plan.length) return { jump: plan.shift()! }
     const front = s.x + 31
+    const fork = s.chapter.forks?.find(f => s.dist > f.at - 200 && s.dist < f.at + 480)
+    if (fork) return { jump: fork.up && s.y === 92 && s.dist > fork.at - 90 && s.dist < fork.at }
     const find = s.chapter.finds.find((f, i) => !s.found[i] && HERO_X + f.at + FIND_SIZE - s.dist > s.x)
     if (find && HERO_X + find.at - s.dist - front < velocity(s) * 11) return { jump: true }
     const spark = s.sparks.find(k => !k.got && HERO_X + k.at + 8 - s.dist > s.x)
@@ -301,6 +304,14 @@ test('Steine schließen die Lücke, was fehlt, muss man überspringen', () => {
   assert.ok(s.dist < at - 400)
   while (s.mode === 'run' && s.dist < at + 400) step(s, { jump: atEdge(s) })
   assert.deepEqual([s.mode, s.laid[0]], ['run', 3])
+})
+
+test('an jeder Gabelung ist nur der Weg mit dem Licht frei', () => {
+  for (const { at, up } of nativity.forks!) for (const upper of [true, false]) {
+    const s = Object.assign(newGame({ ...nativity, tricks: [], obstacles: undefined }), { mode: 'run', dist: at - 470, speed: 6 + at / 6000 })
+    while (s.dist < at + 700) step(s, { jump: upper && s.dist > at - 90 && s.dist < at })
+    assert.equal(s.stumbles, upper === up ? 0 : 1, `Gabelung ${at}, ${upper ? 'oben' : 'unten'}`)
+  }
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {
