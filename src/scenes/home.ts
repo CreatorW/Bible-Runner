@@ -6,7 +6,7 @@ import { DAWN, HORIZON, NIGHT, hash, mix, type Painter } from '../paint.ts'
 
 /** Startbild: sechs hochkante Szenen nebeneinander, auf hohen Bildschirmen in zwei Reihen. */
 export function homeScene(painter: Painter, draw: (s: State) => void) {
-  const { g, calm, view, box, bands, stars, ground, sprite } = painter
+  const { g, calm, view, box, bands, stars, ground, sprite, ark, rainbow } = painter
   // Ohne Hauptfigur (x außerhalb): Hier zählt nur das Bild.
   const garden = { ...newGame({ ...creation, finds: [] }), mode: 'run' as const, sparks: [], x: -300, dist: 17950 }
   const tree = { ...newGame(fall), x: -300 }
@@ -22,23 +22,12 @@ export function homeScene(painter: Painter, draw: (s: State) => void) {
 
   function noah(frame: number) {
     bands(['#6f9fc8', '#93bcd8', '#bcd6e2', '#e6e6d4'])
-    const colors = ['#d9534a', '#ef9a45', '#f5d765', '#69b36a', '#4a8fd0', '#7a66b8']
-    for (let x = -150; x < 150; x += 4) colors.forEach((color, i) => {
-      const rise = (r: number) => Math.sqrt(Math.max(0, r * r - x * x))
-      const top = rise(150 - i * 6)
-      if (top) box(color, 430 + x, 160 - top, 4, Math.max(7, top - rise(144 - i * 6)))
-    })
+    rainbow(430, 160, 150)
     waves(frame, 108, '#3f86b4')
     const y = 48 + (calm ? 0 : Math.round(Math.sin(frame * 0.04)) * 2)
-    box('#6d4430', 170, y + 36, 190, 34)
-    box('#6d4430', 182, y + 70, 166, 8)
-    box('#8d5a34', 162, y + 30, 206, 10)
-    box('#8d5a34', 206, y + 4, 118, 28)
-    box('#b0713f', 198, y, 134, 6)
-    for (let i = 0; i < 4; i++) box('#2d1c33', 216 + i * 28, y + 12, 12, 12)
+    ark(162, y)
     sprite('lamb', 174, y + 8)
     sprite('lion', 336, y + 8)
-    for (let i = 0; i < 5; i++) box('#57351f', 178 + i * 36, y + 50, 24, 2)
     sprite(Math.floor(frame / 12) % 2 ? 'birdA' : 'birdB', 480 - (calm ? 0 : frame * 0.3), 30)
     waves(frame + 60, 126, '#2f6f9e')
   }

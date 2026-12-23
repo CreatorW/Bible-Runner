@@ -3,11 +3,12 @@ import type { Chapter } from './chapter.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
 import { fall } from './chapters/fall.ts'
+import { noah } from './chapters/noah.ts'
 import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, exodus]
+const CHAPTERS = [creation, fall, noah, exodus]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')

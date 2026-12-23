@@ -17,7 +17,7 @@ export const BLUE: RGB[] = [[82, 158, 214], [122, 188, 228], [168, 212, 234], [2
 export const DAWN: RGB[] = [[74, 92, 160], [170, 116, 160], [240, 142, 122], [252, 200, 122]]
 
 /** Ein Kapitelbild: `back` liegt hinter Fundstücken und Hindernissen, `front` davor. */
-export type Scene = { back(s: State): void; front(s: State): void }
+export type Scene = { back(s: State): void; front(s: State): void; /** Farbe in den Spalten im Boden */ pit?: string }
 export type Painter = ReturnType<typeof createPainter>
 
 export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
@@ -117,8 +117,29 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
     if (grow === 1 && leaves === 1) for (const [dx, dy] of [[6, -8], [18, -14], [26, -2], [14, 2]]) box(i & 1 ? '#f0603f' : '#ffb347', x + dx, top + dy, 4, 4)
   }
 
+  /** Die Arche, 206 breit und 78 hoch. */
+  function ark(x: number, y: number) {
+    box('#6d4430', x + 8, y + 36, 190, 34)
+    box('#6d4430', x + 20, y + 70, 166, 8)
+    box('#8d5a34', x, y + 30, 206, 10)
+    box('#8d5a34', x + 44, y + 4, 118, 28)
+    box('#b0713f', x + 36, y, 134, 6)
+    for (let i = 0; i < 4; i++) box('#2d1c33', x + 54 + i * 28, y + 12, 12, 12)
+    for (let i = 0; i < 5; i++) box('#57351f', x + 16 + i * 36, y + 50, 24, 2)
+  }
+
+  /** Mittelpunkt unten, Radius außen. */
+  function rainbow(cx: number, cy: number, radius: number) {
+    const colors = ['#d9534a', '#ef9a45', '#f5d765', '#69b36a', '#4a8fd0', '#7a66b8']
+    for (let x = -radius; x < radius; x += 4) colors.forEach((color, i) => {
+      const rise = (r: number) => Math.sqrt(Math.max(0, r * r - x * x))
+      const top = rise(radius - i * 6)
+      if (top) box(color, cx + x, cy - top, 4, Math.max(7, top - rise(radius - 6 - i * 6)))
+    })
+  }
+
   return {
-    g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
+    ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
     sprite: (name: Name, x: number, y: number) => g.drawImage(sprites[name], Math.round(x), Math.round(y)),
   }
 }

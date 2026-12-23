@@ -559,6 +559,160 @@ ddddDddddddDDDDD
 ..DddddddDDDDD..
 ...DDDDDDDDDD...
 .....DDDDDD.....`,
+  planks: `
+.uuuuuuuuuuuu...
+.bbbbbbbbbbbbh..
+................
+..uuuuuuuuuuuuu.
+..bbbbbbbbbbbbh.
+................
+uuuuuuuuuuuuuu..
+bbbbbbbbbbbbbh..
+................
+.uuuuuuuuuuuuuuu
+.bbbbbbbbbbbbbbh
+.hh..........hh.
+.hh..........hh.`,
+  bucket: `
+..dddddd..
+.d......d.
+d........d
+kkkkkkkkkk
+bkkhkkkkkb
+bbkbbbbkbb
+bbkbbbbbbb
+dddddddddd
+.bbbbbbbh.
+.bbbbbbbh.
+.bbbbbbbh.
+.dddddddd.
+..bbbbbh..
+..hhhhhh..`,
+  stump: `
+...cccccccc...
+..cCCccccCCc..
+.bcccCCCCcccb.
+.bbccccccccbb.
+.bhbbbbbbbbhb.
+.bbbhbbbhbbbb.
+.bbbhbbbhbbbh.
+.bhbbbbbhbbbh.
+.bhbbhbbbbbbh.
+.bbbbhbbbhbbh.
+.bbbbhbbbhbbh.
+.bhbbbbbbbbhh.
+.bhbbbhbbbbhh.
+bbbbbbhbbbbbhh
+bbbhbbbbbhbbbh
+bhh.bbhbb.hhbh
+h...hhh.h...hh`,
+  log: `
+.....hhhhhh.....
+...hhbbbbbbhh...
+..hbbccccccbbh..
+.hbccccccccccbh.
+.hbccCCCCCCccbh.
+hbccCccccccCccbh
+hbccCccCCccCccbh
+hbccCcCbbCcCccbh
+hbccCcCbCccCccbh
+hbccCccCcccCccbh
+hbccCccccccCccbh
+.hbccCCCCCCccbh.
+.hbccccccccccbh.
+..hbbccccccbbh..
+...hhbbbbbbhh...
+.....hhhhhh.....`,
+  fountain: `
+....w..w....
+..w..vv..w..
+.v.wvvvvw.v.
+w.vvvwwvvv.w
+.vvVvwwvVvv.
+vv.VvwwvV.vv
+v..VvwwvV..v
+w..VvwwvV..w
+...VvwwvV...
+.v.VvwwvV.v.
+...VvwwvV...
+...VvwwvV...
+...VvwvvV...
+...VvwwvV...
+...VvvwvV...
+...VvwwvV...
+...VvwwvV...
+..vVvwwvVv..
+..vVvwwvVv..
+.vvVvwwvVvv.
+.vVVvwwvVVv.
+vvVvvwwvvVvv
+wvvwvvvvwvvw
+.wwvwwwwvww.`,
+  wood: `
+............
+......uuuu..
+.....uccccb.
+....ucCbCcb.
+...uuccccbb.
+..uuuubbbbh.
+.uccccbuuuu.
+ucCbCcuccccb
+uccccbucCbCb
+.bbbb.uccccb
+.......bbbb.
+............`,
+  pitch: `
+............
+...dddddd...
+..d......d..
+.d........d.
+.kkkkkkkkkk.
+.DkkhhkkkkD.
+.DDkDDDkDDD.
+.dDkDDDDDDD.
+.dDDDDDDDDD.
+.ddDDDDDDDD.
+..ddDDDDDD..
+...DDDDDD...`,
+  dove: `
+......ww....
+.....www....
+....wwww.ww.
+...wwww.wwkw
+d..wwwwwwwwo
+dwwwwwwwww.g
+.dwwwwwww.gg
+..dwwwww..gG
+...ddww..gg.
+....o.o..G..
+............
+............`,
+  altar: `
+.....o......
+....oyo.o...
+...oyyoyo...
+..oyycyyo...
+..royycyor..
+dddddddddddd
+dDdddDddddDd
+DDDDDDDDDDDD
+.dddDdddDdd.
+.ddDDdddDdd.
+.DDDDDDDDDD.
+.ddDdddDddd.`,
+  rainbow: `
+............
+...rrrrrr...
+..rroooorr..
+.rrooyyoorr.
+.rooyggyoor.
+rooyggggyoor
+royggBBggyor
+roygBllBgyor
+royBl..lByor
+royBl..lByor
+wwwwl..lwwww
+.www....www.`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -763,7 +917,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -792,6 +946,8 @@ export function loadSprites() {
     adamLeaf: { ...adam, r: 'g', R: 'G', y: 'G' },
     eveLeaf: { ...eve, w: 'g', r: 'g', R: 'G', y: 'G' },
     adamFur: { ...adam, r: 'b', R: 'H', y: 'c' },
+    noah: { b: '.', r: 'm', R: 'b', y: 'h', c: 'd', C: 'D' },
+    noahWife: { b: '.', w: 'p', c: 'p', C: 'P', r: 'V', R: 'n', y: 'c' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },
   }
   for (const [who, swap] of Object.entries(people) as [Person, Record<string, string>][]) {

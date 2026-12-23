@@ -1,0 +1,73 @@
+import type { Chapter } from '../chapter.ts'
+
+export const RAIN = 8000
+export const ARK = 17000
+export const LAND_END = 26000
+
+export const noah: Chapter = {
+  number: 3,
+  title: 'Noah',
+  scene: 'Noah und seine Frau laufen nach rechts, erst zur Arche und dann ins neue Land',
+  sections: [{ name: 'Bau', end: RAIN }, { name: 'Regen', end: ARK }, { name: 'Neues Land', end: LAND_END }],
+  intro: [
+    { text: 'Die Menschen waren böse geworden und taten einander weh. Das machte Gott sehr traurig.', source: '1. Mose 6,5–6 und 6,11' },
+    { text: 'Aber Noah hörte auf Gott. Gott sagte ihm: Eine große Flut kommt. Baue ein riesiges Schiff, die Arche!', source: '1. Mose 6,9–17' },
+    { text: 'Noah baut genau so, wie Gott es sagt. Hilf ihm und schlage die Bretter fest!', source: '1. Mose 6,22', action: 'Tippe zum Hämmern' },
+    { text: 'Jetzt fehlen noch Vorräte und Tiere. Lauf los und finde diese sechs Dinge!', source: '', finds: true },
+  ],
+  story: [
+    { at: 0, text: 'Ein Schiff, mitten auf dem Land! Pass auf der Baustelle gut auf.', source: '1. Mose 6,14–16' },
+    { at: RAIN, text: 'Die Tiere kommen zu Noah, immer zwei und zwei. Zeig ihnen den Weg!', source: '1. Mose 7,8–9' },
+    { at: 9500, text: 'Es regnet, und das Wasser steigt. Wer stolpert, verliert Vorsprung!', source: '1. Mose 7,11–12' },
+    { at: 15600, text: 'Da vorne ist die Arche. Schnell hinein!', source: '1. Mose 7,7' },
+    { at: ARK, text: 'Das Wasser ist weg. Alle dürfen wieder hinaus!', source: '1. Mose 8,14–19' },
+    { at: 21900, text: 'Gott verspricht: Saat und Ernte, Sommer und Winter sollen nicht mehr aufhören.', source: '1. Mose 8,22' },
+    { at: 24300, text: 'Schau nach oben! Gott setzt seinen Bogen in die Wolken.', source: '1. Mose 9,13' },
+  ],
+  finds: [
+    { name: 'Holz', sprite: 'wood', at: 1800, text: 'Gutes Holz! Daraus baut Noah die Arche, mit vielen Kammern.', source: '1. Mose 6,14' },
+    { name: 'Pech', sprite: 'pitch', at: 5000, text: 'Ein Topf Pech! Damit wird die Arche innen und außen dicht.', source: '1. Mose 6,14' },
+    { name: 'Löwen', sprite: 'lion', at: 10500, text: 'Zwei Löwen! Von allen Tieren kommt ein Paar in die Arche.', source: '1. Mose 6,19–20' },
+    { name: 'Schafe', sprite: 'lamb', at: 14200, text: 'Die Schafe! Von manchen Tieren sollte Noah sogar mehr mitnehmen.', source: '1. Mose 7,2–3' },
+    { name: 'Taube', sprite: 'dove', at: 19400, text: 'Die Taube! Sie bringt ein frisches Ölblatt. Da weiß Noah: Das Wasser geht zurück.', source: '1. Mose 8,11' },
+    { name: 'Altar', sprite: 'altar', at: 23300, text: 'Ein Altar aus Steinen! Als Erstes dankt Noah Gott.', source: '1. Mose 8,20' },
+  ],
+  questions: [
+    {
+      text: 'Alles ist bereit. Noch scheint die Sonne, aber Gott sagt: Geh in die Arche! Was ist richtig?',
+      answers: ['Erst auf Regen warten', 'Gott vertrauen und losgehen'], right: 1,
+      yes: { text: 'Richtig! Noah vertraut Gott, auch wenn er die Flut noch nicht sehen kann.', source: 'Hebräer 11,7' },
+      no: 'Noch nicht ganz: Wenn das Wasser da ist, ist es zu spät. Wem kann Noah vertrauen?',
+    },
+    {
+      text: 'Alle gehen in die Arche. Wer macht hinter ihnen die Tür zu?',
+      answers: ['Gott selbst', 'Noah ganz allein'], right: 0, parts: true,
+      yes: { text: 'Richtig! Gott selbst schließt zu. Das Wasser hebt die Arche hoch, und alle darin sind sicher.', source: '1. Mose 7,16–18' },
+      no: 'Noch nicht ganz: Noah muss sich nicht selbst retten. Wer passt auf alle in der Arche auf?',
+    },
+  ],
+  goal: { text: 'Geschafft! Nie wieder soll eine Flut die ganze Erde zerstören. Daran erinnert der Regenbogen.', source: '1. Mose 9,11–15' },
+  treasure: [
+    { text: 'Gott schließt einen Bund mit Noah und mit allen Tieren. Ein Bund ist ein Versprechen, das bleibt.', source: '1. Mose 9,9–11' },
+    { text: 'In die Arche führte eine Tür, und dahinter war man sicher. Jesus sagt: „Ich bin die Tür.“', source: '1. Mose 6,16 und Johannes 10,9' },
+    { text: 'Jesus starb am Kreuz, damit wir zu Gott kommen können. Wer ihm vertraut, ist sicher wie Noah in der Arche.', source: '1. Petrus 3,18–21' },
+  ],
+  treasureSprite: 'rainbow',
+  tricks: [
+    { at: 2900, hint: 'Baumstämme rollen heran! Landen und gleich wieder springen.', parts: [
+      { t: 76, kind: 'log', roll: 3 }, { t: 118, kind: 'log', roll: 3 }, { t: 162, kind: 'planks' }, { t: 200, kind: 'log', roll: 5 },
+    ] },
+    { at: 11700, hint: 'Wasser bricht aus der Erde! Spring über Gräben und Quellen.', parts: [
+      { t: 76, pit: 20 }, { t: 124, kind: 'fountain' }, { t: 160, pit: 24 }, { t: 212, kind: 'fountain' },
+    ] },
+    { at: 20600, hint: 'Pfützen unter Zweigen! Tippe kurz, und erst am Ende lang.', parts: [
+      { t: 76, pit: 11 }, { t: 74, kind: 'vine', hang: 30 }, { t: 120, pit: 11 }, { t: 118, kind: 'vine', hang: 30 }, { t: 164, pit: 25 },
+    ] },
+  ],
+  obstacles: [
+    ['planks', 'bucket', 'stump', 'rock'],
+    ['stump', 'rock', 'bush', 'boulder'],
+    ['stump', 'rock', 'boulder', 'bird'],
+  ],
+  chase: { from: [9500], until: 16200, caught: 'Das Wasser hat euch eingeholt. Gleich noch einmal!' },
+}

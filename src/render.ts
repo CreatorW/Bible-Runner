@@ -2,6 +2,7 @@ import { FIND_Y, GROUND, H, HANGING, HERO_X, W, type State } from './game.ts'
 import { HORIZON, createPainter, type Scene } from './paint.ts'
 import { creationScene } from './scenes/creation.ts'
 import { fallScene } from './scenes/fall.ts'
+import { noahScene } from './scenes/noah.ts'
 import { exodusScene } from './scenes/exodus.ts'
 import { homeScene } from './scenes/home.ts'
 import type { Name } from './sprites.ts'
@@ -9,7 +10,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 8: exodusScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 8: exodusScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -22,9 +23,9 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
   }
 
   /** Spalten im Boden. */
-  function pits(s: State) {
+  function pits(s: State, color = '#171029') {
     for (const { x, w } of s.pits) {
-      box('#171029', x, HORIZON, w, view.bottom - HORIZON)
+      box(color, x, HORIZON, w, view.bottom - HORIZON)
       for (let i = 0, y = HORIZON + 4; y < view.bottom; i++, y += 10) {
         box('#5a4038', x - 2, y, 4 + (i % 3) * 4, 10)
         box('#5a4038', x + w - 2 - ((i + 1) % 3) * 4, y, 4 + ((i + 1) % 3) * 4, 10)
@@ -41,11 +42,11 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
       } else if (HANGING.includes(o.kind)) {
         // Der Strang wiederholt sich nach oben, bis er aus dem Bild ragt.
         for (let y = o.y + o.h - 106; y > view.top - 106; y -= 88) sprite(o.kind as 'vine', o.x, y)
-      } else if (o.kind === 'roller') {
+      } else if (o.kind === 'roller' || o.kind === 'log') {
         g.save()
         g.translate(Math.round(o.x) + 16, o.y + 16)
         g.rotate((-Math.floor(s.frame / 6) % 4) * (Math.PI / 2))
-        sprite('roller', -16, -16)
+        sprite(o.kind, -16, -16)
         g.restore()
       } else sprite(o.kind === 'bird' ? `bird${flap}` : o.kind, o.x, o.y)
     }
@@ -92,7 +93,7 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
   function draw(s: State) {
     const scene = scenes[s.chapter.number]
     scene.back(s)
-    pits(s)
+    pits(s, scene.pit)
     obstacles(s)
     sparks(s)
     finds(s)
