@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bible Runner</title>
-<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Vom Startbildschirm geht es in acht Kapitel: Als Lichtfunke erlebt man die sieben Schöpfungstage, als Adam und Eva den Weg aus dem Garten Eden, als Noah die Flut, die Arche und den Regenbogen, als Bauarbeiter den Turmbau zu Babel, als Abraham die Wüste bei Nacht, als Jakob den Traum von der Himmelsleiter, als Josef die guten und mageren Jahre in Ägypten, als Mose den Auszug aus Ägypten mit Streitwagen und geteiltem Meer. Man springt, übt knifflige Stellen, sammelt Fundstücke, beantwortet Fragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel.">
+<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Vom Startbildschirm geht es in neun Kapitel: Als Lichtfunke erlebt man die sieben Schöpfungstage, als Adam und Eva den Weg aus dem Garten Eden, als Noah die Flut, die Arche und den Regenbogen, als Bauarbeiter den Turmbau zu Babel, als Abraham die Wüste bei Nacht, als Jakob den Traum von der Himmelsleiter, als Josef die guten und mageren Jahre in Ägypten, als Mose den Auszug aus Ägypten mit Streitwagen und geteiltem Meer, als Israelitin den Weg mit Manna durch die Wüste zum Berg Sinai. Man springt, übt knifflige Stellen, sammelt Fundstücke, beantwortet Fragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face { font-family: Pixel; src: url(/src/font/jersey-10.woff2) format("woff2") }
@@ -64,6 +64,9 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
   #track { order: 1; flex: 1 0 calc(100% - 20px); margin: 6px 12px 0 6px }
   #track img { width: 17px; height: 17px }
   .home #heading { font-size: 26vmin; line-height: .85 }
+  .levels #box { width: calc(100% - 16px); padding: 12px 6px }
+  .levels #menu { gap: 6px }
+  .levels #menu button { padding: 4px 7px; font-size: 19px }
   .home:not(.levels) #menu::after { content: 'Quer gehalten wird das Spiel größer.'; font-size: 19px; text-shadow: 2px 2px #181436 }
 }
 </style>

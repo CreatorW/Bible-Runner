@@ -31,14 +31,14 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
@@ -105,7 +105,7 @@ export type State = {
 
 export function newGame(chapter: Chapter, seed = 1): State {
   return {
-    chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow),
+    chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
     mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
@@ -220,7 +220,9 @@ export function score(s: State) {
   const finds = s.found.filter(Boolean).length * 100
   const action = s.taps === ACTION_TAPS ? 100 : 0
   const steady = s.mode === 'end' ? Math.max(0, 100 - s.stumbles * 20) : 0
-  const sparks = Math.floor((100 * s.sparks.filter(k => k.got).length) / s.sparks.length)
+  const got = s.sparks.filter(k => k.got).length
+  const enough = s.chapter.ration?.enough ?? s.sparks.length
+  const sparks = Math.max(0, Math.floor((100 * Math.min(got, enough)) / enough) - 20 * Math.max(0, got - enough))
   return finds + action + s.solved * 100 + (s.sparks.length ? sparks : steady)
 }
 
@@ -343,7 +345,12 @@ function collect(s: State) {
     const x = HERO_X + spark.at - s.dist
     if (spark.got || x > s.x + 38 || x + 8 < s.x || s.y > spark.y + 8 || s.y + HERO_H < spark.y) continue
     spark.got = true
-    s.events.push('spark')
+    const { ration } = s.chapter
+    const spare = ration ? s.sparks.filter(k => k.got).length - ration.enough : -1
+    s.events.push(spare > 0 ? 'wrong' : 'spark')
+    if (spare < 0) continue
+    s.note = spare ? ration!.tooMuch : ration!.full
+    s.noteFrames = NOTE_FRAMES
   }
   s.chapter.finds.forEach((find, i) => {
     const x = HERO_X + find.at - s.dist

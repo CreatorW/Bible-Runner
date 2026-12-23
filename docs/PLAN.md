@@ -1,6 +1,6 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Startbildschirm, Kapitel 1 bis 8 (Schöpfung bis Auszug) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
+Status: Startbildschirm, Kapitel 1 bis 9 (Schöpfung bis Sinai) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 
@@ -26,7 +26,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 ## 3. Regeln für alle Kapitel
 
 - Jedes Kapitel hat dieselben Lernelemente (Texte in `src/chapters/`, Bilder in `src/scenes/`): Einstiegsdialog mit einer Handlung zum Mitmachen, sechs Fundstücke, zwei Entscheidungsfragen und am Ende eine Schatztruhe, die zeigt, wie die Geschichte auf Jesus Christus hinweist.
-- Höchstens 1000 Punkte: Fundstücke 600, Fragen 200, Mitmach-Handlung 100, ohne Stolpern 100 (in Kapitel 1, 5 und 7 stattdessen alle Funken, Sterne oder Körner).
+- Höchstens 1000 Punkte: Fundstücke 600, Fragen 200, Mitmach-Handlung 100, ohne Stolpern 100 (in Kapitel 1, 5 und 7 stattdessen alle Funken, Sterne oder Körner, in Kapitel 9 genau genug Manna).
 - Geschaffte Level, beste Punktzahl je Level und Ton an/aus bleiben im Browser des Geräts gespeichert (`localStorage`), nirgends sonst.
 - Länge 60 bis 90 Sekunden, zusammen rund 30 Minuten.
 - Ablauf: ein Satz Einleitung, Lauf, Schlussbild mit Bibelstelle.
@@ -61,7 +61,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 | # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
 |---|---|---|---|---|---|---|
 | 8 | Auszug | 2Mo 12–15 | Mose | Verfolgung: Streitwagen holen auf, Wasserwände links und rechts | Nacht, Feuersäule, Meer | Das Passalamm rettet |
-| 9 | Sinai und Wüste | 2Mo 16–24; 32 | Eine Israelitin | Manna: Wer zu viel nimmt, wird langsam (16,16–20) | Sand, Berg im Rauch | **Bund am Sinai** (24,3–8) |
+| 9 | Sinai und Wüste | 2Mo 16–24; 32 | Eine Israelitin | Manna: Ist der Korb voll, springt man darüber. Wer zu viel nimmt, wird langsam (16,16–20) | Sand, Berg im Rauch | **Bund am Sinai** (24,3–8) |
 | 10 | Jericho | Jos 2–6 | Josua | Sieben Runden, jede dichter | Lehmgelb, Mauern | Das Land wird gegeben |
 
 ### Akt IV: Königreich

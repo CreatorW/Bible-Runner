@@ -51,4 +51,6 @@ export type Chapter = {
   sparks?: number[]
   /** Name der Funken im Ergebnis, sonst „Funken“. */
   sparkName?: string
+  /** Die Funken liegen am Boden, und `enough` davon sind genug. Jeder weitere macht langsam und kostet Punkte. */
+  ration?: { enough: number; full: Line; tooMuch: Line }
 }

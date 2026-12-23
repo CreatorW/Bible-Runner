@@ -4,6 +4,7 @@ import { abraham } from './chapters/abraham.ts'
 import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { sinai } from './chapters/sinai.ts'
 import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
@@ -13,7 +14,7 @@ import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -177,7 +178,7 @@ function telling(s: State): [text: string, source: string] {
       if (page) return [page.text, join(page.source, `Tippe für weiter (${s.page}/${treasure.length})`)]
       const found = s.found.filter(Boolean).length
       const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < finds.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alle Fundstücke!'
-      const last = s.sparks.length ? `${s.chapter.sparkName ?? 'Funken'} ${s.sparks.filter(k => k.got).length}/${s.sparks.length}` : `Gestolpert ${s.stumbles}-mal`
+      const last = s.sparks.length ? `${s.chapter.sparkName ?? 'Funken'} ${s.sparks.filter(k => k.got).length}/${s.chapter.ration?.enough ?? s.sparks.length}` : `Gestolpert ${s.stumbles}-mal`
       const compared = record === undefined ? '' : score(s) > record ? ' Neuer Rekord!' : ` Dein Rekord: ${record}.`
       return [`${score(s)} von ${MAX_SCORE} Punkten.${compared} ${verdict}`, `Funde ${found}/${finds.length} · Fragen ${s.solved}/${questions.length} · ${last}`]
     }

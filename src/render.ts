@@ -6,6 +6,7 @@ import { noahScene } from './scenes/noah.ts'
 import { babelScene } from './scenes/babel.ts'
 import { abrahamScene } from './scenes/abraham.ts'
 import { jacobScene } from './scenes/jacob.ts'
+import { sinaiScene } from './scenes/sinai.ts'
 import { josephScene } from './scenes/joseph.ts'
 import { exodusScene } from './scenes/exodus.ts'
 import { homeScene } from './scenes/home.ts'
@@ -14,7 +15,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -46,7 +47,7 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
       } else if (HANGING.includes(o.kind)) {
         // Der Strang wiederholt sich nach oben, bis er aus dem Bild ragt.
         for (let y = o.y + o.h - 106; y > view.top - 106; y -= 88) sprite(o.kind as 'vine', o.x, y)
-      } else if (o.kind === 'roller' || o.kind === 'log' || o.kind === 'tumbleweed') {
+      } else if (o.kind === 'roller' || o.kind === 'log' || o.kind === 'tumbleweed' || o.kind === 'rockfall') {
         g.save()
         g.translate(Math.round(o.x) + 16, o.y + 16)
         g.rotate((-Math.floor(s.frame / 6) % 4) * (Math.PI / 2))
@@ -76,6 +77,10 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
     for (const spark of s.sparks) {
       const x = HERO_X + spark.at - s.dist
       if (spark.got || x < -10 || x > W) continue
+      if (s.chapter.ration) {
+        for (const [dx, dy] of [[-8, 4], [0, 0], [6, 6], [12, 2], [-2, 8]]) box(dx % 4 ? '#e8dcc0' : '#fffaf0', x + dx, spark.y + dy, 8, 4)
+        continue
+      }
       if (s.chapter.sparkName === 'Korn') {
         sprite('grain', x - 8, spark.y - 8)
         continue

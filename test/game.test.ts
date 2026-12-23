@@ -7,10 +7,11 @@ import { exodus } from '../src/chapters/exodus.ts'
 import { fall } from '../src/chapters/fall.ts'
 import { jacob } from '../src/chapters/jacob.ts'
 import { joseph } from '../src/chapters/joseph.ts'
+import { sinai } from '../src/chapters/sinai.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -83,7 +84,8 @@ function createPlayer() {
     const find = s.chapter.finds.find((f, i) => !s.found[i] && HERO_X + f.at + FIND_SIZE - s.dist > s.x)
     if (find && HERO_X + find.at - s.dist - front < velocity(s) * 11) return { jump: true }
     const spark = s.sparks.find(k => !k.got && HERO_X + k.at + 8 - s.dist > s.x)
-    if (spark && HERO_X + spark.at - s.dist - front < 0) return { jump: true }
+    const full = s.chapter.ration && s.sparks.filter(k => k.got).length >= s.chapter.ration.enough
+    if (spark && (full || !s.chapter.ration) && HERO_X + spark.at - s.dist - front < (full ? velocity(s) * 4 : 0)) return { jump: true }
     const next = s.obstacles.find(o => o.x + o.w > s.x + 6 && !HANGING.includes(o.kind) && o.y + o.h > 90)
     return { jump: !!next && next.x - front < velocity(s) * 11 }
   }
@@ -136,6 +138,18 @@ test('wer an einer kniffligen Stelle scheitert, beginnt genau dort neu', () => {
   assert.equal(s.dist, dist)
   assert.equal(s.trick, 0)
   assert.ok(s.obstacles.length > 0)
+})
+
+test('zu viel Manna macht langsam und kostet Punkte', () => {
+  const s = newGame({ ...sinai, tricks: [], obstacles: undefined })
+  s.mode = 'run'
+  const { enough } = sinai.ration!
+  while (s.sparks.filter(k => k.got).length < enough) step(s, WAIT)
+  assert.equal(score(s), 100)
+  while (s.noteFrames) step(s, WAIT)
+  while (s.sparks.filter(k => k.got).length === enough) step(s, WAIT)
+  assert.equal(score(s), 80)
+  assert.ok(velocity(s) < s.speed)
 })
 
 test('die Streitwagen holen ein, wer oft stolpert', () => {
