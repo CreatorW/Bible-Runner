@@ -9,10 +9,11 @@ import { jacob } from '../src/chapters/jacob.ts'
 import { joseph } from '../src/chapters/joseph.ts'
 import { sinai } from '../src/chapters/sinai.ts'
 import { jericho } from '../src/chapters/jericho.ts'
+import { ruth } from '../src/chapters/ruth.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -155,6 +156,31 @@ test('vor Jericho wird es von Tag zu Tag dichter', () => {
   }
   const gaps = jericho.rounds!.map(at => spread(at + 10))
   assert.ok(gaps.every((gap, i) => !i || gap < gaps[i - 1]), gaps.join())
+})
+
+test('auf Ruts Feld geht es im Kreis, bis genug Ähren gesammelt sind', () => {
+  const start = () => {
+    const s = newGame({ ...ruth, tricks: [], obstacles: undefined })
+    return Object.assign(s, { mode: 'run', dist: ruth.loop!.from })
+  }
+  const { from, to, need, laps } = ruth.loop!
+  const s = start()
+  s.sparks.forEach(k => { k.got = true })
+  s.dist = to - 1
+  step(s, WAIT)
+  assert.ok(s.dist < from + 10)
+  assert.equal(gathered(s), 10)
+  assert.ok(s.sparks.every(k => !k.got))
+  s.gathered = need
+  s.dist = to - 1
+  step(s, WAIT)
+  assert.ok(s.dist >= to)
+
+  // Auch wer gar nichts sammelt, kommt irgendwann weiter.
+  const idle = start()
+  while (idle.mode === 'run') step(idle, WAIT)
+  assert.equal(idle.mode, 'quiz')
+  assert.equal(idle.laps, laps)
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

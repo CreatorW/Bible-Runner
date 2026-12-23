@@ -1255,6 +1255,79 @@ dwdddDdddddD
 .r.....rr...
 .rr.........
 ..pp........`,
+  sheaf: `
+..y..y..y..y..
+.yyy.yy.yy.yy.
+yymyyymyyymyyy
+yyymyymyymyyyy
+.yyymymymyyyy.
+.yymymymymyyy.
+..yymymymyyy..
+..yyymymyyy...
+...yymymyy....
+...bbbbbbb....
+...hbbbbbh....
+...yymymyy....
+...ymymymy....
+..yymymymyy...
+..ymyymyymy...
+..ymyymyymy...
+.yymyymyymyy..
+.ymyyymyyymy..
+.ymy.ymy.ymy..
+yym..ymy..myy.`,
+  sickle: `
+....dwww....
+..ddwdddww..
+.dw.....ddw.
+.d.......dw.
+..........dw
+..........dw
+..........dw
+.........dw.
+........bd..
+.......bb...
+......bb....
+.....bb.....`,
+  waterJar: `
+....tttt....
+.....tt.....
+....tttt.t..
+...tuttttTt.
+..tuutttTTt.
+..tuttttTTt.
+..tuttttTTt.
+..ttttttTt..
+...ttttTT...
+...tttTTT...
+....tTTT....
+....TTTT....`,
+  sandal: `
+............
+............
+......bb....
+.....b..b...
+....b...b...
+.bb.b..bb...
+.b.bbbb.bb..
+.b..bb...b..
+cccccccccccc
+.cCCCCCCCCCc
+.bbbbbbbbbb.
+............`,
+  crown: `
+............
+.....r......
+y....y....y.
+yy..yyy..yy.
+yyyyyyyyyyy.
+yymyymyymyy.
+yyyyyyyyyyy.
+yBymyrymyBy.
+yyyyyyyyyyy.
+mmmmmmmmmmm.
+yyyyyyyyyyy.
+............`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -1459,7 +1532,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -1502,6 +1575,9 @@ export function loadSprites() {
     joshua: { b: '.', w: 'h', r: 'n', R: 'x', y: 'y', c: 'r', C: 'R' },
     priest: { b: '.', w: 'd', r: 'w', R: 'd', y: 'n', c: 'w', C: 'd' },
     rahab: { b: '.', w: 'r', r: 'r', R: 'R', y: 'c', c: 'm', C: 'b' },
+    rut: { b: '.', w: 'l', r: 'l', R: 'L', y: 'y', c: 'w', C: 'd' },
+    noomi: { b: '.', w: 'd', r: 'd', R: 'D', y: 'b', c: 'n', C: 'x' },
+    boas: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'c', C: 'C' },
     builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
     mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },

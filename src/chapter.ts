@@ -53,6 +53,11 @@ export type Chapter = {
   sparks?: number[]
   /** Name der Funken im Ergebnis, sonst „Funken“. */
   sparkName?: string
+  /**
+   * Bei `to` geht es zurück nach `from`, bis `need` Funken gesammelt sind. Sie wachsen jedes Mal nach.
+   * Nach `laps` Runden öffnet sich der Weg trotzdem, damit niemand stecken bleibt.
+   */
+  loop?: { from: number; to: number; need: number; laps: number; again(got: number): Line; grace: Line }
   /** Die Funken liegen am Boden, und `enough` davon sind genug. Jeder weitere macht langsam und kostet Punkte. */
   ration?: { enough: number; full: Line; tooMuch: Line }
 }

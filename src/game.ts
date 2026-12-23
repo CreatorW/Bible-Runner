@@ -31,14 +31,14 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
@@ -59,6 +59,9 @@ export type State = {
   taps: number
   found: boolean[]
   sparks: Spark[]
+  /** Runden auf dem Rundweg und was in den früheren gesammelt wurde. */
+  laps: number
+  gathered: number
   question: number
   wrong: boolean
   /** Fragen, die im ersten Versuch richtig waren. */
@@ -106,7 +109,7 @@ export type State = {
 export function newGame(chapter: Chapter, seed = 1): State {
   return {
     chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
-    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0,
+    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
@@ -223,8 +226,10 @@ export function score(s: State) {
   const got = s.sparks.filter(k => k.got).length
   const enough = s.chapter.ration?.enough ?? s.sparks.length
   const sparks = Math.max(0, Math.floor((100 * Math.min(got, enough)) / enough) - 20 * Math.max(0, got - enough))
-  return finds + action + s.solved * 100 + (s.sparks.length ? sparks : steady)
+  return finds + action + s.solved * 100 + (s.sparks.length && !s.chapter.loop ? sparks : steady)
 }
+
+export const gathered = (s: State) => s.gathered + s.sparks.filter(k => k.got).length
 
 /** Tempo der Welt: langsamer nach einem Stolperer und solange ein Hinweis steht. */
 export const velocity = (s: State) => s.speed * (s.hurt > 45 || s.noteFrames > 0 ? 0.6 : 1)
@@ -264,6 +269,23 @@ function moveHero(s: State, input: Input) {
   }
 }
 
+/** Am Ende des Rundwegs: genug gesammelt oder noch eine Runde. */
+function goRound(s: State) {
+  const { from, to, need, laps, again, grace } = s.chapter.loop!
+  if (gathered(s) >= need) return
+  s.noteFrames = NOTE_FRAMES
+  s.laps++
+  s.gathered = s.laps < laps ? gathered(s) : need
+  for (const spark of s.sparks) spark.got = false
+  if (s.laps === laps) {
+    s.note = grace
+    return
+  }
+  s.note = again(s.gathered)
+  s.dist -= to - from
+  for (const step of s.trail) step.dist -= to - from
+}
+
 function moveWorld(s: State) {
   const { sections, chase } = s.chapter
   const before = s.dist
@@ -296,6 +318,7 @@ function moveWorld(s: State) {
   }
   spawn(s)
   collect(s)
+  if (s.chapter.loop && passed(s.chapter.loop.to)) goRound(s)
 
   if (chase) {
     if (chase.from.some(passed)) {
