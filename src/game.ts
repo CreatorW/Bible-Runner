@@ -31,20 +31,20 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'caught' | 'retry' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'caught' | 'retry' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
@@ -183,6 +183,8 @@ export function step(s: State, input: Input) {
       return throwStone(s, pressed)
     case 'still':
       return keepStill(s, pressed)
+    case 'sneak':
+      return sneak(s, input.jump)
     case 'caught':
       if (s.modeFrame > 150 || (pressed && s.modeFrame > 40)) restart(s)
       return
@@ -259,6 +261,46 @@ function keepStill(s: State, pressed: boolean) {
     s.events.push('right')
     setMode(s, 'run')
   } else if (stage > 0 && stage < stages.length - 1 && s.modeFrame % STILL_FRAMES === 0) s.events.push('part')
+}
+
+/** So lange schlafen die Löwen jeweils. Danach reckt sich einer, dann ist er wach. */
+const SLEEP = [150, 100, 170, 90, 130]
+const WARN = 40
+const AWAKE = 75
+export function watch(s: State): { state: 'sleep' | 'warn' | 'awake'; left: number } {
+  let left = s.modeFrame
+  for (let i = 0; ; i++) {
+    const sleep = SLEEP[i % SLEEP.length]
+    if (left < sleep) return { state: 'sleep', left: sleep - left }
+    left -= sleep
+    if (left < WARN) return { state: 'warn', left: WARN - left }
+    left -= WARN
+    if (left < AWAKE) return { state: 'awake', left: AWAKE - left }
+    left -= AWAKE
+  }
+}
+
+function sneak(s: State, held: boolean) {
+  const { to, caught, done } = s.chapter.sneak!
+  if (s.noteFrames > 0) {
+    s.noteFrames--
+    return
+  }
+  if (held) return
+  if (watch(s).state === 'awake') {
+    // Nach drei Fehlern kostet es nichts mehr.
+    if (s.misses++ < 3) s.stumbles++
+    s.note = caught
+    s.noteFrames = 90
+    s.events.push('wrong')
+    return
+  }
+  s.dist += 1.7
+  if (s.dist < to) return
+  s.note = done
+  s.noteFrames = NOTE_FRAMES
+  s.events.push('right')
+  setMode(s, 'run')
 }
 
 export function answer(s: State, choice: number) {
@@ -382,6 +424,7 @@ function moveWorld(s: State) {
   }
   spawn(s)
   collect(s)
+  if (s.chapter.sneak && passed(s.chapter.sneak.from)) return stop(s, s.chapter.sneak.from, 'sneak')
   if (s.chapter.still && passed(s.chapter.still.at)) return stop(s, s.chapter.still.at, 'still')
   if (s.chapter.sling && passed(s.chapter.sling.at)) return stop(s, s.chapter.sling.at, 'sling')
   if (s.chapter.loop && passed(s.chapter.loop.to)) goRound(s)
@@ -456,7 +499,7 @@ function collect(s: State) {
   })
 }
 
-function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still') {
+function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' | 'sneak') {
   s.dist = dist
   s.noteFrames = 0
   s.chased = false
@@ -487,6 +530,8 @@ function spawn(s: State) {
     return arrival > from && arrival < p.at + p.w + 500
   })) return
   const halt = (s.chapter.sling ?? s.chapter.still)?.at ?? s.chapter.leftUntil
+  const { sneak } = s.chapter
+  if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return
   if (halt && arrival > halt - 400 && arrival < halt + 500) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 

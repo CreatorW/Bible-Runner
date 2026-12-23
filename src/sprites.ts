@@ -1650,6 +1650,98 @@ BvvvvvvvB.BB
 .vvvvvvv...B
 ...vvvv.....
 ............`,
+  blaze: `
+......r.......
+......rr......
+.r....rr..r...
+.r...rrr..r...
+.rr..rtrr.rr..
+..r.rrttr.rr..
+..rrrtttrrrr..
+..rrttottrrr..
+.rrtttotttrrr.
+.rrttooottrrr.
+.rrtoooottrrr.
+rrttoooootttrr
+rrttooyooottrr
+rttooyyyoottrr
+rttooyyyyoottr
+rttoyywyyoottr
+rttoyywwyyottr
+.rtoyywwyyotr.
+.rttoywwyoott.
+..rrtoyyootr..`,
+  lionAsleep: `
+................................
+................................
+................................
+................................
+..............mmmmmmmmmmm.......
+...TTTT.....mmmmmmmmmmmmmmm.....
+..TTTTTT..mmmmmmmmmmmmmmmmmm....
+.TTmmmTTTmmmmmmmmmmmmmmmmmmmm...
+TTmmmmmTTTmmmmmmmmmmmmmmmmmmm...
+TmmmmmmTTTmmmmmmmmmmmmmCmmmmm.TT
+TkkmkkmTTTmmmmmmmmmmmmCmmmmmm.TT
+TmmmmmmTTmmmmmmmmmmmmCmmmmmm.mm.
+kkmmmmTTTCmmmmmmmmmmCmmmmmmmmm..
+.mmmmTTTmmmmmmm..mmmmmmmmmmm....
+...uuuuuuuu.......uuuuuuu.......`,
+  lionAwake: `
+..TTTTT.........................
+.TTTTTTTT.......................
+TTmTTmTTTT......................
+TTmmmmmTTT......................
+TwkmwkmTTTT...mmmmmmmmmmm.......
+TmmmmmmTTTTmmmmmmmmmmmmmmmm.....
+TmkkmmmTTTTmmmmmmmmmmmmmmmmm....
+.mmmmmTTTTTmmmmmmmmmmmmmmmmmm...
+..kkkTTTTTmmmmmmmmmmmmmmmmmmm.TT
+..TTTTTTTTmmmmmmmmmmmmmCmmmmm.TT
+...TTTTTTTmmmmmmmmmmmmCmmmmmm.m.
+....TTTTmmmmmmmmmmmmmCmmmmmm.mm.
+....mmmmmCmmmmmmmmmmCmmmmmmmmm..
+...mmmmmmmmmmmm..mmmmmmmmmmm....
+...uuuuuuuu.......uuuuuuu.......`,
+  vegetables: `
+..gg.g......
+.ggg.gg.gg..
+..gGgg.gggg.
+...Gg..gGgg.
+...oo...ww..
+..oooo.wwww.
+..otoo.wwwww
+..oooo.wwpww
+..otoo.pwwpp
+...oo...ppp.
+...ot....p..
+....o.......`,
+  cuneiform: `
+............
+.uuuuuuuuuu.
+uuhhuhuhhuut
+uuhuuhuuhuut
+uuuuuuuuuuut
+uuhuhhuhuuut
+uuhuuhuhhuut
+uuuuuuuuuuut
+uuhhuuhuhuut
+uuuhuuhuuuut
+.ttttttttttt
+............`,
+  statue: `
+....mmmm....
+....yyyy....
+....ykky....
+.....yy.....
+..yyyyyyyy..
+..ymyyyymy..
+..y.yyyy.y..
+..y.mmmm.y..
+....y..y....
+....y..y....
+....y..y....
+..dddddddd..`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -1854,7 +1946,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote' | 'elijah' | 'jonah'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote' | 'elijah' | 'jonah' | 'daniel' | 'danielOld'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised' | 'ravenA' | 'ravenB'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -1905,6 +1997,8 @@ export function loadSprites() {
     bote: { b: '.', w: 'h', r: 'V', R: 'n', y: 'y', c: 'r', C: 'R' },
     elijah: { b: '.', w: 'd', r: 'b', R: 'H', y: 'k', c: 'c', C: 'C' },
     jonah: { b: '.', w: 'h', r: 'v', R: 'V', y: 'b', c: 'w', C: 'd' },
+    daniel: { b: '.', w: 's', r: 'w', R: 'd', y: 'r', c: 'r', C: 'R' },
+    danielOld: { b: '.', w: 'd', r: 'w', R: 'd', y: 'r', c: 'r', C: 'R' },
     builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
     mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },

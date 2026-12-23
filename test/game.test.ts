@@ -14,10 +14,11 @@ import { david } from '../src/chapters/david.ts'
 import { solomon } from '../src/chapters/solomon.ts'
 import { elijah } from '../src/chapters/elijah.ts'
 import { jonah } from '../src/chapters/jonah.ts'
+import { daniel } from '../src/chapters/daniel.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -80,6 +81,7 @@ function createPlayer() {
   return (s: State): Input => {
     if (s.mode === 'sling') return { jump: Math.abs(aimY(s) - SLING_TARGET) < 4 }
     if (s.mode === 'still') return WAIT
+    if (s.mode === 'sneak') return { jump: watch(s).state === 'awake' || watch(s).left < 3 }
     if (s.mode !== 'run') return { jump: s.frame % 2 === 0 }
     if (s.trick >= 0 && !plan.length) plan = solve(s, 1, 0) ?? assert.fail(`Stelle ${s.trick} ist nicht zu schaffen`)
     const climb = !plan.length && !s.jumping && s.trick < 0 && climbs(s.chapter).find(z => s.dist > z.from && s.dist < z.to - 300)
@@ -262,6 +264,19 @@ test('während Jona umkehrt, ist der Weg frei', () => {
       if (s.dist > jonah.leftUntil!) assert.ok(s.obstacles.every(o => o.x < s.x || o.x > s.x + 100), `Verlauf ${seed}`)
     }
   }
+})
+
+test('Daniel kommt an den Löwen vorbei, wenn er rechtzeitig stehen bleibt', () => {
+  const sneak = (input: (s: State) => boolean) => {
+    const s = Object.assign(newGame({ ...daniel, tricks: [], obstacles: undefined }), { mode: 'run', dist: daniel.sneak!.from - 1 })
+    step(s, WAIT)
+    assert.equal(s.mode, 'sneak')
+    for (let i = 0; i < 3000 && s.mode === 'sneak'; i++) step(s, { jump: input(s) })
+    return [s.mode, s.stumbles]
+  }
+  assert.deepEqual(sneak(s => watch(s).state !== 'sleep'), ['run', 0])
+  assert.deepEqual(sneak(() => false), ['run', 3])
+  assert.deepEqual(sneak(() => true), ['sneak', 0])
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

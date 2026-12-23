@@ -4,6 +4,7 @@ import { abraham } from './chapters/abraham.ts'
 import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { daniel } from './chapters/daniel.ts'
 import { jonah } from './chapters/jonah.ts'
 import { elijah } from './chapters/elijah.ts'
 import { solomon } from './chapters/solomon.ts'
@@ -15,12 +16,12 @@ import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
 import { noah } from './chapters/noah.ts'
-import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, stillStage, type State } from './game.ts'
+import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, stillStage, watch, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -184,6 +185,11 @@ function telling(s: State): [text: string, source: string] {
       const line = s.noteFrames > 0 ? hush : stages[stillStage(s)]
       return [line.text, line.source]
     }
+    case 'sneak': {
+      const { hint, warn, caught } = s.chapter.sneak!
+      const line = s.noteFrames > 0 ? caught : watch(s).state === 'sleep' ? hint : warn
+      return [line.text, line.source]
+    }
     case 'parting': return [s.note!.text, s.note!.source]
     case 'caught': return [chase!.caught, '']
     case 'retry': return [`Fast! Gleich noch einmal. ${tricks[s.trick].hint}`, '']
@@ -285,6 +291,9 @@ for (const type of ['pointerup', 'pointercancel'] as const) {
     if (touches.delete(e.pointerId) && !touches.size) held = false
   })
 }
+
+// Langes Drücken gehört zum Spiel und soll kein Menü öffnen.
+addEventListener('contextmenu', e => e.preventDefault())
 
 answers.forEach((button, i) => { button.onclick = () => { choose(i); button.blur() } })
 pauseButton.onclick = () => { setPaused(!paused); pauseButton.blur() }
