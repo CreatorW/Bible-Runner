@@ -6,6 +6,7 @@ export type Line = { who?: 'Mose' | 'Frau'; text: string; source: string }
 /** Ein Teil einer kniffligen Stelle. `t`: So viele Bilder nach dem Beginn erreicht ihn die Figur. */
 export type TrickPart = { t: number } & (
   | { pit: number } // Spalte im Boden, Breite in Bildern
+  | { step: number; y: number } // Trittstein, Breite in Bildern und Höhe der Oberkante
   | {
       kind: Kind
       /** Länge, falls das Hindernis von oben hängt. */
@@ -29,7 +30,7 @@ export type Chapter = {
   intro: (Line & { action?: string; finds?: true })[]
   /** Text ab einer Strecke. */
   story: (Line & { at: number })[]
-  finds: { name: string; sprite: Name; at: number; text: string; source: string }[]
+  finds: { name: string; sprite: Name; at: number; /** Höhe, sonst FIND_Y */ y?: number; text: string; source: string }[]
   /** `parts`: Nach der richtigen Antwort teilt sich das Meer. */
   questions: { text: string; answers: [string, string]; right: number; yes: Line; no: string; parts?: true }[]
   goal: Line
@@ -40,6 +41,8 @@ export type Chapter = {
   tricks: { at: number; hint: string; parts: TrickPart[] }[]
   /** Ab hier erscheinen Texte erst in fremden Zeichen und werden dann lesbar. */
   garbleFrom?: number
+  /** Ebenen, auf denen man landen und weiterlaufen kann. `y` ist die Oberkante. */
+  platforms?: { at: number; w: number; y: number }[]
   /** Hindernisse je Abschnitt. */
   obstacles?: Kind[][]
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */

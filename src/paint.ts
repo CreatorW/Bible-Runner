@@ -1,4 +1,4 @@
-import { H, W, type State } from './game.ts'
+import { H, W, type Platform, type State } from './game.ts'
 import type { Name } from './sprites.ts'
 
 export const HORIZON = 124
@@ -17,7 +17,7 @@ export const BLUE: RGB[] = [[82, 158, 214], [122, 188, 228], [168, 212, 234], [2
 export const DAWN: RGB[] = [[74, 92, 160], [170, 116, 160], [240, 142, 122], [252, 200, 122]]
 
 /** Ein Kapitelbild: `back` liegt hinter Fundstücken und Hindernissen, `front` davor. */
-export type Scene = { back(s: State): void; front(s: State): void; /** Farbe in den Spalten im Boden */ pit?: string }
+export type Scene = { back(s: State): void; front(s: State): void; /** Farbe in den Spalten im Boden */ pit?: string; platform?(s: State, p: Platform): void }
 export type Painter = ReturnType<typeof createPainter>
 
 export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {

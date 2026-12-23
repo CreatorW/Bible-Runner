@@ -5,40 +5,44 @@ import { babel } from '../src/chapters/babel.ts'
 import { creation } from '../src/chapters/creation.ts'
 import { exodus } from '../src/chapters/exodus.ts'
 import { fall } from '../src/chapters/fall.ts'
+import { jacob } from '../src/chapters/jacob.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, exodus]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, exodus]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
   ...s,
   obstacles: s.obstacles.map(o => ({ ...o })),
   pits: s.pits.map(p => ({ ...p })),
+  steps: s.steps.map(p => ({ ...p })),
   sparks: s.sparks.map(k => ({ ...k })),
   found: [...s.found],
   trail: [],
 })
 
 /**
- * Sucht einen Weg durch eine knifflige Stelle. Entscheidungen fallen nur alle `grid` Bilder,
+ * Sucht einen Weg, solange `open` gilt, ohne zu stolpern. Entscheidungen fallen nur alle `grid` Bilder,
  * damit nur Wege gelten, für die ein Mensch genug Zeit hat.
  */
-function solve(start: State, grid: number, offset: number): boolean[] | null {
-  const seen = new Set<number>()
+const inTrick = (s: State) => s.trick >= 0
+function solve(start: State, grid: number, offset: number, open = inTrick, good = (_: State) => true): boolean[] | null {
+  const seen = new Set<string>()
   function search(s: State, plan: boolean[]): boolean[] | null {
-    while (s.trick >= 0) {
-      if (s.mode !== 'run') return null
+    while (open(s)) {
+      if (s.mode !== 'run' || s.stumbles > start.stumbles) return null
       if (!s.jumping && plan.length % grid === offset) {
-        if (seen.has(plan.length)) return null
-        seen.add(plan.length)
-        for (const hold of [3, 30]) {
+        const key = [plan.length, s.y, s.found.filter(Boolean).length].join()
+        if (seen.has(key)) return null
+        seen.add(key)
+        for (const hold of [3, 15]) {
           const next = copy(s)
           const jump: boolean[] = []
           do {
             jump.push(jump.length < hold)
             step(next, { jump: jump.at(-1)! })
-          } while (next.jumping && next.mode === 'run')
+          } while (next.jumping && next.mode === 'run' && open(next))
           const found = next.mode === 'run' && search(next, [...plan, ...jump])
           if (found) return found
         }
@@ -46,9 +50,20 @@ function solve(start: State, grid: number, offset: number): boolean[] | null {
       step(s, WAIT)
       plan.push(false)
     }
-    return plan
+    return good(s) ? plan : null
   }
   return search(copy(start), [])
+}
+
+/** Benachbarte Ebenen als zusammenhängende Strecken. */
+function climbs(chapter: State['chapter']) {
+  const zones: { from: number; to: number }[] = []
+  for (const { at, w } of chapter.platforms ?? []) {
+    const last = zones.at(-1)
+    if (last && at - 400 < last.to) last.to = at + w + 150
+    else zones.push({ from: at - 330, to: at + w + 150 })
+  }
+  return zones
 }
 
 /** Spielt mit fester Regel: Fundstücke und Funken anspringen, Hindernisse überspringen, unter Hohem durchlaufen. */
@@ -57,6 +72,11 @@ function createPlayer() {
   return (s: State): Input => {
     if (s.mode !== 'run') return { jump: s.frame % 2 === 0 }
     if (s.trick >= 0 && !plan.length) plan = solve(s, 1, 0) ?? assert.fail(`Stelle ${s.trick} ist nicht zu schaffen`)
+    const climb = !plan.length && !s.jumping && s.trick < 0 && climbs(s.chapter).find(z => s.dist > z.from && s.dist < z.to - 300)
+    if (climb && !s.found[s.chapter.finds.findIndex(f => f.at > climb.from && f.at < climb.to)]) {
+      const reached = (e: State) => s.chapter.finds.every((f, i) => f.at > climb.to || f.at < climb.from || e.found[i])
+      plan = solve(s, 4, 0, e => e.dist < climb.to || e.jumping, reached) ?? assert.fail(`Fundstück auf den Ebenen ab ${climb.from} ist nicht erreichbar`)
+    }
     if (plan.length) return { jump: plan.shift()! }
     const front = s.x + 31
     const find = s.chapter.finds.find((f, i) => !s.found[i] && HERO_X + f.at + FIND_SIZE - s.dist > s.x)

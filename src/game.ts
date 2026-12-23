@@ -46,6 +46,7 @@ export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number }
 export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'caught' | 'retry' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
+export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
 
 export type Spark = { at: number; y: number; got: boolean }
@@ -86,6 +87,12 @@ export type State = {
   stumbles: number
   obstacles: Obstacle[]
   pits: { x: number; w: number }[]
+  /** Trittsteine der laufenden kniffligen Stelle. */
+  steps: Platform[]
+  /** Höhe, von der aus gesprungen oder gelaufen wird. */
+  base: number
+  /** So weit ist das Bild nach unten geschoben, damit man oben weitersieht. */
+  camera: number
   /** Laufende knifflige Stelle, sonst -1. */
   trick: number
   trickEnd: number
@@ -103,7 +110,7 @@ export function newGame(chapter: Chapter, seed = 1): State {
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
-    pits: [], trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: START_SPEED, chased: false, trick: -1 }, events: [], seed,
+    pits: [], steps: [], base: BASE_Y, camera: 0, trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: START_SPEED, chased: false, trick: -1 }, events: [], seed,
   }
 }
 
@@ -125,9 +132,10 @@ function setMode(s: State, mode: Mode) {
 
 function restart(s: State) {
   const { dist, speed, chased, trick } = s.checkpoint
-  Object.assign(s, { dist, speed, chased, lead: chased ? 60 : 100, y: BASE_Y, vy: 0, jumping: false, jumpBuffer: 0, hurt: 0, noteFrames: 0 })
+  Object.assign(s, { dist, speed, chased, lead: chased ? 60 : 100, y: BASE_Y, base: BASE_Y, vy: 0, jumping: false, jumpBuffer: 0, hurt: 0, noteFrames: 0 })
   s.obstacles = []
   s.pits = []
+  s.steps = []
   s.trail = []
   s.trick = -1
   if (trick >= 0) startTrick(s, trick)
@@ -138,6 +146,7 @@ export function step(s: State, input: Input) {
   s.events = []
   s.frame++
   s.modeFrame++
+  s.camera += (Math.max(0, BASE_Y - s.base - 66) - s.camera) * 0.08
   const { intro, treasure } = s.chapter
   const pressed = input.jump && !s.jumpHeld
   s.jumpHeld = input.jump
@@ -218,21 +227,36 @@ export function score(s: State) {
 /** Tempo der Welt: langsamer nach einem Stolperer und solange ein Hinweis steht. */
 export const velocity = (s: State) => s.speed * (s.hurt > 45 || s.noteFrames > 0 ? 0.6 : 1)
 
+/** Alle Ebenen, an ihrer Stelle auf dem Bildschirm. */
+export const platforms = (s: State): Platform[] =>
+  [...(s.chapter.platforms ?? []).map(({ at, w, y }) => ({ x: HERO_X + at - s.dist, w, y })), ...s.steps]
+
+/** Höhe der Figur auf der obersten Ebene zwischen `from` und `to`, sonst unendlich. */
+function landing(s: State, from: number, to: number) {
+  const tops = platforms(s).filter(p => p.x < s.x + 30 && p.x + p.w > s.x + 10).map(p => p.y - HERO_H)
+  return Math.min(...tops.filter(y => y >= from && y <= to))
+}
+
 function moveHero(s: State, input: Input) {
   if (!s.jumping && s.jumpBuffer > 0) {
     s.jumping = true
     s.jumpBuffer = 0
+    s.base = s.y
     s.vy = JUMP - s.speed / 10
     s.events.push('jump')
   }
+  // Hinter der Kante einer Ebene geht es abwärts.
+  if (!s.jumping && s.y < BASE_Y && landing(s, s.y, s.y) === Infinity) s.jumping = true
   if (!s.jumping) return
 
+  const before = s.y
   s.y += s.vy
   s.vy += GRAVITY
-  const rise = BASE_Y - s.y
+  const rise = s.base - s.y
   if (s.vy < DROP && (rise > RISE_MAX || (rise > RISE_MIN && !input.jump))) s.vy = DROP
-  if (s.y >= BASE_Y) {
-    s.y = BASE_Y
+  const floor = s.y > before ? Math.min(landing(s, before, s.y), BASE_Y) : BASE_Y
+  if (s.y >= floor) {
+    s.y = s.base = floor
     s.vy = 0
     s.jumping = false
   }
@@ -255,9 +279,10 @@ function moveWorld(s: State) {
     o.x -= v + (o.roll ?? 0)
     if (o.hop !== undefined) o.y = hopY(s, o)
   }
-  for (const p of s.pits) p.x -= v
+  for (const p of [...s.pits, ...s.steps]) p.x -= v
   s.obstacles = s.obstacles.filter(o => o.x + o.w > 0)
   s.pits = s.pits.filter(p => p.x + p.w > 0)
+  s.steps = s.steps.filter(p => p.x + p.w > 0)
   const trick = s.chapter.tricks.findIndex(({ at }) => passed(at))
   if (trick >= 0) {
     s.checkpoint = { dist: s.dist, speed: s.speed, chased: s.chased, trick }
@@ -322,7 +347,7 @@ function collect(s: State) {
   }
   s.chapter.finds.forEach((find, i) => {
     const x = HERO_X + find.at - s.dist
-    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || s.y > FIND_Y + FIND_SIZE) return
+    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || s.y > (find.y ?? FIND_Y) + FIND_SIZE || s.y + HERO_H < (find.y ?? FIND_Y)) return
     s.found[i] = true
     s.note = find
     s.noteFrames = NOTE_FRAMES
@@ -336,7 +361,7 @@ function stop(s: State, dist: number, mode: 'quiz' | 'end') {
   s.chased = false
   s.lead = 100
   s.hurt = 0
-  s.y = BASE_Y
+  s.y = s.base = BASE_Y
   s.vy = 0
   s.jumping = false
   setMode(s, mode)
@@ -355,6 +380,7 @@ function spawn(s: State) {
   if (arrival < s.checkpoint.dist + 800 || arrival > sections[section].end - 420) return
   // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
   if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
+  if (s.chapter.platforms?.some(p => arrival > p.at - 400 && arrival < p.at + p.w + 500)) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 
   if (tricks.some(t => arrival > t.at - 300 && s.dist < t.at)) return
@@ -382,6 +408,10 @@ function startTrick(s: State, index: number) {
       last = part.t + part.pit
       continue
     }
+    if ('step' in part) {
+      s.steps.push({ x: front(s) + part.t * s.speed, w: part.step * s.speed, y: part.y })
+      continue
+    }
     const { kind, hang, roll = 0, hop } = part
     const [w, height] = SIZE[kind]
     const h = hang ?? height
@@ -397,7 +427,7 @@ function hopY(s: State, o: Obstacle) {
   return GROUND - 18 - 96 * Math.abs(Math.sin(frames * 0.055 + (o.hop! * Math.PI) / 2))
 }
 
-const overPit = (s: State, p: { x: number; w: number }) => s.x + 17 > p.x && s.x + 25 < p.x + p.w
+const overPit = (s: State, p: { x: number; w: number }) => s.y >= BASE_Y && s.x + 17 > p.x && s.x + 25 < p.x + p.w
 
 function hits(s: State, o: Obstacle) {
   const hero = { x: s.x + 9, y: s.y + 4, w: 22, h: HERO_H - 6 }
