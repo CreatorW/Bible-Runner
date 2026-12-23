@@ -4,6 +4,7 @@ import { abraham } from './chapters/abraham.ts'
 import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
 import { noah } from './chapters/noah.ts'
@@ -11,7 +12,7 @@ import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, type State } f
 import { createRenderer } from './render.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, exodus]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')

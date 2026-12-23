@@ -6,6 +6,7 @@ import { noahScene } from './scenes/noah.ts'
 import { babelScene } from './scenes/babel.ts'
 import { abrahamScene } from './scenes/abraham.ts'
 import { jacobScene } from './scenes/jacob.ts'
+import { josephScene } from './scenes/joseph.ts'
 import { exodusScene } from './scenes/exodus.ts'
 import { homeScene } from './scenes/home.ts'
 import type { Name } from './sprites.ts'
@@ -13,7 +14,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 8: exodusScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -75,6 +76,10 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
     for (const spark of s.sparks) {
       const x = HERO_X + spark.at - s.dist
       if (spark.got || x < -10 || x > W) continue
+      if (s.chapter.sparkName === 'Korn') {
+        sprite('grain', x - 8, spark.y - 8)
+        continue
+      }
       const big = !calm && Math.floor(s.frame / 10 + spark.at) % 3 === 0
       box('#e9a03c', x - 2, spark.y, 12, 8)
       box('#e9a03c', x, spark.y - 2, 8, 12)

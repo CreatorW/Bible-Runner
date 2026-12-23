@@ -6,10 +6,11 @@ import { creation } from '../src/chapters/creation.ts'
 import { exodus } from '../src/chapters/exodus.ts'
 import { fall } from '../src/chapters/fall.ts'
 import { jacob } from '../src/chapters/jacob.ts'
+import { joseph } from '../src/chapters/joseph.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, exodus]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({

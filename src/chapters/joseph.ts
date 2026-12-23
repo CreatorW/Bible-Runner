@@ -1,0 +1,77 @@
+import type { Chapter } from '../chapter.ts'
+
+export const EGYPT = 4300
+export const PALACE = 8000
+export const FAMINE = 17000
+export const REUNION = 21900
+export const RESCUED = 26000
+
+export const joseph: Chapter = {
+  number: 7,
+  title: 'Josef',
+  scene: 'Josef läuft nach rechts, von der Grube durch Ägypten, erst an vollen und dann an trockenen Feldern vorbei',
+  sections: [{ name: 'Verkauft', end: PALACE }, { name: 'Gute Jahre', end: FAMINE }, { name: 'Magere Jahre', end: RESCUED }],
+  intro: [
+    { text: 'Jakob hat zwölf Söhne. Josef hat er besonders lieb und schenkt ihm ein buntes Kleid.', source: '1. Mose 37,3' },
+    { text: 'Josef träumt: Die Garben seiner Brüder verneigen sich vor seiner Garbe.', source: '1. Mose 37,7', action: 'Tippe für die Garben' },
+    { text: 'Die Brüder sind neidisch. Sie werfen Josef in eine Grube und verkaufen ihn nach Ägypten.', source: '1. Mose 37,11–28' },
+    { text: 'Sammle in den guten Jahren viel Korn, dann reicht es für alle! Finde auch diese sechs Dinge.', source: '', finds: true },
+  ],
+  story: [
+    { at: 0, text: 'Josef muss mit einer Karawane mit, weit weg von zu Hause.', source: '1. Mose 37,25–28' },
+    { at: EGYPT, text: 'In Ägypten arbeitet Josef für Potifar. Gott ist bei ihm, und alles gelingt.', source: '1. Mose 39,1–4' },
+    { at: PALACE, text: 'Der Pharao träumt von sieben fetten und sieben mageren Kühen. Josef erklärt ihm den Traum.', source: '1. Mose 41,1–32' },
+    { at: 9900, text: 'Sieben gute Jahre! Sammle so viel Korn, wie du kannst.', source: '1. Mose 41,47–49' },
+    { at: FAMINE, text: 'Sieben magere Jahre. Josef teilt aus, was du gesammelt hast.', source: '1. Mose 41,53–57' },
+    { at: REUNION, text: 'Josef weint und sagt: „Ich bin Josef, euer Bruder!“ Er vergibt ihnen.', source: '1. Mose 45,1–15' },
+    { at: 24800, text: 'Die ganze Familie zieht nach Ägypten und ist gerettet.', source: '1. Mose 46,5–7 und 47,11–12' },
+  ],
+  finds: [
+    { name: 'Kleid', sprite: 'coat', at: 1800, text: 'Das bunte Kleid! Die Brüder haben es Josef weggenommen.', source: '1. Mose 37,23' },
+    { name: 'Silber', sprite: 'silver', at: 5000, text: 'Zwanzig Silberstücke! Für so viel haben ihn seine Brüder verkauft.', source: '1. Mose 37,28' },
+    { name: 'Kuh', sprite: 'cow', at: 10500, text: 'Eine fette Kuh! Im Traum steht sie für ein gutes Jahr.', source: '1. Mose 41,26' },
+    { name: 'Ring', sprite: 'ring', at: 14200, text: 'Der Ring des Pharaos! Josef darf jetzt über ganz Ägypten bestimmen.', source: '1. Mose 41,41–42' },
+    { name: 'Becher', sprite: 'cup', at: 19400, text: 'Josefs Silberbecher! Damit prüft er, ob seine Brüder sich geändert haben.', source: '1. Mose 44,1–5' },
+    { name: 'Sack', sprite: 'grainSack', at: 24050, y: 8, text: 'Ein Sack voll Korn! So überlebt die ganze Familie.', source: '1. Mose 45,5–7' },
+  ],
+  questions: [
+    {
+      text: 'Jemand will Josef zu etwas Bösem überreden. Es würde keiner merken! Was macht Josef?',
+      answers: ['Er macht heimlich mit', 'Er sagt Nein'], right: 1, parts: true,
+      yes: { text: 'Richtig! Dafür lügt man über ihn, und er kommt ins Gefängnis. Aber Gott ist auch dort bei ihm.', source: '1. Mose 39,7–21' },
+      no: 'Noch nicht ganz: Auch wenn kein Mensch es sieht, will Josef etwas nicht verlieren. Was ist ihm wichtig?',
+    },
+    {
+      text: 'Überall ist Hunger. Da bitten die Brüder um Korn, die Josef verkauft haben! Was macht er?',
+      answers: ['Er gibt ihnen Korn', 'Er lässt sie hungern'], right: 0,
+      yes: { text: 'Richtig! Josef füllt ihre Säcke. Er zahlt ihnen das Böse nicht heim.', source: '1. Mose 42,25' },
+      no: 'Noch nicht ganz: Josef könnte sich rächen. Aber würde dann irgendetwas wieder gut?',
+    },
+  ],
+  goal: { text: 'Geschafft! Josef wurde verkauft und eingesperrt. Aber durch ihn hat Gott viele Menschen gerettet.', source: '1. Mose 50,20' },
+  treasure: [
+    { text: 'Josef sagt zu seinen Brüdern: Ihr wolltet mir Böses tun, aber Gott hat Gutes daraus gemacht.', source: '1. Mose 50,20' },
+    { text: 'Auch Jesus wurde für Silberstücke verraten, obwohl er nichts Böses getan hatte.', source: 'Matthäus 26,14–16 und Lukas 23,41' },
+    { text: 'Menschen brachten Jesus ans Kreuz. Aber Gott machte daraus das Beste: Jesus lebt, vergibt und rettet.', source: 'Apostelgeschichte 2,23–24 und 10,43' },
+  ],
+  treasureSprite: 'grain',
+  sparks: [9000, 9400, 9800, 11150, 13750, 14800, 15200, 15600, 16000],
+  sparkName: 'Korn',
+  platforms: [{ at: 4760, w: 440, y: 84 }, { at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  tricks: [
+    { at: 2700, hint: 'Die Grube! In der Mitte steht ein Stein. Spring darauf und gleich weiter.', parts: [
+      { t: 80, pit: 72 }, { t: 100, step: 20, y: 116 }, { t: 192, kind: 'rock' }, { t: 226, pit: 24 },
+    ] },
+    { at: 11700, hint: 'Ernte! Säcke hüpfen vom Wagen, und ein Karren kommt dir entgegen.', parts: [
+      { t: 76, kind: 'sack', hop: 0 }, { t: 118, kind: 'cart', roll: 5 }, { t: 154, kind: 'sack', hop: 1 }, { t: 190, kind: 'sack', hop: 0 },
+    ] },
+    { at: 20600, hint: 'Risse in der trockenen Erde! Finde den Takt, der letzte ist breit.', parts: [
+      { t: 76, pit: 14 }, { t: 114, pit: 14 }, { t: 152, pit: 14 }, { t: 190, pit: 26 }, { t: 240, kind: 'thorns' },
+    ] },
+  ],
+  obstacles: [
+    ['rock', 'bush', 'boulder'],
+    ['jars', 'sack'],
+    ['rock', 'thistle', 'thorns', 'boulder'],
+  ],
+}

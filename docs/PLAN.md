@@ -1,6 +1,6 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Startbildschirm, Kapitel 1 (Schöpfung), 2 (Sündenfall), 3 (Noah), 4 (Babel), 5 (Abraham), 6 (Jakob) und 8 (Auszug) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
+Status: Startbildschirm, Kapitel 1 bis 8 (Schöpfung bis Auszug) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 
@@ -26,7 +26,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 ## 3. Regeln für alle Kapitel
 
 - Jedes Kapitel hat dieselben Lernelemente (Texte in `src/chapters/`, Bilder in `src/scenes/`): Einstiegsdialog mit einer Handlung zum Mitmachen, sechs Fundstücke, zwei Entscheidungsfragen und am Ende eine Schatztruhe, die zeigt, wie die Geschichte auf Jesus Christus hinweist.
-- Höchstens 1000 Punkte: Fundstücke 600, Fragen 200, Mitmach-Handlung 100, ohne Stolpern 100 (in Kapitel 1 und 5 stattdessen alle Funken oder Sterne).
+- Höchstens 1000 Punkte: Fundstücke 600, Fragen 200, Mitmach-Handlung 100, ohne Stolpern 100 (in Kapitel 1, 5 und 7 stattdessen alle Funken, Sterne oder Körner).
 - Länge 60 bis 90 Sekunden, zusammen rund 30 Minuten.
 - Ablauf: ein Satz Einleitung, Lauf, Schlussbild mit Bibelstelle.
 - Bei einem Fehler geht es am letzten Kontrollpunkt weiter, nicht am Kapitelanfang.
