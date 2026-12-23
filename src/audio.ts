@@ -136,6 +136,13 @@ const MUSIC: Record<number, { bass: (number | undefined)[]; tune: (number | unde
       [17, , 16, , 14, , , , 16, , 14, , 12, , , ,],
     ],
   },
+  21: {
+    bass: [0, , , , , , , , 5, , , , , , , ,],
+    tune: [
+      [12, , , , 10, , , , 8, , , , 7, , , ,],
+      [12, , , , 15, , , , 14, , , , 7, , , ,],
+    ],
+  },
   8: {
     bass: [0, , 0, , 7, , 0, , -2, , -2, , 5, , 1, ,],
     tune: [
@@ -223,11 +230,12 @@ export function createAudio() {
     },
     update(s: State) {
       for (const event of s.events) effects[event]()
-      if (s.mode !== 'run' || s.frame < nextNote) return
+      const { walk } = s.chapter
+      if (s.mode !== 'run' || s.frame < nextNote || (walk && (!s.busy || s.dist > walk.silentFrom))) return
       const i = position++ % 32
       nextNote = s.frame + Math.round(66 / s.speed)
       // Wird der Lauf langsamer, wird auch die Musik leiser.
-      const quiet = s.chapter.pace ? Math.min(1, s.speed / 8) ** 2 : 1
+      const quiet = walk ? 0.8 : s.chapter.pace ? Math.min(1, s.speed / 8) ** 2 : 1
       const bass = MUSIC[s.chapter.number].bass[i % 16]
       const tune = MUSIC[s.chapter.number].tune[i >> 4][i % 16]
       if (bass !== undefined) tone((D3 / 2) * 2 ** (bass / 12), 0.16, 0.22 * quiet, 'triangle')

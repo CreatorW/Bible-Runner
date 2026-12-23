@@ -64,7 +64,7 @@ export type State = {
   aim: number
   hit: boolean
   misses: number
-  /** Austeilen: je Gast 0 wartet, 1 satt, 2 verpasst, und Bilder, bis die Hand wieder frei ist. */
+  /** Austeilen: je Gast 0 wartet, 1 satt, 2 verpasst, und Bilder, bis die Hand wieder frei ist. Beim Gehen: Bilder bis zum Stehenbleiben. */
   fed: number[]
   busy: number
   /** Runden auf dem Rundweg und was in den früheren gesammelt wurde. */
@@ -203,18 +203,29 @@ export function step(s: State, input: Input) {
       if (s.modeFrame > 50) restart(s)
       return
     case 'end':
-      s.x = Math.min(s.x + 3, 480)
+      if (!s.chapter.walk) s.x = Math.min(s.x + 3, 480)
       if (pressed && s.modeFrame > 180 && s.page <= treasure.length) {
         s.page++
-        s.events.push(s.page > treasure.length ? 'end' : 'treasure')
+        if (!s.chapter.walk) s.events.push(s.page > treasure.length ? 'end' : 'treasure')
       }
       return
   }
 
+  if (s.chapter.walk) return walk(s, input.jump)
   if (pressed) s.jumpBuffer = 7
   else if (s.jumpBuffer > 0) s.jumpBuffer--
   moveHero(s, input)
   moveWorld(s)
+}
+
+/** Gegangen wird, solange man hält. Ein Tippen reicht für ein paar Schritte. */
+function walk(s: State, held: boolean) {
+  if (held) s.busy = 24
+  if (!s.busy) return
+  s.busy--
+  s.dist += s.speed
+  const { end } = s.chapter.sections[0]
+  if (s.dist >= end) stop(s, end, 'end')
 }
 
 /** Höhe von Goliats Stirn. */
@@ -368,6 +379,7 @@ export function answer(s: State, choice: number) {
 }
 
 export function score(s: State) {
+  if (s.chapter.walk) return 0
   const finds = s.found.filter(Boolean).length * 100
   const action = s.taps === ACTION_TAPS ? 100 : 0
   const steady = s.mode === 'end' ? Math.max(0, 100 - s.stumbles * 20) : 0

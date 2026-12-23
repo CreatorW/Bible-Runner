@@ -19,6 +19,7 @@ import { nehemiah } from '../src/chapters/nehemiah.ts'
 import { nativity } from '../src/chapters/nativity.ts'
 import { ministry } from '../src/chapters/ministry.ts'
 import { jerusalem } from '../src/chapters/jerusalem.ts'
+import { cross } from '../src/chapters/cross.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
@@ -355,6 +356,22 @@ test('in Jerusalem wird der Lauf immer langsamer', () => {
     last = s.speed
   }
   assert.equal(s.speed, 3)
+})
+
+test('zum Kreuz wird nur gegangen: kein Sprung, keine Punkte, kein Scheitern', () => {
+  const s = newGame(cross)
+  while (s.mode === 'title') step(s, { jump: s.frame % 2 === 0 })
+  for (let i = 0; i < 60; i++) step(s, WAIT)
+  const { dist } = s
+  for (let i = 0; i < 60; i++) step(s, WAIT)
+  assert.equal(s.dist, dist, 'wer loslässt, bleibt stehen')
+  for (let i = 0; i < 5000 && s.mode === 'run'; i++) {
+    step(s, { jump: i % 60 < 40 })
+    assert.equal(s.y, 92)
+  }
+  assert.deepEqual([s.mode, s.stumbles, score(s)], ['end', 0, 0])
+  for (let i = 0; i < 400; i++) step(s, { jump: i % 2 === 0 })
+  assert.equal(s.page, cross.treasure.length + 1)
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

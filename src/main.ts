@@ -5,6 +5,7 @@ import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
 import { ministry } from './chapters/ministry.ts'
+import { cross } from './chapters/cross.ts'
 import { jerusalem } from './chapters/jerusalem.ts'
 import { nativity } from './chapters/nativity.ts'
 import { nehemiah } from './chapters/nehemiah.ts'
@@ -25,7 +26,7 @@ import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, cross]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -104,13 +105,13 @@ function play(chapter: Chapter, again = false) {
     item.append(image(find.sprite), find.name)
     return item
   }))
-  const length = chapter.sections[2].end
+  const length = chapter.sections.at(-1)!.end
   icons = chapter.finds.map(find => {
     const icon = image(find.sprite, find.name)
     icon.style.left = `${(find.at / length) * 100}%`
     return icon
   })
-  track.replaceChildren(...chapter.sections.slice(0, 2).map(({ end }) => mark('mark', end / length)), foe, mark('me', 0), ...icons)
+  track.replaceChildren(...chapter.sections.slice(0, -1).map(({ end }) => mark('mark', end / length)), foe, mark('me', 0), ...icons)
   // Die eigene Marke folgt der Leiste über CSS.
   track.querySelector<HTMLElement>('.me')!.style.left = ''
 }
@@ -151,7 +152,7 @@ function showMenu() {
   } else if (kind === 'levels') {
     CHAPTERS.forEach((chapter, i) => {
       const best = save.best[chapter.number]
-      entries.push([`${i + 1}. ${chapter.title}${best === undefined ? '' : ` · ${best}`}`, () => play(chapter)])
+      entries.push([`${i + 1}. ${chapter.title}${best === undefined ? '' : ` · ${chapter.walk ? '✓' : best}`}`, () => play(chapter)])
     })
     entries.push(['Zurück', goHome])
   } else if (kind) {
@@ -176,7 +177,7 @@ function telling(s: State): [text: string, source: string] {
   switch (s.mode) {
     case 'title': {
       const { who, text, source, action } = intro[s.line]
-      const hint = action ? `${action} (${s.taps}/${ACTION_TAPS})` : s.line === intro.length - 1 ? 'Tippe zum Loslaufen' : `Tippe für weiter (${s.line + 1}/${intro.length})`
+      const hint = action ? `${action} (${s.taps}/${ACTION_TAPS})` : s.line === intro.length - 1 ? `Tippe zum ${s.chapter.walk ? 'Losgehen' : 'Loslaufen'}` : `Tippe für weiter (${s.line + 1}/${intro.length})`
       return [who ? `${who}: „${text}“` : text, join(source, hint)]
     }
     case 'quiz': return [s.wrong ? questions[s.question].no : questions[s.question].text, '']
@@ -202,9 +203,10 @@ function telling(s: State): [text: string, source: string] {
     case 'caught': return [chase!.caught, '']
     case 'retry': return [`Fast! Gleich noch einmal. ${tricks[s.trick]?.hint ?? 'Spring über die Lücke!'}`, '']
     case 'end': {
-      if (s.page === 0) return [goal.text, s.modeFrame > 180 ? join(goal.source, 'Tippe, um die Truhe zu öffnen') : goal.source]
+      if (s.page === 0) return [goal.text, s.modeFrame > 180 ? join(goal.source, s.chapter.walk ? 'Tippe für weiter' : 'Tippe, um die Truhe zu öffnen') : goal.source]
       const page = treasure[s.page - 1]
       if (page) return [page.text, join(page.source, `Tippe für weiter (${s.page}/${treasure.length})`)]
+      if (s.chapter.walk) return [s.chapter.walk.text, s.chapter.walk.source]
       const found = s.found.filter(Boolean).length
       const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < finds.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alle Fundstücke!'
       const last = s.sparks.length && !s.chapter.loop ? `${s.chapter.sparkName ?? 'Funken'} ${s.sparks.filter(k => k.got).length}/${s.chapter.ration?.enough ?? s.sparks.length}` : `Gestolpert ${s.stumbles}-mal`
@@ -214,7 +216,7 @@ function telling(s: State): [text: string, source: string] {
   }
   if (s.trick >= 0) return [tricks[s.trick].hint, '']
   const line = s.noteFrames > 0 && s.note ? s.note : s.chapter.story.findLast(({ at }) => s.dist >= at)!
-  return [line.text, line.source]
+  return [line.text, s.chapter.walk && !s.busy ? join(line.source, 'Halte gedrückt, um zu gehen') : line.source]
 }
 
 const SIGNS = '¥§Ð¿æØ¤Þµ¶'
@@ -238,14 +240,14 @@ function setText(element: HTMLElement, text: string) {
 
 function showStatus(s: State) {
   const { sections, intro, questions } = s.chapter
-  const done = (s.dist / sections[2].end) * 100
+  const done = (s.dist / sections.at(-1)!.end) * 100
   track.style.setProperty('--done', `${done}%`)
   track.ariaValueNow = String(Math.floor(done))
   // Der Verfolger rückt auf der Leiste an die eigene Marke heran.
   foe.hidden = !s.chased
   foe.style.left = `${done - s.lead * 0.15}%`
   icons.forEach((icon, i) => icon.classList.toggle('found', s.found[i]))
-  setText(points, String(score(s)))
+  setText(points, s.chapter.walk ? '' : String(score(s)))
   cards.hidden = !(s.mode === 'title' && intro[s.line].finds)
   choices.hidden = s.mode !== 'quiz' || paused
   if (s.mode === 'quiz') answers.forEach((button, i) => setText(button, `${i + 1}. ${questions[s.question].answers[i]}`))
@@ -349,7 +351,7 @@ function loop(now: number) {
   document.body.classList.toggle('panel', panel)
   heading.hidden = !home && (panel || state.mode !== 'title')
   if (home) drawHome(homeFrame)
-  const [text, verse] = home ? [levels ? 'Welches Level?' : '', ''] : paused ? ['Pause', 'Springen: tippen oder Leertaste'] : telling(state)
+  const [text, verse] = home ? [levels ? 'Welches Level?' : '', ''] : paused ? ['Pause', state.chapter.walk ? 'Gehen: gedrückt halten oder Leertaste' : 'Springen: tippen oder Leertaste'] : telling(state)
   const shown = home || paused ? text : garble(state, text)
   // Vorgelesen wird nur der lesbare Text.
   story.ariaLive = shown === text ? 'polite' : 'off'

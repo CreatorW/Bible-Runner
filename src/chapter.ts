@@ -24,7 +24,7 @@ export type Chapter = {
   title: string
   /** Beschreibt das Spielfeld für Screenreader. */
   scene: string
-  /** Drei Abschnitte. Am Ende der ersten beiden steht je eine Frage, am Ende des dritten der Schatz. */
+  /** Drei Abschnitte, beim Gehen (`walk`) nur einer. Am Ende der ersten beiden steht je eine Frage, am Ende des dritten der Schatz. */
   sections: { name: string; end: number }[]
   /** `action` ist die Handlung zum Mitmachen (dreimal tippen), `finds` zeigt die Fundstücke. */
   intro: (Line & { action?: string; finds?: true })[]
@@ -36,7 +36,8 @@ export type Chapter = {
   goal: Line
   /** Die Brücke von dieser Geschichte zu Jesus Christus. */
   treasure: Line[]
-  treasureSprite: Name
+  /** Fehlt nur, wenn `walk` gesetzt ist. */
+  treasureSprite?: Name
   /** Feste Stellen, die man üben muss. Wer scheitert, beginnt an der Stelle neu. */
   tricks: { at: number; hint: string; parts: TrickPart[] }[]
   /** Ab hier erscheinen Texte erst in fremden Zeichen und werden dann lesbar. */
@@ -61,6 +62,8 @@ export type Chapter = {
   pace?: { at: number; speed: number }[]
   /** Hier wird ausgeteilt: Tippen, wenn man vor einem Gast steht. */
   serve?: { from: number; to: number; guests: number[]; hint: Line; missed: Line; done: Line }
+  /** Nur gehen: kein Sprung, keine Punkte, keine Truhe. Ab `silentFrom` schweigt die Musik, der Text steht ganz am Schluss. */
+  walk?: Line & { silentFrom: number }
   /** Bis hier läuft die Figur nach links, dann dreht sich das Bild um. */
   leftUntil?: number
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */
