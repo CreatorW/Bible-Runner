@@ -61,6 +61,12 @@ export const jericho: Chapter = {
   ],
   treasureSprite: 'cord',
   rounds: DAYS,
+  deeds: [{
+    at: 25380, kind: 'catch', items: [{ skip: 'horn' }, { skip: 'horn' }, { skip: 'horn' }, { skip: 'horn' }, 'song'],
+    hint: { text: 'Pst, noch still! Tippe erst nach dem vierten Horn, wenn die Noten im Ring sind.', source: 'Josua 6,10.16' },
+    miss: { text: 'Noch nicht! Ruft erst, wenn Josua es sagt.', source: 'Josua 6,10' },
+    done: { text: 'Ruft laut! Gott hat euch die Stadt gegeben.', source: 'Josua 6,16' },
+  }],
   tricks: [    { at: 2500, hint: 'Hinunter zum Jordan! Spring auf den Felsen. Unter den Ranken nur laufen.', source: 'Josua 3,1', parts: [
       { t: 80, pit: 70 }, { t: 98, step: 20, y: 104 }, { t: 186, kind: 'vine' }, { t: 220, kind: 'boulder' }, { t: 256, kind: 'rockfall', roll: 4 }, { t: 291, kind: 'vine' },
     ] },

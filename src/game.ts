@@ -1,7 +1,7 @@
 // Spielregeln ohne Browser: ein Aufruf von step() ist 1/60 Sekunde.
 // Physik, Tempo und Abstände folgen dem Chrome-Dino-Spiel.
 
-import type { Chapter, Extra, Line } from './chapter.ts'
+import type { Chapter, Deed, Extra, Line } from './chapter.ts'
 
 export const W = 600
 export const H = 150
@@ -53,7 +53,7 @@ const ROLLING: Kind[] = ['roller', 'log', 'barrel', 'cart', 'scorpion', 'lionRun
 const HOPPING: Kind[] = ['bucket', 'sheep', 'tumbleweed']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number; /** Im Dunkeln erst aus der Nähe zu sehen. */ dim?: boolean }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'caught' | 'retry' | 'rescue' | 'extra' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'deed' | 'caught' | 'retry' | 'rescue' | 'extra' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
@@ -76,6 +76,13 @@ export type State = {
   /** Austeilen: je Gast 0 wartet, 1 satt, 2 verpasst, und Bilder, bis die Hand wieder frei ist. Beim Gehen: Bilder bis zum Stehenbleiben. */
   fed: number[]
   busy: number
+  /** Schlüsselmoment: welcher, wie weit (0 bis 1), Höhe und Schwung beim Halten, Bilder außerhalb, und was noch kommt und wann. */
+  deed: number
+  progress: number
+  level: number
+  drift: number
+  away: number
+  queue: { item: number; at: number }[]
   /** Wettlauf: So viele Pixel ist der andere voraus, unter null liegt er hinten. */
   rival: number
   /** Runden auf dem Rundweg und was in den früheren gesammelt wurde. */
@@ -145,7 +152,7 @@ export function newGame(chapter: Chapter, seed = 1, detour: Extra | null = null)
   return {
     chapter,
     sparks: chapter.words?.map(({ at }) => ({ at, y: 48, got: false })) ?? (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
-    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, rival: 70, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
+    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, deed: -1, progress: 0, level: 0, drift: 0, away: 0, queue: [], rival: 70, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: startSpeed(chapter), lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, hearts: HEARTS, asked: 0, obstacles: [], trail: [],
@@ -338,6 +345,8 @@ export function step(s: State, input: Input) {
       return sneak(s, input.jump)
     case 'serve':
       return serve(s, pressed)
+    case 'deed':
+      return act(s, input.jump, pressed)
     case 'caught':
       if (s.modeFrame > 150 || (pressed && s.modeFrame > 40)) restart(s)
       return
@@ -501,6 +510,123 @@ function serve(s: State, pressed: boolean) {
   resume(s)
 }
 
+/** So nah muss ein Ding dem Ring sein, in Bildern. */
+export const CATCH_WINDOW = 9
+/** Leeres Tippen bindet die Hand länger, blindes Tippen lohnt sich darum nicht. */
+const CATCH_BUSY = 40
+const CATCH_BEATS = [100, 72, 90, 62]
+/** So oft wird gearbeitet, bis es geschafft ist. */
+const WORK = 22
+
+export const deedOf = (s: State) => s.chapter.deeds![s.deed]
+export const skips = (deed: Deed, item: number) => deed.kind === 'catch' && typeof deed.items[item] === 'object'
+
+function beginDeed(s: State, deed: number) {
+  stop(s, s.chapter.deeds![deed].at, 'deed')
+  Object.assign(s, { deed, progress: 0, level: 0, drift: 0, away: 0, busy: 0, misses: 0 })
+  const now = deedOf(s)
+  let at = 110
+  s.queue = now.kind === 'catch' ? now.items.map((_, item) => ({ item, at: at += CATCH_BEATS[item % 4] })) : []
+}
+
+/** Nach drei Fehlern kostet es nichts mehr. */
+function slip(s: State, note: Line) {
+  if (s.misses++ < 3) s.stumbles++
+  s.note = note
+  s.noteFrames = 80
+  s.events.push('wrong')
+}
+
+function act(s: State, held: boolean, pressed: boolean) {
+  const deed = deedOf(s)
+  if (s.noteFrames > 0) {
+    // Solange ein Hinweis steht, steht alles still.
+    s.noteFrames--
+    s.modeFrame--
+    return
+  }
+  if (s.busy > 0) s.busy--
+  if (s.progress === 1) {
+    if (!s.busy) endDeed(s, deed)
+    return
+  }
+  let { progress } = s
+  if (deed.kind === 'catch') {
+    const near = s.queue.findIndex(({ at }) => Math.abs(at - s.modeFrame) <= CATCH_WINDOW)
+    if (pressed && !s.busy) {
+      s.busy = near < 0 ? CATCH_BUSY : 8
+      if (near >= 0) {
+        const [{ item }] = s.queue.splice(near, 1)
+        if (skips(deed, item)) slip(s, deed.miss)
+        else s.events.push('spark')
+      }
+    }
+    const late = s.queue.findIndex(({ item, at }) => s.modeFrame - at > (skips(deed, item) ? 40 : CATCH_WINDOW))
+    if (late >= 0) {
+      const [{ item }] = s.queue.splice(late, 1)
+      if (!skips(deed, item)) {
+        slip(s, deed.miss)
+        // Verpasstes kommt noch einmal, nach drei Fehlern nicht mehr, damit niemand stecken bleibt.
+        if (s.misses < 3) s.queue.push({ item, at: Math.max(s.modeFrame, s.queue.at(-1)?.at ?? 0) + 90 })
+      }
+    }
+    progress = 1 - s.queue.length / deed.items.length
+  } else if (deed.kind === 'hold') {
+    s.drift = Math.max(-0.018, Math.min(0.018, s.drift + (held ? 0.0012 : -0.0012)))
+    s.level += s.drift
+    if (s.level <= 0 || s.level >= 1) {
+      s.level = Math.max(0, Math.min(1, s.level))
+      s.drift = 0
+    }
+    if (s.misses >= 3 || Math.abs(s.level - holdTarget(s)) <= holdRoom(s)) {
+      s.away = 0
+      progress += 1 / 240
+    } else if (++s.away > 100) {
+      s.away = 0
+      slip(s, deed.miss)
+    }
+  } else if (deed.kind === 'guard') {
+    const { state, left } = watch(s)
+    if (state === 'awake') {
+      if (!held) {
+        slip(s, deed.miss)
+        // Wer erwischt wird, muss dieselbe Gefahr nicht noch einmal abwarten.
+        s.modeFrame += left
+      }
+    } else if (pressed && !s.busy) {
+      s.busy = 12
+      progress += 1 / WORK
+      s.events.push('paint')
+    }
+  } else {
+    // Nach zehn Sekunden rutscht nichts mehr zurück.
+    if (s.modeFrame < 600) progress = Math.max(0, progress - 0.0022)
+    if (pressed) {
+      s.busy = 5
+      progress += 0.07
+      s.events.push('paint')
+    }
+  }
+  s.progress = progress > 0.999 ? 1 : progress
+  if (s.progress < 1) return
+  // Zeit zum Lesen und Freuen
+  s.busy = 90
+  s.events.push('right')
+}
+
+function endDeed(s: State, { done }: Deed) {
+  s.note = done
+  s.noteFrames = NOTE_FRAMES
+  const { questions, sections } = s.chapter
+  if (!questions[s.question].parts || sections[s.question].end !== s.dist) return resume(s)
+  setMode(s, 'parting')
+  s.events.push('part')
+}
+
+/** Mitte und halbe Höhe des goldenen Bereichs. Nach jedem Fehler wird er größer. */
+export const holdTarget = (s: State) => 0.55 + 0.25 * Math.sin(s.modeFrame * 0.022)
+export const holdRoom = (s: State) => 0.15 + s.misses * 0.05
+
 export function answer(s: State, choice: number) {
   // Wer noch mitten im Tippen ist, soll nicht aus Versehen antworten.
   if (s.modeFrame < 30) return
@@ -517,7 +643,11 @@ export function answer(s: State, choice: number) {
   s.hearts = HEARTS
   s.note = yes
   s.events.push('right')
-  if (parts) {
+  const deed = s.chapter.deeds?.findIndex(({ at }) => at === s.dist) ?? -1
+  if (deed >= 0) {
+    beginDeed(s, deed)
+    s.noteFrames = NOTE_FRAMES
+  } else if (parts) {
     setMode(s, 'parting')
     s.events.push('part')
   } else {
@@ -724,7 +854,11 @@ function moveWorld(s: State) {
   }
 
   const section = sections.findIndex(({ end }) => passed(end))
-  if (section < 0) return
+  if (section < 0) {
+    const deed = s.chapter.deeds?.findIndex(({ at }) => passed(at)) ?? -1
+    if (deed >= 0) beginDeed(s, deed)
+    return
+  }
   const { end } = sections[section]
   if (section < s.chapter.questions.length) return ask(s, section, end)
   stop(s, end, 'end')
@@ -769,7 +903,7 @@ function collect(s: State) {
   })
 }
 
-function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' | 'sneak' | 'serve' | 'extra') {
+function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' | 'sneak' | 'serve' | 'deed' | 'extra') {
   s.dist = dist
   s.noteFrames = 0
   s.chased = false
@@ -797,6 +931,7 @@ function isFree(s: State, arrival: number) {
     return arrival > from && arrival < p.at + p.w + 500
   })) return false
   if (s.chapter.serve && arrival > s.chapter.serve.from - 400 && arrival < s.chapter.serve.to + 400) return false
+  if (s.chapter.deeds?.some(({ at }) => arrival > at - 400 && arrival < at + 500)) return false
   // Das letzte Stück ist nur noch Gehen.
   if (s.chapter.pace && arrival > s.chapter.pace.at(-1)!.at - 700) return false
   const halt = (s.chapter.sling ?? s.chapter.still)?.at ?? s.chapter.leftUntil

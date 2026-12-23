@@ -64,6 +64,12 @@ export const exodus: Chapter = {
     { text: 'Jesus gab sein Leben für uns. So wie Gott Israel aus Ägypten befreite, macht Jesus uns frei von Schuld und Tod.', source: '1. Korinther 5,7' },
   ],
   treasureSprite: 'lamb',
+  deeds: [{
+    at: SEA, kind: 'hold', sprite: 'staff',
+    hint: { text: 'Heb deinen Stab über das Meer! Halte und lass los, damit er im goldenen Bereich bleibt.', source: '2. Mose 14,16' },
+    miss: { text: 'Heb den Stab wieder hoch!', source: '2. Mose 14,16' },
+    done: { text: 'Gott schickt die ganze Nacht einen starken Wind. Das Meer teilt sich!', source: '2. Mose 14,21' },
+  }],
   tricks: [    { at: 5300, hint: 'Mitten in der Nacht geht es los! Tippe unter den Tüchern nur ganz kurz.', source: '2. Mose 12,31–34', parts: [
       { t: 76, kind: 'bricks' }, { t: 74, kind: 'banner', hang: 30 }, { t: 122, kind: 'jars' }, { t: 160, kind: 'banner' },
     ] },

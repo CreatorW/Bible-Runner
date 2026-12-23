@@ -49,8 +49,24 @@ export type Extra = Pick<Partial<Chapter>, 'finds' | 'tricks' | 'platforms' | 's
   verse?: [right: string, wrong: string][]
 }
 
+/**
+ * Ein Schlüsselmoment zum Selbermachen: Man bleibt stehen und spielt ihn mit der einen Taste.
+ * Liegt er am Ende eines Abschnitts, kommt er nach der richtigen Antwort und vor der Meeresteilung.
+ */
+export type Deed = { at: number; hint: Line; done: Line } & (
+  /** Dinge kommen näher. Tippen, wenn sie im Ring sind. Bei `skip` darf man nicht tippen. */
+  | { kind: 'catch'; items: (Name | { skip: Name })[]; miss: Line }
+  /** Halten hebt, Loslassen senkt. Es muss im goldenen Bereich bleiben. */
+  | { kind: 'hold'; sprite: Name; miss: Line }
+  /** Tippen heißt arbeiten. Kommt die Gefahr, muss man halten. */
+  | { kind: 'guard'; sprite: Name; danger: Name; miss: Line }
+  /** Schnell tippen, sonst rutscht es zurück. `near`: Jemand läuft dabei entgegen. */
+  | { kind: 'pull'; sprite: Name; near?: true }
+)
+
 /** Alles, was ein Kapitel ausmacht. Strecken sind Pixel seit dem Start. */
 export type Chapter = {
+  /** Bleibt für immer gleich, weil der Spielstand sie kennt. Später eingefügte Level liegen dazwischen, etwa 10.5. */
   number: number
   title: string
   /** Beschreibt das Spielfeld für Screenreader. */
@@ -82,6 +98,7 @@ export type Chapter = {
   obstacles?: Kind[][]
   /** Hier beginnt jede Runde. Von Runde zu Runde stehen die Hindernisse dichter. */
   rounds?: number[]
+  deeds?: Deed[]
   /** Hier bleibt man stehen und wirft im richtigen Moment. */
   sling?: { at: number; hint: Line; miss: Line; hit: Line }
   /** Hier darf man nicht tippen, bis alle `stages` vorbei sind. Wer tippt, beginnt die laufende von vorn. */

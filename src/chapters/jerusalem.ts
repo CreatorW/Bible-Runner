@@ -68,6 +68,12 @@ export const jerusalem: Chapter = {
   pace: [{ at: 0, speed: 8 }, { at: 20000, speed: 6 }, { at: 24300, speed: 6 }, { at: 25000, speed: 3 }],
   forks: [{ at: 18250, up: true, kind: 'jar' }, { at: 20030, up: false, kind: 'jar' }, { at: 22450, up: true, kind: 'jar' }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 2380, kind: 'catch', items: ['cloak', 'palmBranch', 'cloak', 'cloak', 'palmBranch'],
+    hint: { text: 'Jesus kommt! Tippe, wenn Mantel oder Zweig im Ring ist, und leg ihn auf den Weg.', source: 'Markus 11,8' },
+    miss: { text: 'Daneben! Gleich kommt er noch einmal.', source: 'Markus 11,8' },
+    done: { text: 'Der ganze Weg ist geschmückt für den König!', source: 'Markus 11,8–10' },
+  }],
   tricks: [    { at: 2900, hint: 'Den Ölberg hinunter! Alle jubeln, und Steine rollen mit.', source: 'Lukas 19,37', parts: [
       { t: 76, kind: 'rockfall', roll: 3 }, { t: 111, pit: 20 }, { t: 160, kind: 'rockfall', roll: 6 }, { t: 194, kind: 'stump' }, { t: 226, kind: 'boulder' },
     ] },

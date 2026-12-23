@@ -64,6 +64,12 @@ export const joseph: Chapter = {
   sparks: [9000, 9400, 9800, 11150, 13790, 14800, 15200, 15600, 16000],
   sparkName: 'Korn',
   platforms: [{ at: 4760, w: 440, y: 84 }, { at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 17000, kind: 'catch', items: ['womanB', 'manB', 'rahelB', 'esauB', 'noomiB'],
+    hint: { text: 'Alle haben Hunger! Tippe, wenn jemand im Ring ist, und gib Korn.', source: '1. Mose 41,56–57' },
+    miss: { text: 'Da ist jemand leer ausgegangen! Er kommt noch einmal.', source: '1. Mose 41,56–57' },
+    done: { text: 'Aus allen Ländern kommen Menschen, und alle bekommen Korn.', source: '1. Mose 41,57' },
+  }],
   tricks: [    { at: 2700, hint: 'Die Karawane zieht nach Ägypten! Kamele, beladen mit Gewürzen.', source: '1. Mose 37,25', parts: [
       { t: 76, kind: 'camel', roll: 2 }, { t: 112, kind: 'jars' }, { t: 148, kind: 'camel', roll: 4 }, { t: 184, kind: 'rock' },
     ] },

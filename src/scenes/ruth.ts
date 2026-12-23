@@ -4,7 +4,7 @@ import { BLUE, DAWN, HORIZON, NIGHT, clamp, hash, mix, mixRGB, type Painter, typ
 
 export function ruthScene({ g, calm, view, box, bands, stars, clouds, hills, tree, ground, sprite }: Painter): Scene {
   /** Abends wird es ganz dunkel, dahinter springt der Weg zurück zum Morgen. */
-  const dusk = (s: State) => s.mode !== 'run' ? 0 : s.dist > MORNING - 260 && s.dist < EVENING + 260
+  const dusk = (s: State) => s.mode !== 'run' ? 0 : s.dist > EVENING ? clamp(1 - (s.dist - EVENING) / 80) : s.dist > MORNING - 260
     ? clamp(1 - Math.min(Math.abs(s.dist - MORNING), Math.abs(s.dist - EVENING)) / 240) : 0
   const late = (s: State) => clamp((s.dist - PROMISED) / 3500)
   const field = (s: State) => clamp((s.dist - FIELD + 1500) / 1500) * (1 - clamp((s.dist - TOWN) / 1200))

@@ -68,6 +68,12 @@ export const jonah: Chapter = {
   treasureSprite: 'bigFish',
   leftUntil: TURN,
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 20100, kind: 'catch', items: ['manB', 'womanB', 'masonB', 'rahelB', 'boasB'],
+    hint: { text: 'Ruf es allen zu! Tippe, wenn jemand im Ring ist.', source: 'Jona 3,4' },
+    miss: { text: 'Den hat noch keiner gewarnt! Er kommt noch einmal.', source: 'Jona 3,4' },
+    done: { text: 'Und die Menschen in Ninive glauben Gott!', source: 'Jona 3,5' },
+  }],
   tricks: [    { at: 2900, hint: 'Der Sturm ist so stark, dass das Schiff fast zerbricht!', source: 'Jona 1,4', parts: [
       { t: 76, pit: 14 }, { t: 116, kind: 'barrel', roll: 4 }, { t: 150, pit: 18 }, { t: 198, kind: 'barrel', roll: 1 }, { t: 232, kind: 'barrel', roll: 6 },
     ] },

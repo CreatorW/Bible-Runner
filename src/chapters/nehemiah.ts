@@ -68,6 +68,12 @@ export const nehemiah: Chapter = {
   sparkName: 'Steine',
   gaps: [6900, 9750, 16250, FINISHED],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 14980, kind: 'guard', sprite: 'brick', danger: 'midianB',
+    hint: { text: 'Tippe, um zu bauen. Kommen die Feinde, halte gedrückt: Waffe in die Hand!', source: 'Nehemia 4,10–12' },
+    miss: { text: 'Vorsicht, die Feinde! Halte gedrückt, solange sie da sind.', source: 'Nehemia 4,11' },
+    done: { text: 'Kein Angriff! Und die Mauer wächst.', source: 'Nehemia 4,9' },
+  }],
   tricks: [    { at: 2500, hint: 'Jerusalems Mauer liegt in Trümmern! Mal liegen sie eng, mal weit.', source: 'Nehemia 1,3', parts: [
       { t: 76, kind: 'bricks' }, { t: 110, kind: 'boulder' }, { t: 146, kind: 'rockfall', roll: 4 }, { t: 180, pit: 18 }, { t: 226, kind: 'boulder' }, { t: 262, kind: 'rockfall', roll: 2 }, { t: 298, kind: 'bricks' },
     ] },

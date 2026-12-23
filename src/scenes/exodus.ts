@@ -64,7 +64,9 @@ export function exodusScene({ g, calm, view, box, bands, stars, moon, ground, sp
 
   /** Pixel, um die der Meeresboden frei liegt: 0 geschlossen, 1 offen. */
   function openness(s: State) {
-    if (s.mode === 'parting') return clamp((s.modeFrame - 30) / (PART_FRAMES - 50))
+    // Schon während Mose den Stab hebt, weicht das Wasser ein wenig.
+    if (s.mode === 'deed') return s.progress * 0.2
+    if (s.mode === 'parting') return 0.2 + 0.8 * clamp((s.modeFrame - 30) / (PART_FRAMES - 50))
     if (s.mode === 'end') return 1 - clamp((s.modeFrame - 90) / 70)
     return s.seaOpen ? 1 : 0
   }
@@ -153,7 +155,7 @@ export function exodusScene({ g, calm, view, box, bands, stars, moon, ground, sp
       sprite(`${who}${running ? leg : 'B'}`, s.x - behind, follower(s, behind))
     }
     if (s.hurt && Math.floor(s.hurt / 5) % 2) return
-    if (s.mode === 'parting') {
+    if (s.mode === 'parting' || s.mode === 'deed') {
       sprite('heroRaised', s.x, s.y)
       for (let i = 0; i < 12; i++) box('#8d5a34', s.x + 34 + i * 2, s.y + 30 - i * 5, 2, 6)
     } else sprite(!running || s.jumping ? 'heroStand' : `hero${frame}`, s.x, s.y)

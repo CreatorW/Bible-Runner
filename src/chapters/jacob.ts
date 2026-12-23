@@ -67,6 +67,12 @@ export const jacob: Chapter = {
     { at: 19160, w: 440, y: 84 },
     { at: 22960, w: 280, y: 84 }, { at: 23300, w: 360, y: 44 },
   ],
+  deeds: [{
+    at: 22350, kind: 'hold', sprite: 'heart',
+    hint: { text: 'Jakob ringt bis zum Morgen! Halte und lass los, damit das Herz im goldenen Bereich bleibt.', source: '1. Mose 32,25' },
+    miss: { text: 'Nicht loslassen, Jakob!', source: '1. Mose 32,27' },
+    done: { text: 'Jakob sagt: Ich lasse dich nicht los, bis du mich segnest! Und er wird gesegnet.', source: '1. Mose 32,27–30' },
+  }],
   tricks: [    { at: 2500, hint: 'Jakob muss vor Esau fliehen, über Berge und Schluchten!', source: '1. Mose 27,43–44', parts: [
       { t: 80, pit: 104 }, { t: 92, step: 28, y: 112 }, { t: 142, step: 28, y: 92 }, { t: 226, kind: 'rockfall', roll: 3 },
     ] },
@@ -76,7 +82,7 @@ export const jacob: Chapter = {
     { at: 11700, hint: 'Die Leiter reicht bis in den Himmel! Spring Stufe um Stufe hinauf.', source: '1. Mose 28,12', parts: [
       { t: 80, pit: 136 }, { t: 92, step: 26, y: 106 }, { t: 136, step: 26, y: 70 }, { t: 180, step: 26, y: 34 },
     ] },
-    { at: 20600, hint: 'Jakob geht nachts über den Fluss Jabbok! Die Steine sind schmal, spring im Takt.', source: '1. Mose 32,23–24', parts: [
+    { at: 20000, hint: 'Jakob geht nachts über den Fluss Jabbok! Die Steine sind schmal, spring im Takt.', source: '1. Mose 32,23–24', parts: [
       { t: 80, pit: 130 }, { t: 96, step: 17, y: 128 }, { t: 134, step: 17, y: 128 }, { t: 172, step: 17, y: 128 },
     ] },
     { at: 24050, hint: 'Schafe, Kamele und Kühe! Jakob schenkt Esau ganze Herden.', source: '1. Mose 33,8–11', parts: [

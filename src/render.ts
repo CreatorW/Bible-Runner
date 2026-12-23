@@ -25,13 +25,19 @@ import { jerichoScene } from './scenes/jericho.ts'
 import { sinaiScene } from './scenes/sinai.ts'
 import { josephScene } from './scenes/joseph.ts'
 import { exodusScene } from './scenes/exodus.ts'
+import { gideonScene } from './scenes/gideon.ts'
+import { estherScene } from './scenes/esther.ts'
+import { jobScene } from './scenes/job.ts'
+import { lostSonScene } from './scenes/lostSon.ts'
+import { deedView } from './scenes/deed.ts'
 import { homeScene } from './scenes/home.ts'
 import type { Name } from './sprites.ts'
 
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter), 15: jonahScene(painter), 16: danielScene(painter), 17: nehemiahScene(painter), 18: nativityScene(painter), 19: ministryScene(painter), 20: jerusalemScene(painter), 21: crossScene(painter), 22: easterScene(painter), 23: pentecostScene(painter), 24: paulScene(painter), 25: newCreationScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter), 15: jonahScene(painter), 16: danielScene(painter), 17: nehemiahScene(painter), 18: nativityScene(painter), 19: ministryScene(painter), 20: jerusalemScene(painter), 21: crossScene(painter), 22: easterScene(painter), 23: pentecostScene(painter), 24: paulScene(painter), 25: newCreationScene(painter), 7.5: jobScene(painter), 10.5: gideonScene(painter), 16.5: estherScene(painter), 19.5: lostSonScene(painter) }
+  const deed = deedView(painter)
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -301,8 +307,10 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
       g.clip()
     }
     if (detour) cast(run, () => scenes[level.chapter.number].front({ ...s, chapter: level.chapter, taps: level.taps }))
-    else scene.front(s)
+    // Bei jedem Handgriff bewegt sich die Figur ein wenig.
+    else scene.front(s.mode === 'deed' && s.busy && !calm ? { ...s, y: s.y - 4 } : s)
     g.restore()
+    if (s.mode === 'deed') deed(s)
     signs(run)
     if (detour?.wind) wind(run, detour.wind)
     if (detour?.night !== undefined) night(run)

@@ -57,6 +57,11 @@ export const fall: Chapter = {
     { text: 'Am Kreuz trug Jesus eine Krone aus Dornen. Er hat das Böse besiegt und macht den Weg zu Gott wieder frei.', source: 'Johannes 19,2 und 14,6' },
   ],
   treasureSprite: 'star',
+  deeds: [{
+    at: 18850, kind: 'pull', sprite: 'thorns',
+    hint: { text: 'Dornen auf dem Acker! Tippe ganz schnell und reiß sie heraus.', source: '1. Mose 3,18–19' },
+    done: { text: 'Geschafft! Das Brot kostet jetzt viel Schweiß.', source: '1. Mose 3,19' },
+  }],
   tricks: [    { at: 2900, hint: 'Schnell zwischen die Bäume! Tippe unter den Zweigen nur ganz kurz.', source: '1. Mose 3,8', parts: [
       { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 116, kind: 'vine' }, { t: 152, kind: 'rock' }, { t: 150, kind: 'vine', hang: 30 },
     ] },

@@ -111,7 +111,7 @@ export function pentecostScene({ g, calm, view, box, bands, clouds, hills, city,
 
   /** Oben wächst aus den gefundenen Worten der ganze Satz. */
   function sentence(s: State) {
-    if (!filled(s) || s.mode === 'parting' || s.mode === 'quiz' || s.camera > 8) return
+    if (!filled(s) || s.mode === 'parting' || s.mode === 'quiz' || s.mode === 'deed' || s.camera > 8) return
     const words = s.chapter.words!
     g.font = FONT
     const widths = words.map(({ text }) => g.measureText(text).width + 8)

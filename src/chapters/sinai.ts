@@ -70,6 +70,11 @@ export const sinai: Chapter = {
     tooMuch: { text: 'Zu viel! Der schwere Korb macht dich langsam, und morgen ist es verdorben.', source: '2. Mose 16,19–20' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 22900, kind: 'pull', sprite: 'spindle',
+    hint: { text: 'Die Frauen spinnen bunte Wolle für Gottes Zelt! Tippe ganz schnell.', source: '2. Mose 35,25–26' },
+    done: { text: 'Blau, Purpur und Rot: So wird das Zelt wunderschön.', source: '2. Mose 35,25' },
+  }],
   tricks: [    { at: 2500, hint: 'Die große Wüste ist voller Schlangen und Skorpione! Manche sind schnell.', source: '5. Mose 8,15', parts: [
       { t: 76, kind: 'scorpion', roll: 1 }, { t: 114, kind: 'snake', roll: 5 }, { t: 152, kind: 'boulder' }, { t: 188, kind: 'scorpion', roll: 2 }, { t: 224, kind: 'snake', roll: 6 }, { t: 260, kind: 'thorns' },
     ] },

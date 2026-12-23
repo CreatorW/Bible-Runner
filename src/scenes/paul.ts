@@ -131,7 +131,7 @@ export function paulScene(painter: Painter): Scene {
 
   function rome(s: State) {
     const scroll = s.dist * 0.5
-    const start = ROME * 0.5 + 300
+    const start = ROME * 0.5 + 480
     if (scroll + W < start) return
     // Wasserleitung auf hohen Bögen
     for (let i = Math.floor(scroll / 56); i * 56 < scroll + W; i++) {

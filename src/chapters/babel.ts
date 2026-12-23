@@ -58,6 +58,12 @@ export const babel: Chapter = {
   ],
   treasureSprite: 'flame',
   garbleFrom: TOWER,
+  deeds: [{
+    at: 11180, kind: 'catch', items: ['brick', 'brick', 'brick', 'pitch', 'brick', 'pitch'],
+    hint: { text: 'Bau mit! Tippe, wenn ein Ziegel oder ein Eimer Erdharz im Ring ist.', source: '1. Mose 11,3–4' },
+    miss: { text: 'Daneben! Warte, bis er im Ring ist.', source: '1. Mose 11,3' },
+    done: { text: 'Stein auf Stein. Der Turm wird immer höher.', source: '1. Mose 11,4' },
+  }],
   tricks: [    { at: 2900, hint: 'Auf, wir bauen einen Turm! Unter den Leitern nicht springen.', source: '1. Mose 11,4', parts: [
       { t: 76, kind: 'ladder' }, { t: 114, kind: 'bricks' }, { t: 150, kind: 'ladder' }, { t: 188, kind: 'bricks' },
     ] },

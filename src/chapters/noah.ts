@@ -20,7 +20,8 @@ export const noah: Chapter = {
     { at: RAIN, text: 'Die Tiere kommen zu Noah, immer zwei und zwei. Zeig ihnen den Weg!', source: '1. Mose 7,8–9' },
     { at: 9500, text: 'Es regnet, und das Wasser steigt. Wer stolpert, verliert Vorsprung!', source: '1. Mose 7,11–12' },
     { at: 15600, text: 'Da vorne ist die Arche. Schnell hinein!', source: '1. Mose 7,7' },
-    { at: ARK, text: 'Das Wasser ist weg. Alle dürfen wieder hinaus!', source: '1. Mose 8,14–19' },
+    { at: ARK, text: 'Das Wasser sinkt. Noah will wissen, ob die Erde schon trocken ist.', source: '1. Mose 8,3–8' },
+    { at: 18400, text: 'Das Wasser ist weg. Alle dürfen wieder hinaus!', source: '1. Mose 8,14–19' },
     { at: 21900, text: 'Gott verspricht: Saat und Ernte, Sommer und Winter sollen nicht mehr aufhören.', source: '1. Mose 8,22' },
     { at: 24300, text: 'Schau nach oben! Gott setzt seinen Bogen in die Wolken.', source: '1. Mose 9,13' },
   ],
@@ -58,6 +59,12 @@ export const noah: Chapter = {
     { text: 'Jesus starb am Kreuz, damit wir zu Gott kommen können. Wer ihm vertraut, ist sicher wie Noah in der Arche.', source: '1. Petrus 3,18–21' },
   ],
   treasureSprite: 'rainbow',
+  deeds: [{
+    at: 17400, kind: 'catch', items: [{ skip: 'raven' }, 'whiteDove', { skip: 'raven' }, { skip: 'raven' }, 'whiteDove'],
+    hint: { text: 'Streck die Hand aus, wenn die Taube kommt! Der Rabe fliegt weiter hin und her.', source: '1. Mose 8,7–9' },
+    miss: { text: 'Nur die Taube! Sie braucht einen Platz zum Ausruhen.', source: '1. Mose 8,9' },
+    done: { text: 'Die Taube ist wieder da, mit einem frischen Ölblatt im Schnabel!', source: '1. Mose 8,11' },
+  }],
   tricks: [    { at: 2900, hint: 'Gott sagt: Bau eine Arche aus Holz! Die Stämme rollen heran.', source: '1. Mose 6,14', parts: [
       { t: 76, kind: 'log', roll: 3 }, { t: 118, kind: 'log', roll: 3 }, { t: 162, kind: 'planks' }, { t: 200, kind: 'log', roll: 5 },
     ] },

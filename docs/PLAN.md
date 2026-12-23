@@ -1,10 +1,10 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Startbildschirm und alle 25 Kapitel (Schöpfung bis Neue Schöpfung) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
+Status: Startbildschirm und alle 29 Kapitel (Schöpfung bis Neue Schöpfung) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 
-Ein Endlos-Läufer wie das Chrome-Dino-Spiel, aber mit Ziel: Man läuft in 25 Kapiteln vom Garten Eden bis zur neuen Schöpfung. Gesteuert wird mit einer einzigen Taste: Springen, kurz getippt niedrig, lang gehalten hoch. Jedes Kapitel bringt genau **eine** neue Spielidee, die aus der Geschichte selbst kommt.
+Ein Endlos-Läufer wie das Chrome-Dino-Spiel, aber mit Ziel: Man läuft in 29 Kapiteln vom Garten Eden bis zur neuen Schöpfung. Gesteuert wird mit einer einzigen Taste: Springen, kurz getippt niedrig, lang gehalten hoch. Jedes Kapitel bringt genau **eine** neue Spielidee, die aus der Geschichte selbst kommt.
 
 **Roter Faden:** Gottes Plan und seine Bünde. Eine Leiste am oberen Rand füllt sich mit fünf Bundeszeichen: Regenbogen (Noah), Stern (Abraham), Steintafeln (Mose), Krone (David), Kelch (neuer Bund).
 
@@ -39,6 +39,9 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 - Wo die Bibel nichts sagt, erfindet das Spiel keine Aussage. Spielerische Zutaten bleiben als solche erkennbar.
 - Jesus wird nie gesteuert. Man spielt Menschen, die ihm begegnen.
 
+- **Schlüsselmoment je Level** (`deeds`): Man bleibt stehen und spielt eine Szene aus dem Text mit der einen Taste. Vier Arten: `catch` (im richtigen Moment tippen, manches darf man nicht antippen), `hold` (halten und loslassen, bis es im goldenen Bereich bleibt), `guard` (arbeiten und bei Gefahr halten), `pull` (schnell tippen). Höchstens drei Fehler zählen als Stolpern, Herzen kosten sie nicht, und wer sich schwertut, bekommt Hilfe. David, Elia, Daniel, Wirken und Auferstehung haben schon einen eigenen (Schleuder, Stille, Löwen, Brot, Wettlauf). Kreuz und Neue Schöpfung haben keinen, weil man dort nicht scheitern kann.
+- Die Kapitelnummer im Code bleibt für immer gleich, weil der Spielstand sie kennt. Später eingefügte Level liegen dazwischen (Hiob 7.5, Gideon 10.5, Ester 16.5, Der verlorene Sohn 19.5). Im Spiel zählt die Reihenfolge.
+
 - **Etwas Eigenes je Level:** Jedes Level außer dem Kreuz hat eine Zusatzstrecke (`extra` im Kapitel): zweiter Akt, Rückweg, Prüfung in drei Stufen, geheime Tür, Helfer-Auftrag, Begleiter, Nacht, Bibelvers oder Wind. Sie kostet keine Punkte.
 
 ## 4. Storyboard
@@ -59,6 +62,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 | 5 | Abraham | 1Mo 12; 15; 17; 22 | Abraham | Man sieht nur ein kurzes Stück Weg, Sterne geben Licht | Wüste bei Nacht | **Bund mit Abraham** (15; 17) |
 | 6 | Jakob | 1Mo 28; 32 | Jakob | Mehrere Ebenen: die Himmelsleiter | Blau und Gold | Die Verheißung geht weiter (28,13–15) |
 | 7 | Josef | 1Mo 37–50 | Josef | Korn in guten Jahren sammeln, in mageren verbrauchen | Grube, Kerker, Palast | Gott wendet Böses zum Guten (50,20) |
+| 7.5 | Hiob | Hi 1–2; 19; 38–42 | Hiob | Festhalten: die Herden verschwinden, die Farben weichen, im Sturm redet Gott | Erst grün, dann Staub und Asche | „Mein Erlöser lebt“ (19,25) |
 
 ### Akt III: Befreiung
 
@@ -67,6 +71,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 | 8 | Auszug | 2Mo 12–15 | Mose | Verfolgung: Streitwagen holen auf, Wasserwände links und rechts | Nacht, Feuersäule, Meer | Das Passalamm rettet |
 | 9 | Sinai und Wüste | 2Mo 16–24; 32 | Eine Israelitin | Manna: Ist der Korb voll, springt man darüber. Wer zu viel nimmt, wird langsam (16,16–20) | Sand, Berg im Rauch | **Bund am Sinai** (24,3–8) |
 | 10 | Jericho | Jos 2–6 | Josua | Sieben Tage um die Stadt, jeder dichter | Lehmgelb, Mauern | Das Land wird gegeben |
+| 10.5 | Gideon | Ri 6–7 | Gideon | Das Heer im Hintergrund wird immer kleiner, am Ende Horn, Krug und Fackel | Felder, dann Zelte bei Nacht | Der Friedefürst (Jes 9,3–5) |
 
 ### Akt IV: Königreich
 
@@ -83,6 +88,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 | # | Kapitel | Stelle | Man spielt | Neue Spielidee | Bild | Roter Faden |
 |---|---|---|---|---|---|---|
 | 16 | Exil | 2Kön 25; Jer 31; Dan 6 | Daniel | Schleichen zwischen Löwen: langsam statt schnell | Grau, Babylonblau | Neuer Bund **angekündigt** (Jer 31,31–34) |
+| 16.5 | Ester | Est 1–9 | Ester | Mut vor dem Thron, bis der König das Zepter ausstreckt | Säulenhalle mit blauen und weißen Tüchern | Jesus tritt für uns ein (Röm 8,34) |
 | 17 | Rückkehr | Esr 1–3; Neh 2–6 | Nehemia | Gesammelte Steine schließen Mauerlücken vor einem | Trümmer werden Stadt | Warten auf den König |
 
 ### Akt VI: Jesus
@@ -91,6 +97,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 |---|---|---|---|---|---|---|
 | 18 | Geburt | Lk 2,1–20 | Ein Hirte | Dem Licht folgen, es zeigt sichere Wege | Nacht, warmes Licht | Der Sohn Davids kommt |
 | 19 | Wirken | Mk 1–6; Joh 6 | Ein Jünger | Sturm auf dem See, dann Brot austeilen statt sammeln | Seeblau | Das Reich Gottes ist nahe |
+| 19.5 | Der verlorene Sohn | Lk 15,11–32 | Der jüngere Sohn | Erst weg von zu Hause, dann umkehren und dem Vater entgegenlaufen | Bunt, grau, wieder bunt | Jesus sucht Verlorene (Lk 19,10) |
 | 20 | Jerusalem | Lk 19; 22 | Ein Jünger | Vom Jubel in die Stille, der Lauf wird immer langsamer | Palmgrün, dann Nacht | **Neuer Bund** (Lk 22,20) |
 | 21 | Kreuz | Mk 15; Lk 23 | Simon von Kyrene | Nur gehen. Kein Sprung, keine Punkte, kein Scheitern | Fast ohne Farbe | Der Vorhang zerreißt (Mk 15,38) |
 | 22 | Auferstehung | Joh 20,1–18 | Johannes | Wettlauf mit Petrus zum Grab (20,4) | Morgenrot, Farben kehren zurück | Der Tod ist besiegt |
@@ -107,7 +114,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 
 | Bereich | Wahl | Grund |
 |---|---|---|
-| Sprache | TypeScript | 25 Kapitel mit gemeinsamem Datenformat, Fehler fallen früh auf |
+| Sprache | TypeScript | 29 Kapitel mit gemeinsamem Datenformat, Fehler fallen früh auf |
 | Darstellung | Canvas 2D, ohne Spiel-Engine | Das Original kommt ebenfalls ohne Engine aus, volle Kontrolle über das Laufgefühl |
 | Werkzeug | Vite | Entwicklungsserver und fertiger Build ohne viel Einrichtung |
 | Grafik | Eigene Sprites als Textraster im Code (`src/sprites.ts`) | Ein Bildpunkt ist 2 × 2 Pixel wie beim Dino, keine fremden Rechte |

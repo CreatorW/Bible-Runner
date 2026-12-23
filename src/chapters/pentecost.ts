@@ -69,6 +69,12 @@ export const pentecost: Chapter = {
   ],
   sparkName: 'Worte',
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 17000, kind: 'hold', sprite: 'song',
+    hint: { text: 'Petrus redet laut, damit alle ihn hören! Halte und lass los, damit die Stimme im goldenen Bereich bleibt.', source: 'Apostelgeschichte 2,14' },
+    miss: { text: 'Zu leise oder zu laut! Alle sollen es verstehen.', source: 'Apostelgeschichte 2,14' },
+    done: { text: 'Alle haben es gehört: Jesus lebt! Er ist der Herr.', source: 'Apostelgeschichte 2,32.36' },
+  }],
   tricks: [    { at: 2500, hint: 'Zum Fest kommen Menschen aus allen Völkern in die Stadt!', source: 'Apostelgeschichte 2,1.5', parts: [
       { t: 76, kind: 'cart', roll: 3 }, { t: 112, kind: 'sheep', hop: 0 }, { t: 147, kind: 'jars' }, { t: 184, kind: 'sheep', hop: 1 }, { t: 219, kind: 'boulder' }, { t: 255, kind: 'cart', roll: 5 }, { t: 290, kind: 'jars' },
     ] },

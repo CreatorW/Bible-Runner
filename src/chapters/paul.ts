@@ -5,7 +5,7 @@ export const DAMASCUS = 8000
 export const PRISON = 13700
 export const SHIP = 17000
 export const MALTA = 23150
-export const ROME = 24700
+export const ROME = 24800
 export const HOUSE = 26000
 
 export const paul: Chapter = {
@@ -83,6 +83,11 @@ export const paul: Chapter = {
   },
   pace: [{ at: 0, speed: 6 }, { at: 20000, speed: 9 }, { at: 24300, speed: 9 }, { at: 25300, speed: 7 }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 24560, kind: 'pull', sprite: 'snake',
+    hint: { text: 'Auf Malta beißt eine Giftschlange in die Hand von Paulus! Tippe schnell und schüttle sie ab.', source: 'Apostelgeschichte 28,3–5' },
+    done: { text: 'Die Schlange fällt ins Feuer, und Paulus passiert nichts!', source: 'Apostelgeschichte 28,5' },
+  }],
   tricks: [    { at: 2600, hint: 'Voller Wut eilt Saulus nach Damaskus!', source: 'Apostelgeschichte 9,1–2', parts: [
       { t: 76, kind: 'tumbleweed', roll: 4 }, { t: 112, kind: 'boulder' }, { t: 147, kind: 'scorpion', roll: 3 }, { t: 183, kind: 'stump' }, { t: 218, kind: 'tumbleweed', roll: 6 },
     ] },

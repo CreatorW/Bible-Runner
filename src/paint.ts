@@ -181,6 +181,6 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
   }
 
   return {
-    rainfall, city, carryArk, sprite, ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
+    rainfall, city, carryArk, sprite, sprites, ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
   }
 }

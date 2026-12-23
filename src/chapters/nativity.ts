@@ -64,6 +64,12 @@ export const nativity: Chapter = {
   treasureSprite: 'manger',
   forks: [{ at: 6500, up: true }, { at: 9100, up: false }, { at: 15800, up: true }, { at: 18250, up: false }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 24780, kind: 'catch', items: [{ skip: 'waterJar' }, { skip: 'lantern' }, { skip: 'basket' }, { skip: 'lamb' }, { skip: 'sackcloth' }, 'manger'],
+    hint: { text: 'Wo ist das Kind? Tippe nur, wenn die Krippe im Ring ist!', source: 'Lukas 2,12' },
+    miss: { text: 'Das ist nicht das Zeichen! Sucht das Kind in der Krippe.', source: 'Lukas 2,12' },
+    done: { text: 'Gefunden! Alles ist so, wie der Engel gesagt hat.', source: 'Lukas 2,16.20' },
+  }],
   tricks: [    { at: 2500, hint: 'Die Hirten passen nachts auf ihre Herde auf! Die Schafe hüpfen durcheinander.', source: 'Lukas 2,8', parts: [
       { t: 76, kind: 'sheep', hop: 0 }, { t: 112, kind: 'sheep', hop: 1 }, { t: 147, kind: 'boulder' }, { t: 184, kind: 'sheep', hop: 0 }, { t: 220, kind: 'sheep', hop: 1 }, { t: 255, kind: 'bush' }, { t: 292, kind: 'sheep', hop: 0 },
     ] },

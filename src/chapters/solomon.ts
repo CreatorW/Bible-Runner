@@ -64,6 +64,12 @@ export const solomon: Chapter = {
     { at: 17800, w: 260, y: 84 },
     { at: 18120, w: 700, y: 30, over: true }, { at: 18960, w: 700, y: 30, over: true }, { at: 19800, w: 560, y: 30, over: true }, { at: 20500, w: 500, y: 30, over: true },
   ],
+  deeds: [{
+    at: 8750, kind: 'catch', items: ['block', { skip: 'hammer' }, 'block', 'block', { skip: 'hammer' }, 'block'],
+    hint: { text: 'Kein Hammer darf zu hören sein! Tippe nur, wenn ein fertiger Stein im Ring ist.', source: '1. Könige 6,7' },
+    miss: { text: 'Vorsicht! Nur die fertigen Steine, keinen Hammer.', source: '1. Könige 6,7' },
+    done: { text: 'Ganz leise wächst Gottes Haus in die Höhe.', source: '1. Könige 6,7' },
+  }],
   tricks: [    { at: 2900, hint: 'Im Libanon werden Zedern gefällt! Jeder Stamm rollt anders schnell.', source: '1. Könige 5,20', parts: [
       { t: 76, kind: 'log', roll: 3 }, { t: 112, kind: 'log', roll: 6 }, { t: 150, pit: 22 }, { t: 200, kind: 'log', roll: 2 },
     ] },

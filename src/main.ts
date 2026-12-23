@@ -24,13 +24,17 @@ import { sinai } from './chapters/sinai.ts'
 import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
+import { gideon } from './chapters/gideon.ts'
+import { esther } from './chapters/esther.ts'
+import { job } from './chapters/job.ts'
+import { lostSon } from './chapters/lostSon.ts'
 import { noah } from './chapters/noah.ts'
-import { ACTION_TAPS, HEARTS, MAX_SCORE, W, answer, current, newGame, rescueQuestion, score, step, stillStage, watch, type State } from './game.ts'
+import { ACTION_TAPS, HEARTS, MAX_SCORE, W, answer, current, deedOf, newGame, rescueQuestion, score, step, stillStage, watch, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, cross, easter, pentecost, paul, newCreation]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, job, exodus, sinai, jericho, gideon, ruth, david, solomon, elijah, jonah, daniel, esther, nehemiah, nativity, ministry, lostSon, jerusalem, cross, easter, pentecost, paul, newCreation]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -203,6 +207,11 @@ function telling(s: State): [text: string, source: string] {
     }
     case 'serve': {
       const line = s.noteFrames > 0 ? s.chapter.serve!.missed : s.chapter.serve!.hint
+      return [line.text, line.source]
+    }
+    case 'deed': {
+      const deed = deedOf(s)
+      const line = s.noteFrames > 0 ? s.note! : s.progress === 1 ? deed.done : deed.hint
       return [line.text, line.source]
     }
     case 'parting': return [s.note!.text, s.note!.source]

@@ -4,6 +4,10 @@ import { abraham } from '../src/chapters/abraham.ts'
 import { babel } from '../src/chapters/babel.ts'
 import { creation } from '../src/chapters/creation.ts'
 import { exodus } from '../src/chapters/exodus.ts'
+import { gideon } from '../src/chapters/gideon.ts'
+import { job } from '../src/chapters/job.ts'
+import { esther } from '../src/chapters/esther.ts'
+import { lostSon } from '../src/chapters/lostSon.ts'
 import { fall } from '../src/chapters/fall.ts'
 import { jacob } from '../src/chapters/jacob.ts'
 import { joseph } from '../src/chapters/joseph.ts'
@@ -25,9 +29,9 @@ import { pentecost } from '../src/chapters/pentecost.ts'
 import { paul } from '../src/chapters/paul.ts'
 import { newCreation } from '../src/chapters/newCreation.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, current, gust, FIND_Y, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, rescueQuestion, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, current, gust, FIND_Y, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, deedOf, holdTarget, newGame, rescueQuestion, score, skips, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, pentecost, paul, newCreation, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, pentecost, paul, newCreation, job, gideon, esther, lostSon, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -93,6 +97,12 @@ function createPlayer() {
     if (s.mode === 'sling') return { jump: Math.abs(aimY(s) - SLING_TARGET) < 4 }
     if (s.mode === 'still') return WAIT
     if (s.mode === 'serve') return { jump: s.chapter.serve!.guests.some((at, i) => !s.fed[i] && Math.abs(at - s.dist) < 10) }
+    if (s.mode === 'deed') {
+      const deed = deedOf(s)
+      if (deed.kind === 'catch') return { jump: s.queue.some(({ item, at }) => !skips(deed, item) && Math.abs(at - s.modeFrame) < 5) && s.frame % 2 === 0 }
+      if (deed.kind === 'hold') return { jump: s.level + s.drift * 10 < holdTarget(s) }
+      return { jump: deed.kind === 'guard' && (watch(s).state === 'awake' || watch(s).left < 10) || s.frame % 12 < 6 }
+    }
     if (s.mode === 'sneak') return { jump: watch(s).state === 'awake' || watch(s).left < 3 }
     if (s.mode !== 'run') return { jump: s.frame % 2 === 0 }
     if (s.trick >= 0 && !plan.length) plan = solve(s, 1, 0) ?? assert.fail(`Stelle ${s.trick} ist nicht zu schaffen`)
@@ -129,7 +139,7 @@ for (const chapter of CHAPTERS) {
     for (let seed = 1; seed <= 200; seed++) {
       const s = newGame(chapter, seed)
       const player = createPlayer()
-      for (let i = 0; i < 14000 && !over(s); i++) {
+      for (let i = 0; i < 16000 && !over(s); i++) {
         step(s, player(current(s)))
         if (s.mode === 'quiz') answer(s, chapter.questions[s.question].right)
       }
@@ -200,7 +210,7 @@ test('vor Jericho wird es von Tag zu Tag dichter', () => {
 
 test('auf Ruts Feld geht es im Kreis, bis genug Ähren gesammelt sind', () => {
   const start = () => {
-    const s = newGame({ ...ruth, tricks: [], obstacles: undefined, extra: undefined })
+    const s = newGame({ ...ruth, tricks: [], deeds: undefined, obstacles: undefined, extra: undefined })
     return Object.assign(s, { mode: 'run', dist: ruth.loop!.from })
   }
   const { from, to, need, laps } = ruth.loop!
@@ -339,6 +349,44 @@ test('an jeder Gabelung ist nur der Weg mit dem Licht frei', () => {
     while (s.dist < at + 700) step(s, { jump: upper && s.dist > at - 90 && s.dist < at })
     assert.equal(s.stumbles, upper === up ? 0 : 1, `Gabelung ${at}, ${upper ? 'oben' : 'unten'}`)
   }
+})
+
+/** Steht im Schlüsselmoment `index` und spielt ihn mit dieser Regel. */
+function playDeed(chapter: State['chapter'], index: number, rule: (s: State) => boolean, limit = 6000) {
+  const s = newGame({ ...chapter, tricks: [], obstacles: undefined, extra: undefined, sections: [{ name: '', end: 99999 }] })
+  Object.assign(s, { mode: 'run', dist: chapter.deeds![index].at - 1 })
+  step(s, WAIT)
+  assert.equal(s.mode, 'deed')
+  let frames = 0
+  for (; s.mode === 'deed' && frames < limit; frames++) step(s, { jump: rule(s) })
+  return { s, frames }
+}
+
+test('jeder Schlüsselmoment ist ohne Fehler zu schaffen, aber nicht durch Nichtstun oder blindes Tippen', () => {
+  for (const chapter of CHAPTERS) for (const [i, { kind }] of (chapter.deeds ?? []).entries()) {
+    const where = `${chapter.title} ${i}`
+    const player = createPlayer()
+    const good = playDeed(chapter, i, s => player(s).jump)
+    assert.deepEqual([good.s.mode, good.s.stumbles], ['run', 0], where)
+    assert.ok(good.frames < 1500, `${where} dauert ${good.frames} Bilder`)
+    const idle = playDeed(chapter, i, () => false)
+    if (kind === 'pull') assert.equal(idle.s.mode, 'deed', where)
+    else assert.equal(idle.s.stumbles, 3, `${where}: höchstens drei Fehler zählen`)
+    if (kind !== 'guard' && kind !== 'pull') assert.equal(idle.s.mode, 'run', `${where}: niemand bleibt stecken`)
+    if (kind !== 'pull') assert.ok(playDeed(chapter, i, s => s.frame % 8 < 4).s.stumbles > 0, `${where}: blindes Tippen reicht`)
+  }
+})
+
+test('erst hebt Mose den Stab, dann teilt sich das Meer', () => {
+  const s = Object.assign(newGame({ ...exodus, tricks: [], obstacles: undefined }), { mode: 'run', dist: 16999 })
+  const player = createPlayer()
+  while (s.mode === 'run') step(s, WAIT)
+  while (s.mode === 'quiz') { step(s, WAIT); answer(s, exodus.questions[1].right) }
+  assert.equal(s.mode, 'deed')
+  while (s.mode === 'deed') step(s, player(s))
+  assert.equal(s.mode, 'parting')
+  while (s.mode === 'parting') step(s, WAIT)
+  assert.ok(s.seaOpen)
 })
 
 test('Brot bekommt, vor wem man im richtigen Moment tippt', () => {

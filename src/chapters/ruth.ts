@@ -72,6 +72,11 @@ export const ruth: Chapter = {
     grace: { text: 'Boas lässt extra Ähren für Rut liegen. Jetzt hat sie genug!', source: 'Rut 2,15–16' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  deeds: [{
+    at: 16690, kind: 'pull', sprite: 'sheaf',
+    hint: { text: 'Rut klopft am Abend die Körner aus den Ähren! Tippe ganz schnell.', source: 'Rut 2,17' },
+    done: { text: 'Ein ganzer Korb voll Gerste! Das reicht für viele Tage.', source: 'Rut 2,17' },
+  }],
   tricks: [    { at: 2500, hint: 'Noomi und Rut gehen zurück ins Land Juda. Der Weg ist steil!', source: 'Rut 1,7', parts: [
       { t: 76, pit: 18 }, { t: 118, kind: 'boulder' }, { t: 154, pit: 22 }, { t: 202, kind: 'rockfall', roll: 5 }, { t: 238, kind: 'bush' }, { t: 274, kind: 'rock' },
     ] },

@@ -60,6 +60,12 @@ export const abraham: Chapter = {
   treasureSprite: 'star',
   sparks: [900, 2350, 7750, 8650, 14650, 16750, 18100, 24500, 25300],
   sparkName: 'Sterne',
+  deeds: [{
+    at: 17560, kind: 'catch', items: ['ravenA', 'ravenB', 'ravenA', 'ravenA', 'ravenB'],
+    hint: { text: 'Raubvögel stürzen sich auf Abrahams Opfer! Tippe, wenn einer im Ring ist, und verscheuch ihn.', source: '1. Mose 15,11' },
+    miss: { text: 'Der war schneller! Er kommt noch einmal.', source: '1. Mose 15,11' },
+    done: { text: 'Alle Vögel sind weg. Und Gott schließt seinen Bund mit Abraham!', source: '1. Mose 15,11.18' },
+  }],
   tricks: [    { at: 2900, hint: 'Gott sagt: Geh aus deinem Land! Unterwegs treibt der Wind Büsche heran.', source: '1. Mose 12,1', parts: [
       { t: 76, kind: 'tumbleweed', roll: 3, hop: 1 }, { t: 114, kind: 'rock' }, { t: 156, kind: 'tumbleweed', roll: 3, hop: 0 }, { t: 196, kind: 'tumbleweed', roll: 4, hop: 1 },
     ] },

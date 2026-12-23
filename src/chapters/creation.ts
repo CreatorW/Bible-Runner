@@ -60,6 +60,12 @@ export const creation: Chapter = {
   ],
   treasureSprite: 'light',
   sparks: [700, 2300, 3700, 8300, 9900, 11300, 14900, 15700, 17200],
+  deeds: [{
+    at: HUMANS, kind: 'catch', items: ['lamb', 'elephant', 'lion', 'camel', 'birdA'],
+    hint: { text: 'Adam gibt jedem Tier seinen Namen! Tippe, wenn eines im Ring ist.', source: '1. Mose 2,19' },
+    miss: { text: 'Ein Tier ist noch ohne Namen! Es kommt noch einmal.', source: '1. Mose 2,19' },
+    done: { text: 'Jetzt hat jedes Tier seinen Namen.', source: '1. Mose 2,20' },
+  }],
   tricks: [    { at: 5400, hint: 'Das trockene Land taucht auf! Spring von Fels zu Fels.', source: '1. Mose 1,9', parts: [
       { t: 76, kind: 'rock' }, { t: 112, kind: 'boulder' }, { t: 148, kind: 'rock' }, { t: 182, kind: 'boulder' },
     ] },
