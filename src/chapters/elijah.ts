@@ -14,7 +14,7 @@ export const elijah: Chapter = {
   scene: 'Elia läuft nach rechts, vom Bach durch das trockene Land zum Karmel, dann durch Regen und Wüste bis zum Berg Horeb',
   sections: [{ name: 'Dürre', end: CARMEL }, { name: 'Karmel', end: ALTAR }, { name: 'Stille', end: SENT }],
   intro: [
-    { text: 'König Ahab und Königin Isebel beten den Götzen Baal an. Fast alle in Israel machen mit.', source: '1. Könige 16,30–33' },
+    { text: 'König Ahab und Königin Isebel beten den Götzen Baal an. Fast alle in Israel machen mit.', source: '1. Könige 16,30–33 und 19,18' },
     { text: 'Der Prophet Elia sagt zu Ahab: Gott lebt! Es wird nicht regnen, bis ich es sage.', source: '1. Könige 17,1' },
     { text: 'Elia versteckt sich am Bach Krit. Dort schickt Gott ihm Raben mit Brot und Fleisch.', source: '1. Könige 17,2–6', action: 'Tippe, und ein Rabe kommt' },
     { text: 'An einer Stelle hilft kein Springen, nur Stillsein. Finde unterwegs diese sechs Dinge.', source: '', finds: true },
@@ -23,7 +23,7 @@ export const elijah: Chapter = {
     { at: 0, text: 'Es regnet nicht mehr. Der Bach wird immer kleiner.', source: '1. Könige 17,7' },
     { at: 5700, text: 'Gott schickt Elia zu einer armen Witwe nach Sarepta.', source: '1. Könige 17,8–10' },
     { at: CARMEL, text: 'Elia ruft das Volk auf den Berg Karmel: Wie lange schwankt ihr hin und her? Wer ist Gott?', source: '1. Könige 18,19–21' },
-    { at: 9900, text: 'Die Baalspriester rufen und tanzen den ganzen Tag. Aber es kommt keine Antwort.', source: '1. Könige 18,26–29' },
+    { at: 9900, text: 'Die Propheten von Baal rufen und tanzen den ganzen Tag. Aber es kommt keine Antwort.', source: '1. Könige 18,26–29' },
     { at: 13500, text: 'Elia baut den Altar für Gott wieder auf. Rundherum gräbt er einen Graben.', source: '1. Könige 18,30–32' },
     { at: ALTAR, text: 'Elia betet um Regen. Siebenmal schaut sein Diener zum Meer.', source: '1. Könige 18,42–43' },
     { at: RACE, text: 'Der Regen kommt! Gott gibt Elia Kraft: Lauf vor König Ahabs Wagen her bis Jesreel!', source: '1. Könige 18,44–46' },

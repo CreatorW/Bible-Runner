@@ -20,7 +20,7 @@ export const david: Chapter = {
   story: [
     { at: 0, text: 'David passt gut auf die Schafe seines Vaters auf.', source: '1. Samuel 17,15' },
     { at: 5700, text: 'Wenn König Saul traurig ist, spielt David für ihn auf der Harfe.', source: '1. Samuel 16,23' },
-    { at: VALLEY, text: 'Krieg! Der Riese Goliat lacht Israel und seinen Gott aus.', source: '1. Samuel 17,4–11' },
+    { at: VALLEY, text: 'Krieg! Der Riese Goliat lacht Israel und seinen Gott aus.', source: '1. Samuel 17,4–11.45' },
     { at: 9900, text: 'Vierzig Tage lang traut sich keiner gegen ihn.', source: '1. Samuel 17,16.24' },
     { at: 13500, text: 'David sagt: Gott hat mich vor Löwe und Bär gerettet. Er hilft mir auch jetzt!', source: '1. Samuel 17,34–37' },
     { at: 15600, text: 'David hat fünf glatte Steine aus dem Bach und seine Schleuder.', source: '1. Samuel 17,40' },
@@ -33,7 +33,7 @@ export const david: Chapter = {
     { name: 'Stab', sprite: 'staff', at: 1800, text: 'Ein Hirtenstab! David singt später: „Der HERR ist mein Hirte.“', source: 'Psalm 23,1.4' },
     { name: 'Harfe', sprite: 'harp', at: 5000, text: 'Eine Harfe! Viele Lieder von David stehen in der Bibel, in den Psalmen.', source: '1. Samuel 16,18.23' },
     { name: 'Käse', sprite: 'cheese', at: 10500, text: 'Käse! Eigentlich soll David nur Essen zu den Soldaten bringen.', source: '1. Samuel 17,17–18' },
-    { name: 'Schleuder', sprite: 'sling', at: 14200, text: 'Die Schleuder! Damit hat David seine Schafe beschützt.', source: '1. Samuel 17,40' },
+    { name: 'Schleuder', sprite: 'sling', at: 14200, text: 'Die Schleuder! Nur sie und seinen Hirtenstab nimmt David mit zu Goliat.', source: '1. Samuel 17,40' },
     { name: 'Krone', sprite: 'crown', at: 19500, text: 'Die Krone! David war dreißig Jahre alt, als er König wurde.', source: '2. Samuel 5,4' },
     { name: 'Haus', sprite: 'house', at: 24050, y: 8, text: 'Ein Haus! David will eins für Gott bauen. Aber Gott sagt: Ich baue dir ein Haus!', source: '2. Samuel 7,1–11' },
   ],

@@ -21,7 +21,7 @@ export const cross: Chapter = {
     { at: 0, text: 'Simon trägt das Kreuz hinter Jesus her.', source: 'Lukas 23,26' },
     { at: 600, text: 'Viele Menschen gehen mit. Frauen weinen um Jesus.', source: 'Lukas 23,27' },
     { at: TURN, text: 'Jesus dreht sich zu ihnen um und sagt: Weint nicht über mich.', source: 'Lukas 23,28' },
-    { at: GOLGOTHA, text: 'Auf dem Hügel Golgatha kreuzigen sie Jesus, und neben ihm zwei Verbrecher.', source: 'Markus 15,22–27' },
+    { at: GOLGOTHA, text: 'Am Ort Golgatha kreuzigen sie Jesus, und neben ihm zwei Verbrecher.', source: 'Markus 15,22–27' },
     { at: 2400, text: 'Jesus betet: Vater, vergib ihnen! Sie wissen nicht, was sie tun.', source: 'Lukas 23,34' },
     { at: 3000, text: 'Einer neben ihm bittet: Denk an mich! Jesus sagt: Heute wirst du mit mir im Paradies sein.', source: 'Lukas 23,42–43' },
     { at: DARK, text: 'Mitten am Tag wird es dunkel im ganzen Land, drei Stunden lang.', source: 'Lukas 23,44' },

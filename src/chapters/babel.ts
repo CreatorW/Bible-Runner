@@ -33,7 +33,7 @@ export const babel: Chapter = {
   ],
   questions: [
     {
-      text: 'Alle sagen: „Mit unserem Turm werden wir berühmt!“ Was wäre besser?',
+      text: 'Alle wollen mit dem Turm berühmt werden. Was wäre besser?',
       answers: ['Noch höher bauen', 'Fragen, was Gott will'], right: 1,
       yes: { text: 'Richtig! Gott hatte gesagt: Breitet euch aus auf der ganzen Erde. Daran denkt hier keiner.', source: '1. Mose 9,1 und 11,4' },
       no: 'Noch nicht ganz: Ein hoher Turm macht niemanden wirklich groß. Wen haben die Leute vergessen?',

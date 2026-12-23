@@ -23,7 +23,7 @@ export const jerusalem: Chapter = {
     { at: TEMPLE, text: 'Jesus geht in den Tempel. Dort wird laut gekauft und verkauft.', source: 'Lukas 19,45 und Markus 11,15' },
     { at: 9900, text: 'Jesus treibt die Händler hinaus: Mein Haus soll ein Haus zum Beten sein!', source: 'Lukas 19,45–46' },
     { at: 13500, text: 'Jeden Tag lehrt Jesus im Tempel, und das Volk hört ihm gern zu.', source: 'Lukas 19,47–48' },
-    { at: 15600, text: 'Aber die Mächtigen wollen Jesus töten. Und Judas, sein Freund, verrät ihn für Geld.', source: 'Lukas 22,2–6' },
+    { at: 15600, text: 'Aber die Mächtigen wollen Jesus töten. Und Judas, einer seiner Jünger, verrät ihn für Geld.', source: 'Lukas 22,2–6' },
     { at: EVENING, text: 'Petrus und Johannes gehen los. Folge dem Mann mit dem Wasserkrug!', source: 'Lukas 22,8–13' },
     { at: 18900, text: 'Beim Passafest denkt Israel daran, wie Gott es aus Ägypten befreit hat.', source: '2. Mose 12,14 und Lukas 22,7' },
     { at: 23000, text: 'Der Hausherr zeigt ihnen oben im Haus einen großen Raum.', source: 'Lukas 22,12' },

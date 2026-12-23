@@ -30,7 +30,7 @@ export const noah: Chapter = {
     { name: 'Löwen', sprite: 'lion', at: 10500, text: 'Zwei Löwen! Von allen Tieren kommt ein Paar in die Arche.', source: '1. Mose 6,19–20' },
     { name: 'Schafe', sprite: 'lamb', at: 14200, text: 'Die Schafe! Von manchen Tieren sollte Noah sogar mehr mitnehmen.', source: '1. Mose 7,2–3' },
     { name: 'Taube', sprite: 'dove', at: 19400, text: 'Die Taube! Sie bringt ein frisches Ölblatt. Da weiß Noah: Das Wasser geht zurück.', source: '1. Mose 8,11' },
-    { name: 'Altar', sprite: 'altar', at: 23300, text: 'Ein Altar aus Steinen! Als Erstes dankt Noah Gott.', source: '1. Mose 8,20' },
+    { name: 'Altar', sprite: 'altar', at: 23300, text: 'Ein Altar aus Steinen! Nach der Flut dankt Noah Gott.', source: '1. Mose 8,20' },
   ],
   questions: [
     {

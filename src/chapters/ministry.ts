@@ -41,10 +41,10 @@ export const ministry: Chapter = {
   ],
   questions: [
     {
-      text: 'Vier Freunde tragen einen Gelähmten zu Jesus. Aber das Haus ist ganz voll. Was tun sie?',
+      text: 'Vier Männer tragen einen Gelähmten zu Jesus. Aber das Haus ist ganz voll. Was tun sie?',
       answers: ['Sie gehen wieder heim', 'Sie lassen ihn durchs Dach'], right: 1,
       yes: { text: 'Richtig! Jesus vergibt ihm seine Sünden und sagt: Steh auf und geh! Und er kann laufen.', source: 'Markus 2,1–12' },
-      no: 'Noch nicht ganz: Diese Freunde geben nicht auf. Wie kommt man noch in ein Haus hinein?',
+      no: 'Noch nicht ganz: Diese Männer geben nicht auf. Wie kommt man noch in ein Haus hinein?',
     },
     {
       text: 'Das Boot ist voller Wasser, und die Jünger haben große Angst. Was macht Jesus?',

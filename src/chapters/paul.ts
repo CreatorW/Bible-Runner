@@ -34,7 +34,7 @@ export const paul: Chapter = {
     { name: 'Mantel', sprite: 'cloak', at: 1500, text: 'Ein Mantel! Als Stephanus für seinen Glauben starb, passte Saulus auf die Mäntel auf.', source: 'Apostelgeschichte 7,58–60' },
     { name: 'Rolle', sprite: 'scroll', at: 4700, text: 'Eine Schriftrolle! Saulus kennt Gottes Wort gut. Nur dass es von Jesus erzählt, weiß er noch nicht.', source: 'Apostelgeschichte 22,3 und Johannes 5,39' },
     { name: 'Korb', sprite: 'bigBasket', at: 10500, text: 'Ein Korb! Darin lassen Freunde Paulus nachts die Stadtmauer hinunter, als Feinde ihn suchen.', source: 'Apostelgeschichte 9,23–25' },
-    { name: 'Kette', sprite: 'chain', at: 14600, text: 'Eine Kette! Bei einem Erdbeben fallen alle ab. Der Wärter fragt nach Jesus und glaubt.', source: 'Apostelgeschichte 16,26–34' },
+    { name: 'Kette', sprite: 'chain', at: 14600, text: 'Eine Kette! Bei einem Erdbeben fallen alle ab. Der Wärter fragt, wer ihn rettet, und glaubt an Jesus.', source: 'Apostelgeschichte 16,26–34' },
     { name: 'Anker', sprite: 'anchor', at: 19500, text: 'Ein Anker! Paulus macht allen Mut: Gott hat versprochen, dass keiner von uns stirbt.', source: 'Apostelgeschichte 27,22–29' },
     { name: 'Brief', sprite: 'letter', at: 24050, y: 8, text: 'Ein Brief! Was Paulus im Gefängnis an seine Freunde schrieb, steht heute in der Bibel.', source: 'Philipper 1,12–14' },
   ],

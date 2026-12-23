@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { MUSIC } from '../src/music.ts'
 import { abraham } from '../src/chapters/abraham.ts'
 import { babel } from '../src/chapters/babel.ts'
 import { creation } from '../src/chapters/creation.ts'
@@ -427,4 +428,12 @@ test('die Streitwagen holen ein, wer oft stolpert', () => {
   s.dist = exodus.chase!.from[0] - 1
   while (s.mode === 'run') step(s, WAIT)
   assert.equal(s.mode, 'caught')
+})
+
+test('Jedes Kapitel hat ein Lied, Melodie und Bass sind gleich lang', () => {
+  for (const { number } of [...CHAPTERS, cross]) {
+    const { tune, bass } = MUSIC[number]
+    assert.equal(tune.length, bass.length, `Kapitel ${number}`)
+    for (const song of [tune, bass]) assert.match(song, /^[0-9a-z.]+$/)
+  }
 })

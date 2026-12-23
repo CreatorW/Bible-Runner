@@ -53,7 +53,7 @@ export const nehemiah: Chapter = {
   ],
   goal: { text: 'Geschafft! Die Mauer steht, weil Gott geholfen hat und alle mitgebaut haben.', source: 'Nehemia 6,15–16' },
   treasure: [
-    { text: 'Die Mauer war heil. Aber bald vergaßen viele Gott wieder. Auch Herzen müssen heil werden.', source: 'Nehemia 13,15–18' },
+    { text: 'Die Mauer war heil. Aber später vergaßen viele Gott wieder. Auch Herzen müssen heil werden.', source: 'Nehemia 13,15–18' },
     { text: 'Sacharja sagt: Freu dich, Jerusalem! Dein König kommt auf einem Esel. Genau so kam Jesus.', source: 'Sacharja 9,9 und Matthäus 21,1–9' },
     { text: 'Jesus starb am Kreuz, draußen vor dem Tor. Er lebt und baut weiter: Du darfst ein lebendiger Stein sein!', source: 'Hebräer 13,12 und 1. Petrus 2,4–5' },
   ],

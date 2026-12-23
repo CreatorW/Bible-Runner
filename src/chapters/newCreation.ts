@@ -19,7 +19,7 @@ export const newCreation: Chapter = {
     { at: 0, text: 'Johannes sieht einen neuen Himmel und eine neue Erde.', source: 'Offenbarung 21,1' },
     { at: 900, text: 'Schau, wer mitkommt! Sie alle haben Gott vertraut.', source: 'Hebräer 11 und Offenbarung 7,9' },
     { at: 3900, text: 'Gott sagt: „Siehe, ich mache alles neu!“', source: 'Offenbarung 21,5' },
-    { at: 6400, text: 'Sogar Löwe und Lamm sind friedlich. Keiner tut dem anderen mehr weh.', source: 'Jesaja 65,25' },
+    { at: 6400, text: 'Sogar der Löwe frisst jetzt Stroh. Keiner tut dem anderen mehr weh.', source: 'Jesaja 65,25' },
     { at: DESCENT, text: 'Die Stadt heißt das neue Jerusalem. Sie strahlt wie ein Edelstein.', source: 'Offenbarung 21,2.11' },
     { at: 9500, text: 'Zwölf Tore hat sie, auf jeder Seite drei. Sie werden nie zugemacht.', source: 'Offenbarung 21,12–13.25' },
     { at: 12900, text: 'Menschen aus allen Völkern und Sprachen sind da. Niemand kann sie zählen!', source: 'Offenbarung 7,9' },

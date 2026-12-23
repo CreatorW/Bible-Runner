@@ -37,7 +37,7 @@ export const easter: Chapter = {
     { name: 'Blume', sprite: 'flower', at: 10500, text: 'Eine Blume! In einem Garten kam der Tod in die Welt. In einem Garten wird er besiegt.', source: '1. Mose 3 und Johannes 19,41' },
     { name: 'Sonne', sprite: 'sun', at: 14500, text: 'Die Sonne! Am ersten Tag machte Gott das Licht. Am ersten Tag der Woche lebt Jesus.', source: '1. Mose 1,3–5 und Markus 16,2' },
     { name: 'Tücher', sprite: 'linen', at: 19500, text: 'Die Leinentücher! Darin war Jesus eingewickelt. Er braucht sie nicht mehr.', source: 'Johannes 19,40 und 20,5–7' },
-    { name: 'Krone', sprite: 'crown', at: 24050, y: 8, text: 'Eine Krone! Jesus sagt: Ich war tot, und nun lebe ich für immer.', source: 'Offenbarung 1,18' },
+    { name: 'Krone', sprite: 'crown', at: 24050, y: 8, text: 'Eine Krone! Jesus sagt: Ich war tot, und nun lebe ich für immer.', source: 'Hebräer 2,9 und Offenbarung 1,18' },
   ],
   questions: [
     {

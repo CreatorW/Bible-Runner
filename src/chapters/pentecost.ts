@@ -29,7 +29,7 @@ export const pentecost: Chapter = {
     { at: 24900, text: 'An diesem Tag lassen sich etwa dreitausend Menschen taufen.', source: 'Apostelgeschichte 2,41' },
   ],
   finds: [
-    { name: 'Wolke', sprite: 'smallCloud', at: 1800, text: 'Eine Wolke! Zwei Engel sagen: Jesus kommt wieder, so wie er gegangen ist.', source: 'Apostelgeschichte 1,9–11' },
+    { name: 'Wolke', sprite: 'smallCloud', at: 1800, text: 'Eine Wolke! Zwei Männer in Weiß sagen: Jesus kommt wieder, so wie er gegangen ist.', source: 'Apostelgeschichte 1,9–11' },
     { name: 'Lose', sprite: 'lots', at: 5000, text: 'Lose! Für Judas kommt Matthias dazu. Nun sind die Apostel wieder zwölf.', source: 'Apostelgeschichte 1,26' },
     { name: 'Flamme', sprite: 'flame', at: 10500, text: 'Eine Flamme! Mose sah Gottes Feuer im Dornbusch. Jetzt kommt es zu allen.', source: '2. Mose 3,2 und Apostelgeschichte 2,3' },
     { name: 'Erde', sprite: 'globe', at: 14500, text: 'Die Erde! Die Leute kommen aus Rom, Ägypten, Kreta, Arabien und noch mehr Ländern.', source: 'Apostelgeschichte 2,9–11' },

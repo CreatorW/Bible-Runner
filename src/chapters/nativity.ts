@@ -32,7 +32,7 @@ export const nativity: Chapter = {
     { name: 'Lamm', sprite: 'lamb', at: 1800, text: 'Ein Lamm! Auf den Feldern von Bethlehem hat schon David Schafe gehütet.', source: '1. Samuel 17,15' },
     { name: 'Windeln', sprite: 'swaddle', at: 5000, text: 'Windeln! Maria wickelt ihr Kind ein. In der Herberge war kein Platz für sie.', source: 'Lukas 2,7' },
     { name: 'Krippe', sprite: 'manger', at: 10500, text: 'Eine Krippe! Daraus fressen sonst die Tiere. Hier liegt der Retter der Welt.', source: 'Lukas 2,11–12' },
-    { name: 'Lied', sprite: 'song', at: 14500, text: 'Ein Lied! Die Engel loben Gott. Bis heute singen wir es an Weihnachten mit.', source: 'Lukas 2,13–14' },
+    { name: 'Lied', sprite: 'song', at: 14500, text: 'Ein Lied! Die Engel loben Gott. Bis heute singen wir ihre Worte an Weihnachten.', source: 'Lukas 2,13–14' },
     { name: 'Laterne', sprite: 'lantern', at: 19500, text: 'Eine Laterne! Jesus sagt später: Ich bin das Licht der Welt.', source: 'Johannes 8,12' },
     { name: 'Brot', sprite: 'bread', at: 24050, y: 8, text: 'Brot! Bethlehem heißt „Haus des Brotes“. Jesus sagt später: Ich bin das Brot des Lebens.', source: 'Johannes 6,35' },
   ],
