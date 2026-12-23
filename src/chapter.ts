@@ -56,7 +56,9 @@ export type Chapter = {
   /** Lücken im Weg. Die gesammelten Funken sind Steine und schließen sie, was fehlt, muss man überspringen. */
   gaps?: number[]
   /** Der Weg teilt sich in oben und unten. Nur einer ist frei, ein Licht zeigt ihn. */
-  forks?: { at: number; up: boolean }[]
+  forks?: { at: number; up: boolean; kind?: Kind }[]
+  /** Tempo an festen Stellen, dazwischen gleitend. Ohne Angabe wird der Lauf langsam schneller. */
+  pace?: { at: number; speed: number }[]
   /** Hier wird ausgeteilt: Tippen, wenn man vor einem Gast steht. */
   serve?: { from: number; to: number; guests: number[]; hint: Line; missed: Line; done: Line }
   /** Bis hier läuft die Figur nach links, dann dreht sich das Bild um. */

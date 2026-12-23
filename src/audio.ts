@@ -129,6 +129,13 @@ const MUSIC: Record<number, { bass: (number | undefined)[]; tune: (number | unde
       [16, , 19, , 24, , 21, 19, 17, , 16, , 14, , 12, ,],
     ],
   },
+  20: {
+    bass: [0, , , 7, , , 0, , 5, , , 7, , , 5, ,],
+    tune: [
+      [12, , 16, , 19, , , , 21, , 19, , 16, , , ,],
+      [17, , 16, , 14, , , , 16, , 14, , 12, , , ,],
+    ],
+  },
   8: {
     bass: [0, , 0, , 7, , 0, , -2, , -2, , 5, , 1, ,],
     tune: [
@@ -219,10 +226,12 @@ export function createAudio() {
       if (s.mode !== 'run' || s.frame < nextNote) return
       const i = position++ % 32
       nextNote = s.frame + Math.round(66 / s.speed)
+      // Wird der Lauf langsamer, wird auch die Musik leiser.
+      const quiet = s.chapter.pace ? Math.min(1, s.speed / 8) ** 2 : 1
       const bass = MUSIC[s.chapter.number].bass[i % 16]
       const tune = MUSIC[s.chapter.number].tune[i >> 4][i % 16]
-      if (bass !== undefined) tone((D3 / 2) * 2 ** (bass / 12), 0.16, 0.22, 'triangle')
-      if (tune !== undefined) tone(D3 * 2 ** (tune / 12), 0.14, 0.05)
+      if (bass !== undefined) tone((D3 / 2) * 2 ** (bass / 12), 0.16, 0.22 * quiet, 'triangle')
+      if (tune !== undefined) tone(D3 * 2 ** (tune / 12), 0.14, 0.05 * quiet)
       if (s.chased && i % 4 !== 3) tone(90, 0.05, 0.25, 'triangle', 45)
     },
   }

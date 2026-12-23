@@ -18,10 +18,11 @@ import { daniel } from '../src/chapters/daniel.ts'
 import { nehemiah } from '../src/chapters/nehemiah.ts'
 import { nativity } from '../src/chapters/nativity.ts'
 import { ministry } from '../src/chapters/ministry.ts'
+import { jerusalem } from '../src/chapters/jerusalem.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -340,6 +341,20 @@ test('nach einer Frage ist der Weg erst einmal frei', () => {
   while (s.mode === 'quiz') answer(s, s.modeFrame++ < 30 ? 0 : 1)
   while (s.dist < 17300) step(s, WAIT)
   assert.deepEqual(s.obstacles, [])
+})
+
+test('in Jerusalem wird der Lauf immer langsamer', () => {
+  const s = Object.assign(newGame({ ...jerusalem, tricks: [], obstacles: undefined, forks: undefined }), { mode: 'run' })
+  assert.equal(s.speed, 8)
+  let last = s.speed
+  while (s.mode !== 'end') {
+    step(s, WAIT)
+    if (s.mode === 'quiz') answer(s, jerusalem.questions[s.question].right)
+    // An einer Frage rückt die Figur auf die Linie zurück, das darf ein Hauch sein.
+    assert.ok(s.speed <= last + 0.01)
+    last = s.speed
+  }
+  assert.equal(s.speed, 3)
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

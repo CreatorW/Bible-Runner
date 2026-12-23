@@ -31,14 +31,14 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze' | 'sheep' | 'wave' | 'crest'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze' | 'sheep' | 'wave' | 'crest' | 'stall' | 'whiteDove'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40], sheep: [24, 24], wave: [36, 32], crest: [32, 48],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40], sheep: [24, 24], wave: [36, 32], crest: [32, 48], stall: [44, 28], whiteDove: [24, 24],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
@@ -122,10 +122,10 @@ export function newGame(chapter: Chapter, seed = 1): State {
   return {
     chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
     mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
-    note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
+    note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: chapter.pace?.[0].speed ?? START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
-    pits: [], steps: [], base: BASE_Y, camera: 0, trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: START_SPEED, chased: false, trick: -1 }, events: [], seed,
+    pits: [], steps: [], base: BASE_Y, camera: 0, trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: chapter.pace?.[0].speed ?? START_SPEED, chased: false, trick: -1 }, events: [], seed,
   }
 }
 
@@ -467,13 +467,20 @@ function fillGaps(s: State, passed: (d: number) => boolean) {
   s.pits = s.pits.filter(p => p.w > 0)
 }
 
+function paceAt(pace: { at: number; speed: number }[], dist: number) {
+  const next = pace.findIndex(p => p.at > dist)
+  if (next < 0) return pace.at(-1)!.speed
+  const [a, b] = [pace[next - 1], pace[next]]
+  return a.speed + ((b.speed - a.speed) * (dist - a.at)) / (b.at - a.at)
+}
+
 function moveWorld(s: State) {
   const { sections, chase } = s.chapter
   const before = s.dist
   const passed = (d: number) => before < d && s.dist >= d
   const v = velocity(s)
   s.dist += v
-  s.speed = Math.min(MAX_SPEED, s.speed + ACCELERATION)
+  s.speed = s.chapter.pace ? paceAt(s.chapter.pace, s.dist) : Math.min(MAX_SPEED, s.speed + ACCELERATION)
   if (s.hurt > 0) s.hurt--
   if (s.noteFrames > 0) s.noteFrames--
 
@@ -498,11 +505,12 @@ function moveWorld(s: State) {
     s.events.push('right')
   }
   if (s.chapter.gaps) fillGaps(s, passed)
-  // Den falschen Weg versperren Dornen, zu viele für einen Sprung.
+  // Den falschen Weg versperren Dornen oder Krüge, zu viele für einen Sprung.
   const fork = s.chapter.forks?.find(({ at }) => passed(at - 460))
   if (fork) for (let i = 0; i < 9; i++) {
-    const [w, h] = SIZE.thorns
-    s.obstacles.push({ kind: 'thorns', x: HERO_X + fork.at + 100 + i * 38 - s.dist, y: (fork.up ? GROUND : FORK_Y) - h, w, h, gap: 300, dim: true })
+    const kind = fork.kind ?? 'thorns'
+    const [w, h] = SIZE[kind]
+    s.obstacles.push({ kind, x: HERO_X + fork.at + 100 + i * 38 - s.dist, y: (fork.up ? GROUND : FORK_Y) - h, w, h, gap: 300, dim: true })
   }
   spawn(s)
   collect(s)
@@ -615,6 +623,8 @@ function spawn(s: State) {
     return arrival > from && arrival < p.at + p.w + 500
   })) return
   if (s.chapter.serve && arrival > s.chapter.serve.from - 400) return
+  // Das letzte Stück ist nur noch Gehen.
+  if (s.chapter.pace && arrival > s.chapter.pace.at(-1)!.at - 700) return
   const halt = (s.chapter.sling ?? s.chapter.still)?.at ?? s.chapter.leftUntil
   const { sneak } = s.chapter
   if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return

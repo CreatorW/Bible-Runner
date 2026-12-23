@@ -1,0 +1,81 @@
+import type { Chapter } from '../chapter.ts'
+
+export const RIDE = 6000
+export const TEMPLE = 8000
+export const EVENING = 17000
+export const ROOM = 24850
+export const SUPPER = 26000
+
+export const jerusalem: Chapter = {
+  number: 20,
+  title: 'Jerusalem',
+  scene: 'Johannes läuft nach rechts vom Ölberg durch den Tempelhof und die abendlichen Gassen bis in den Saal, in dem Jesus das Abendmahl feiert',
+  sections: [{ name: 'Einzug', end: TEMPLE }, { name: 'Tempel', end: EVENING }, { name: 'Abendmahl', end: SUPPER }],
+  intro: [
+    { text: 'Jesus geht nach Jerusalem. Er weiß, was dort geschehen wird, und er geht trotzdem.', source: 'Lukas 18,31–33' },
+    { text: 'Auf einem jungen Esel reitet er vom Ölberg hinunter. Viele freuen sich und loben Gott.', source: 'Lukas 19,35–37' },
+    { text: 'Du bist Johannes, ein Jünger. Die Leute legen ihre Mäntel für Jesus auf den Weg.', source: 'Lukas 19,36', action: 'Tippe, um Mäntel hinzulegen' },
+    { text: 'Erst ist alles laut und schnell, dann wird es immer stiller. Finde diese sechs Dinge.', source: '', finds: true },
+  ],
+  story: [
+    { at: 0, text: 'Alle rufen: Gelobt sei der König, der im Namen des Herrn kommt!', source: 'Lukas 19,38' },
+    { at: 5900, text: 'Als Jesus die Stadt sieht, weint er. Sie erkennt nicht, dass Gott zu ihr kommt.', source: 'Lukas 19,41–44' },
+    { at: TEMPLE, text: 'Jesus geht in den Tempel. Dort wird laut gekauft und verkauft.', source: 'Lukas 19,45 und Markus 11,15' },
+    { at: 9900, text: 'Jesus treibt die Händler hinaus: Mein Haus soll ein Haus zum Beten sein!', source: 'Lukas 19,45–46' },
+    { at: 13500, text: 'Jeden Tag lehrt Jesus im Tempel, und das Volk hört ihm gern zu.', source: 'Lukas 19,47–48' },
+    { at: 15600, text: 'Aber die Mächtigen wollen Jesus töten. Und Judas, sein Freund, verrät ihn für Geld.', source: 'Lukas 22,2–6' },
+    { at: EVENING, text: 'Petrus und Johannes gehen los. Folge dem Mann mit dem Wasserkrug!', source: 'Lukas 22,8–13' },
+    { at: 18900, text: 'Beim Passafest denkt Israel daran, wie Gott es aus Ägypten befreit hat.', source: '2. Mose 12,14 und Lukas 22,7' },
+    { at: 23000, text: 'Der Hausherr zeigt ihnen oben im Haus einen großen Raum.', source: 'Lukas 22,12' },
+    { at: 24500, text: 'Als es so weit ist, setzt sich Jesus mit seinen Freunden an den Tisch.', source: 'Lukas 22,14' },
+    { at: 25150, text: 'Jesus dankt, bricht das Brot und sagt: Das ist mein Leib, für euch gegeben.', source: 'Lukas 22,19' },
+  ],
+  finds: [
+    { name: 'Palmzweig', sprite: 'palmBranch', at: 1700, text: 'Ein Palmzweig! Damit laufen die Leute Jesus entgegen und jubeln.', source: 'Johannes 12,13' },
+    { name: 'Mantel', sprite: 'cloak', at: 5250, text: 'Ein Mantel! Wie ein Teppich für einen König liegt er auf dem Weg.', source: 'Lukas 19,36' },
+    { name: 'Taube', sprite: 'whiteDove', at: 10500, text: 'Eine Taube! Arme Menschen kaufen sie im Tempel für ihr Opfer.', source: 'Markus 11,15 und 3. Mose 5,7' },
+    { name: 'Münzen', sprite: 'coins', at: 14500, text: 'Zwei kleine Münzen! Eine arme Witwe gibt alles, was sie hat. Jesus sieht das.', source: 'Lukas 21,1–4' },
+    { name: 'Krug', sprite: 'waterJar', at: 19500, text: 'Ein Wasserkrug! Alles ist genau so, wie Jesus es vorher gesagt hat.', source: 'Lukas 22,10–13' },
+    { name: 'Kelch', sprite: 'wineCup', at: 24050, y: 8, text: 'Ein Kelch! Jesus sagt: Das ist der neue Bund in meinem Blut, für euch vergossen.', source: 'Lukas 22,20' },
+  ],
+  questions: [
+    {
+      text: 'Könige reiten oft auf starken Pferden. Warum kommt Jesus auf einem Esel?',
+      answers: ['Er kommt und bringt Frieden', 'Er findet kein Pferd'], right: 0,
+      yes: { text: 'Richtig! Gott hatte es versprochen: Dein König kommt zu dir, demütig, auf einem Esel.', source: 'Sacharja 9,9–10' },
+      no: 'Noch nicht ganz: Jesus hat den Esel selbst holen lassen. Was für ein König will er sein?',
+    },
+    {
+      text: 'Petrus und Johannes sollen das Passamahl vorbereiten. Wie finden sie das Haus?',
+      answers: ['Sie fragen bei den Wachen', 'Ein Mann mit Krug zeigt es'], right: 1,
+      yes: { text: 'Richtig! Jesus sagt: Ein Mann mit einem Wasserkrug kommt euch entgegen. Geht ihm nach!', source: 'Lukas 22,8–10' },
+      no: 'Noch nicht ganz: Jesus weiß schon, wen sie in der Stadt treffen. Was trägt er wohl?',
+    },
+  ],
+  goal: { text: 'Geschafft! Du bist mit am Tisch. Jesus sagt: Tut das, um an mich zu denken.', source: 'Lukas 22,19' },
+  treasure: [
+    { text: 'Noah, Abraham, Sinai, David: Immer wieder schloss Gott einen Bund. Und er versprach einen neuen.', source: 'Jeremia 31,31' },
+    { text: 'Beim ersten Passa starb ein Lamm, und Israel war geschützt. Jetzt ist Jesus das Lamm.', source: '2. Mose 12,13 und 1. Korinther 5,7' },
+    { text: 'Im neuen Bund sagt Gott: Ich vergebe euch. Dafür gab Jesus am Kreuz sein Leben, auch für dich.', source: 'Jeremia 31,34 und Matthäus 26,28' },
+  ],
+  treasureSprite: 'wineCup',
+  pace: [{ at: 0, speed: 8 }, { at: 20000, speed: 6 }, { at: 24300, speed: 6 }, { at: 25000, speed: 3 }],
+  forks: [{ at: 18250, up: true, kind: 'jar' }, { at: 20030, up: false, kind: 'jar' }, { at: 22450, up: true, kind: 'jar' }],
+  platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
+  tricks: [
+    { at: 2900, hint: 'Steil geht es den Ölberg hinunter! Steine rollen mit.', parts: [
+      { t: 76, kind: 'rockfall', roll: 3 }, { t: 111, pit: 20 }, { t: 160, kind: 'rockfall', roll: 6 }, { t: 194, kind: 'stump' }, { t: 226, kind: 'boulder' },
+    ] },
+    { at: 11700, hint: 'Tische kippen, Tauben fliegen, Schafe rennen davon!', parts: [
+      { t: 76, kind: 'stall' }, { t: 112, kind: 'whiteDove', hop: 1 }, { t: 146, kind: 'sheep', roll: 4 }, { t: 183, kind: 'whiteDove', hop: 0 }, { t: 219, kind: 'stall' },
+    ] },
+    { at: 20600, hint: 'Über die Treppen zwischen den Häusern!', parts: [
+      { t: 80, pit: 100 }, { t: 93, step: 24, y: 108 }, { t: 136, step: 22, y: 74 }, { t: 224, kind: 'cart' },
+    ] },
+  ],
+  obstacles: [
+    ['rock', 'bush', 'stump', 'boulder'],
+    ['stall', 'jars', 'sheep', 'cart'],
+    ['jar', 'jars', 'bricks', 'cart'],
+  ],
+}

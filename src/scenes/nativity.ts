@@ -1,10 +1,9 @@
 import { CHOIR, GLORY, MANGER, TOWN } from '../chapters/nativity.ts'
-import { ACTION_TAPS, FORK_W, FORK_Y, GROUND, HERO_X, W, type State } from '../game.ts'
+import { ACTION_TAPS, FORK_Y, W, type State } from '../game.ts'
 import { HORIZON, NIGHT, clamp, hash, mix, type Painter, type RGB, type Scene } from '../paint.ts'
+import { guide } from './guide.ts'
 
 const GOLD: RGB[] = [[88, 72, 118], [150, 108, 128], [214, 160, 118], [250, 212, 140]]
-/** So weit läuft der Freund mit der Laterne voraus. */
-const AHEAD = 235
 
 export function nativityScene({ g, calm, view, box, bands, stars, moon, hills, ground, sprite }: Painter): Scene {
   /** Der Glanz Gottes beim Engel und beim Chor (Lk 2,9.13) */
@@ -115,27 +114,6 @@ export function nativityScene({ g, calm, view, box, bands, stars, moon, hills, g
     if (s.mode === 'end') for (const [i, who] of (['masonB', 'childB'] as const).entries()) sprite(who, x - 44 - i * 30, HORIZON - (i ? 28 : 42))
   }
 
-  /** Der Freund wartet vor jeder Gabelung und nimmt den sicheren Weg. */
-  function friend(s: State) {
-    for (const { at, up } of s.chapter.forks!) {
-      const waiting = at - 170 - s.dist
-      const passed = Math.max(0, s.dist + AHEAD - at - FORK_W - 60)
-      const x = Math.max(HERO_X + waiting, HERO_X + AHEAD + passed * 0.9)
-      if (x > W + 20 || s.dist > at + FORK_W + 500) continue
-      // Seine Strecke vor der Kante bestimmt den Sprung.
-      const front = s.dist + x - HERO_X - at
-      const rise = clamp((front + 90) / 90)
-      const fall = clamp((front - FORK_W) / 70)
-      const lift = GROUND - FORK_Y
-      const y = up ? 92 - lift * rise * (1 - fall) - Math.sin(Math.PI * rise) * 26 * (rise < 1 ? 1 : 0) : 92
-      const moving = x < HERO_X + waiting + 1 ? 'B' : Math.floor(s.frame / 5) % 2 ? 'A' : 'B'
-      const flicker = calm ? 0 : Math.floor(s.frame / 8) % 2 * 4
-      glow(x + 34, y + 26, 74 + flicker, 1.3)
-      sprite(`mason${s.mode === 'run' ? moving : 'B'}`, x, y)
-      sprite('lantern', x + 24, y + 22)
-    }
-  }
-
   return {
     pit: '#120d26',
     back(s) {
@@ -163,7 +141,11 @@ export function nativityScene({ g, calm, view, box, bands, stars, moon, hills, g
     front(s) {
       const running = s.mode === 'run' || (s.mode === 'end' && s.x < 480)
       const frame = running && Math.floor(s.frame / 5) % 2 ? 'A' : 'B'
-      friend(s)
+      guide(s, (x, y, pose) => {
+        glow(x + 34, y + 26, 74 + (calm ? 0 : Math.floor(s.frame / 8) % 2 * 4), 1.3)
+        sprite(`mason${pose}`, x, y)
+        sprite('lantern', x + 24, y + 22)
+      })
       if (!s.hurt || Math.floor(s.hurt / 5) % 2 === 0) sprite(`shepherd${frame}`, s.x, s.y)
     },
   }

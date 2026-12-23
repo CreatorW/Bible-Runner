@@ -7,6 +7,7 @@ import { babelScene } from './scenes/babel.ts'
 import { abrahamScene } from './scenes/abraham.ts'
 import { jacobScene } from './scenes/jacob.ts'
 import { ministryScene } from './scenes/ministry.ts'
+import { jerusalemScene } from './scenes/jerusalem.ts'
 import { nativityScene } from './scenes/nativity.ts'
 import { nehemiahScene } from './scenes/nehemiah.ts'
 import { danielScene } from './scenes/daniel.ts'
@@ -25,7 +26,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter), 15: jonahScene(painter), 16: danielScene(painter), 17: nehemiahScene(painter), 18: nativityScene(painter), 19: ministryScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter), 15: jonahScene(painter), 16: danielScene(painter), 17: nehemiahScene(painter), 18: nativityScene(painter), 19: ministryScene(painter), 20: jerusalemScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
