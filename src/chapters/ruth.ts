@@ -53,6 +53,11 @@ export const ruth: Chapter = {
       no: 'Noch nicht ganz: Boas hat gehört, wie gut Rut zu Noomi ist. Wie behandelt er sie wohl?',
     },
   ],
+  rescue: [
+    { text: 'Mit wem geht Rut nach Bethlehem?', answers: ['Mit Noomi', 'Mit Sara'], right: 0, source: 'Rut 1,22' },
+    { text: 'Was sammelt Rut auf dem Feld?', answers: ['Steine', 'Ähren'], right: 1, source: 'Rut 2,17' },
+    { text: 'Wie heißt der Sohn von Rut und Boas?', answers: ['Obed', 'Josef'], right: 0, source: 'Rut 4,17' },
+  ],
   goal: { text: 'Geschafft! Rut kam als Fremde. Jetzt hat sie eine Familie und gehört zu Gottes Volk.', source: 'Rut 2,12 und 4,13–15' },
   treasure: [
     { text: 'Boas war ein Löser. Er bezahlte, damit Rut und Noomi wieder ein Zuhause hatten.', source: 'Rut 4,9–10' },
@@ -67,20 +72,19 @@ export const ruth: Chapter = {
     grace: { text: 'Boas lässt extra Ähren für Rut liegen. Jetzt hat sie genug!', source: 'Rut 2,15–16' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2500, hint: 'Der steile Weg aus Moab! Ein Stein rollt dir entgegen.', parts: [
-      { t: 76, pit: 18 }, { t: 118, kind: 'boulder' }, { t: 154, pit: 22 }, { t: 202, kind: 'rockfall', roll: 5 }, { t: 238, kind: 'bush' }, { t: 274, kind: 'rockfall', hop: 1 },
+  tricks: [    { at: 2500, hint: 'Noomi und Rut gehen zurück ins Land Juda. Der Weg ist steil!', source: 'Rut 1,7', parts: [
+      { t: 76, pit: 18 }, { t: 118, kind: 'boulder' }, { t: 154, pit: 22 }, { t: 202, kind: 'rockfall', roll: 5 }, { t: 238, kind: 'bush' }, { t: 274, kind: 'rock' },
     ] },
-    { at: 5850, hint: 'Über den Bach nach Juda! Der letzte Stein hebt dich ans Ufer.', parts: [
-      { t: 80, pit: 136 }, { t: 92, step: 22, y: 122 }, { t: 132, step: 22, y: 106 }, { t: 172, step: 28, y: 116, lift: 36 },
+    { at: 5850, hint: 'Noomi sagt: Kehr um! Aber Rut geht mit, Schritt für Schritt.', source: 'Rut 1,15–16', parts: [
+      { t: 80, pit: 130 }, { t: 92, step: 22, y: 122 }, { t: 132, step: 22, y: 106 }, { t: 172, step: 22, y: 116 },
     ] },
-    { at: 11700, hint: 'Erntezeit! Zwischen den Garben kommen Karren.', parts: [
+    { at: 11700, hint: 'Rut sammelt hinter den Schnittern her! Zwischen den Garben kommen Karren.', source: 'Rut 2,7', parts: [
       { t: 76, kind: 'sheaf' }, { t: 114, kind: 'cart', roll: 4 }, { t: 152, kind: 'sheaf' }, { t: 187, kind: 'cart', roll: 6 },
     ] },
-    { at: 17550, hint: 'Gedränge am Stadttor! Karren kommen verschieden schnell.', parts: [
+    { at: 17550, hint: 'Rut trägt ihr Korn in die Stadt! Vorsicht, Karren.', source: 'Rut 2,18', parts: [
       { t: 76, kind: 'cart', roll: 5 }, { t: 111, kind: 'jars' }, { t: 147, kind: 'cart', roll: 2 },
     ] },
-    { at: 20600, hint: 'Felsstufen hinauf nach Bethlehem! Hoch, höher und weit hinunter.', parts: [
+    { at: 20600, hint: 'Rut geht hinunter zur Tenne! Über die Felsstufen und dann weit hinab.', source: 'Rut 3,6', parts: [
       { t: 80, pit: 96 }, { t: 93, step: 22, y: 106 }, { t: 134, step: 20, y: 74 }, { t: 222, kind: 'jars' },
     ] },
   ],

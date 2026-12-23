@@ -48,6 +48,11 @@ export const solomon: Chapter = {
       no: 'Noch nicht ganz: Das raten ihm seine jungen Freunde. Was werden die Leute dann wohl tun?',
     },
   ],
+  rescue: [
+    { text: 'Aus welchem Holz wird der Tempel gebaut?', answers: ['Aus Zedern vom Libanon', 'Aus Palmen'], right: 0, source: '1. Könige 5,20' },
+    { text: 'Wie lange wird am Tempel gebaut?', answers: ['Sieben Tage', 'Sieben Jahre'], right: 1, source: '1. Könige 6,38' },
+    { text: 'Wer besucht Salomo mit vielen Kamelen?', answers: ['Die Königin von Saba', 'Der Pharao'], right: 0, source: '1. Könige 10,1–2' },
+  ],
   goal: { text: 'Geschafft! Das Reich ist zerrissen. Aber Gottes Versprechen an David bleibt ganz.', source: '1. Könige 11,36' },
   treasure: [
     { text: 'Salomo war weiser als alle anderen. Trotzdem ist sein Herz von Gott weggelaufen.', source: '1. Könige 5,11 und 11,4' },
@@ -59,20 +64,19 @@ export const solomon: Chapter = {
     { at: 17800, w: 260, y: 84 },
     { at: 18120, w: 700, y: 30, over: true }, { at: 18960, w: 700, y: 30, over: true }, { at: 19800, w: 560, y: 30, over: true }, { at: 20500, w: 500, y: 30, over: true },
   ],
-  tricks: [
-    { at: 2900, hint: 'Zedernstämme! Jeder rollt anders schnell.', parts: [
+  tricks: [    { at: 2900, hint: 'Im Libanon werden Zedern gefällt! Jeder Stamm rollt anders schnell.', source: '1. Könige 5,20', parts: [
       { t: 76, kind: 'log', roll: 3 }, { t: 112, kind: 'log', roll: 6 }, { t: 150, pit: 22 }, { t: 200, kind: 'log', roll: 2 },
     ] },
-    { at: 5850, hint: 'Zedern aus dem Libanon! Stämme, Krüge und ein Graben.', parts: [
+    { at: 5850, hint: 'Das Holz kommt übers Meer und dann nach Jerusalem!', source: '1. Könige 5,23 und 2. Chronik 2,15', parts: [
       { t: 76, kind: 'log', roll: 5 }, { t: 111, kind: 'jars' }, { t: 146, pit: 18 }, { t: 192, kind: 'log', roll: 2 }, { t: 227, kind: 'boulder' },
     ] },
-    { at: 11700, hint: 'Die Baustelle! Über das Holz springen, unter den Tüchern nur laufen.', parts: [
+    { at: 11700, hint: 'Der Tempel wird gebaut! Über das Holz springen, unter den Tüchern nur laufen.', source: '1. Könige 6,14–15', parts: [
       { t: 76, kind: 'planks' }, { t: 114, kind: 'banner' }, { t: 152, kind: 'boulder' }, { t: 190, kind: 'banner' }, { t: 226, kind: 'planks' },
     ] },
-    { at: 14650, hint: 'Der Kran hebt dich hinauf! Dann über die Mauern weiter.', parts: [
-      { t: 80, pit: 140 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 22, y: 62 }, { t: 182, step: 22, y: 96 },
+    { at: 14650, hint: 'Die Königin von Saba kommt! Ihre Kamele tragen Gewürze, Gold und Edelsteine.', source: '1. Könige 10,1–2', parts: [
+      { t: 76, kind: 'camel', roll: 1 }, { t: 112, kind: 'camel', roll: 2 }, { t: 148, kind: 'jars' }, { t: 184, kind: 'camel', roll: 4 },
     ] },
-    { at: 21400, hint: 'Risse im ganzen Land! Sie kommen immer schneller hintereinander.', parts: [
+    { at: 21400, hint: 'Zehn Stämme reißen sich los! Die Risse kommen immer schneller.', source: '1. Könige 11,31', parts: [
       { t: 76, pit: 22 }, { t: 124, pit: 19 }, { t: 168, pit: 16 }, { t: 207, pit: 13 },
     ] },
   ],

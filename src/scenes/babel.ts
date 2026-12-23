@@ -151,6 +151,16 @@ export function babelScene({ g, calm, view, box, bands, stars, clouds, hills, tr
       box('#181436', 0, view.top, W, view.bottom - view.top)
       g.globalAlpha = 1
     },
+    platform(s, { x, w, y }) {
+      // Gemauerte Stockwerke, vom Boden bis zur Stufe
+      const bottom = s.pits.some(p => x > p.x && x < p.x + p.w) ? view.bottom : HORIZON + 6
+      box('#b5654a', x + 4, y + 6, w - 8, bottom - y - 6)
+      for (let row = 0, at = y + 16; at < bottom; row++, at += 12) {
+        box('#8c4a3a', x + 4, at, w - 8, 2)
+        for (let dx = row & 1 ? 14 : 26; dx < w - 8; dx += 24) box('#8c4a3a', x + dx, at - 10, 2, 10)
+      }
+      box('#d98a62', x, y, w, 8)
+    },
     front: people,
   }
 }

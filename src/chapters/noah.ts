@@ -46,6 +46,11 @@ export const noah: Chapter = {
       no: 'Noch nicht ganz: Noah muss sich nicht selbst retten. Wer passt auf alle in der Arche auf?',
     },
   ],
+  rescue: [
+    { text: 'Womit wird die Arche dicht gemacht?', answers: ['Mit Pech', 'Mit Wolle'], right: 0, source: '1. Mose 6,14' },
+    { text: 'Was bringt die Taube zu Noah zurück?', answers: ['Eine Feder', 'Ein Ölblatt'], right: 1, source: '1. Mose 8,11' },
+    { text: 'Was setzt Gott als Zeichen in die Wolken?', answers: ['Seinen Bogen', 'Einen Stern'], right: 0, source: '1. Mose 9,13' },
+  ],
   goal: { text: 'Geschafft! Nie wieder soll eine Flut die ganze Erde zerstören. Daran erinnert der Regenbogen.', source: '1. Mose 9,11–15' },
   treasure: [
     { text: 'Gott schließt einen Bund mit Noah und mit allen Tieren. Ein Bund ist ein Versprechen, das bleibt.', source: '1. Mose 9,9–11' },
@@ -53,23 +58,22 @@ export const noah: Chapter = {
     { text: 'Jesus starb am Kreuz, damit wir zu Gott kommen können. Wer ihm vertraut, ist sicher wie Noah in der Arche.', source: '1. Petrus 3,18–21' },
   ],
   treasureSprite: 'rainbow',
-  tricks: [
-    { at: 2900, hint: 'Baumstämme rollen heran! Landen und gleich wieder springen.', parts: [
+  tricks: [    { at: 2900, hint: 'Gott sagt: Bau eine Arche aus Holz! Die Stämme rollen heran.', source: '1. Mose 6,14', parts: [
       { t: 76, kind: 'log', roll: 3 }, { t: 118, kind: 'log', roll: 3 }, { t: 162, kind: 'planks' }, { t: 200, kind: 'log', roll: 5 },
     ] },
-    { at: 5850, hint: 'Eimer schwingen am Seil, und ein Stamm rollt darunter durch!', parts: [
+    { at: 5850, hint: 'Pech für innen und außen! Die Eimer hängen am Seil.', source: '1. Mose 6,14', parts: [
       { t: 76, kind: 'bucket', hop: 0 }, { t: 112, kind: 'log', roll: 3 }, { t: 148, kind: 'bucket', hop: 1 }, { t: 184, kind: 'planks' }, { t: 220, kind: 'log', roll: 5 },
     ] },
-    { at: 11700, hint: 'Wasser bricht aus der Erde! Spring über Gräben und Quellen.', parts: [
+    { at: 11700, hint: 'Die Quellen der Tiefe brechen auf! Spring über das Wasser.', source: '1. Mose 7,11', parts: [
       { t: 76, pit: 20 }, { t: 124, kind: 'fountain' }, { t: 160, pit: 24 }, { t: 212, kind: 'fountain' },
     ] },
-    { at: 14650, hint: 'Treibholz! Die Balken sinken, sobald du darauf stehst.', parts: [
-      { t: 80, pit: 136 }, { t: 92, step: 24, y: 112, lift: -14 }, { t: 136, step: 24, y: 102, lift: -14 }, { t: 180, step: 24, y: 92, lift: -14 },
+    { at: 14650, hint: 'Immer zwei und zwei! Kamele und Elefanten kommen dir entgegen.', source: '1. Mose 7,8–9', parts: [
+      { t: 76, kind: 'camel', roll: 1 }, { t: 111, kind: 'camel', roll: 1 }, { t: 148, kind: 'elephant', roll: 3 }, { t: 184, kind: 'elephant', roll: 3 },
     ] },
-    { at: 20600, hint: 'Pfützen unter Zweigen! Tippe kurz, und erst am Ende lang.', parts: [
+    { at: 20600, hint: 'Das Wasser geht zurück! Nur noch Pfützen: Tippe kurz, und erst am Ende lang.', source: '1. Mose 8,13', parts: [
       { t: 76, pit: 11 }, { t: 74, kind: 'vine', hang: 30 }, { t: 120, pit: 11 }, { t: 118, kind: 'vine', hang: 30 }, { t: 164, pit: 25 },
     ] },
-    { at: 23750, hint: 'Schlamm und Äste nach der Flut! Kurz, weit, kurz.', parts: [
+    { at: 23750, hint: 'Endlich hinaus aus der Arche! Unter den Zweigen nur kurz tippen.', source: '1. Mose 8,18–19', parts: [
       { t: 76, kind: 'stump' }, { t: 74, kind: 'vine', hang: 30 }, { t: 118, pit: 24 }, { t: 170, kind: 'rock' }, { t: 168, kind: 'vine', hang: 30 },
     ] },
   ],

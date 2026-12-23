@@ -52,6 +52,11 @@ export const exodus: Chapter = {
       parts: true,
     },
   ],
+  rescue: [
+    { text: 'Was leuchtet Israel in der Nacht voran?', answers: ['Der Mond', 'Eine Feuersäule'], right: 1, source: '2. Mose 13,21' },
+    { text: 'Warum ist das Brot flach?', answers: ['Der Teig hatte keine Zeit aufzugehen', 'Es gab keinen Ofen'], right: 0, source: '2. Mose 12,39' },
+    { text: 'Was hebt Mose hoch, bevor sich das Meer teilt?', answers: ['Ein Schwert', 'Seinen Stab'], right: 1, source: '2. Mose 14,16' },
+  ],
   goal: { text: 'Frei! Ihr seid sicher am anderen Ufer. Doch was glänzt da? Ein Schatz!', source: '2. Mose 14,29' },
   treasure: [
     { text: 'Weißt du noch? Das Blut des Lammes an der Tür hat Israel in der Passahnacht beschützt.', source: '2. Mose 12,13' },
@@ -59,33 +64,32 @@ export const exodus: Chapter = {
     { text: 'Jesus gab sein Leben für uns. So wie Gott Israel aus Ägypten befreite, macht Jesus uns frei von Schuld und Tod.', source: '1. Korinther 5,7' },
   ],
   treasureSprite: 'lamb',
-  tricks: [
-    { at: 5300, hint: 'Tücher hängen über der Gasse! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
+  tricks: [    { at: 5300, hint: 'Mitten in der Nacht geht es los! Tippe unter den Tüchern nur ganz kurz.', source: '2. Mose 12,31–34', parts: [
       { t: 76, kind: 'bricks' }, { t: 74, kind: 'banner', hang: 30 }, { t: 122, kind: 'jars' }, { t: 160, kind: 'banner' },
     ] },
-    { at: 8650, hint: 'Aufbruch in die Wüste! Skorpione und Risse im Boden.', parts: [
+    { at: 8650, hint: 'Gott führt euch den Umweg durch die Wüste zum Schilfmeer.', source: '2. Mose 13,18', parts: [
       { t: 76, kind: 'scorpion', roll: 2 }, { t: 112, pit: 20 }, { t: 160, kind: 'boulder' }, { t: 196, kind: 'scorpion', roll: 5 },
     ] },
-    { at: 12000, hint: 'Risse im Wüstenboden! Spring von Insel zu Insel.', parts: [
+    { at: 12000, hint: 'Der Pharao denkt: Sie haben sich in der Wüste verirrt! Spring weiter.', source: '2. Mose 14,3', parts: [
       { t: 76, pit: 22 }, { t: 120, pit: 20 }, { t: 166, kind: 'boulder' },
     ] },
-    { at: 15200, hint: 'Der Weg bricht ab! Die Felsen geben nach, spring sofort weiter.', parts: [
-      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    { at: 15200, hint: 'Sechshundert Streitwagen jagen hinter euch her! Schnell ans Meer.', source: '2. Mose 14,7–9', parts: [
+      { t: 76, kind: 'boulder' }, { t: 112, kind: 'bush' }, { t: 148, kind: 'scorpion', roll: 4 },
     ] },
-    { at: 19750, hint: 'Zwischen den Wasserwänden! Korallen, Risse und Fische im Wechsel.', parts: [
-      { t: 76, kind: 'tallCoral' }, { t: 112, pit: 16 }, { t: 156, kind: 'fish', hop: 1 }, { t: 191, kind: 'coral' }, { t: 226, pit: 22 }, { t: 276, kind: 'tallCoral' },
+    { at: 19750, hint: 'Rechts und links steht das Wasser wie eine Mauer! Lauft auf dem Trockenen.', source: '2. Mose 14,22', parts: [
+      { t: 76, kind: 'tallCoral' }, { t: 111, kind: 'coral' }, { t: 147, kind: 'tallCoral' }, { t: 181, kind: 'coral' }, { t: 217, kind: 'tallCoral' }, { t: 252, kind: 'coral' },
     ] },
-    { at: 24400, hint: 'Springende Fische! Unter den hohen durch, über die tiefen springen.', parts: [
-      { t: 76, kind: 'fish', hop: 0 }, { t: 116, kind: 'fish', hop: 1 }, { t: 154, kind: 'tallCoral' }, { t: 196, kind: 'fish', hop: 1 },
+    { at: 24400, hint: 'Die Wolke steht zwischen euch und dem Heer! Die ganze Nacht geht es weiter.', source: '2. Mose 14,20–21', parts: [
+      { t: 76, kind: 'coral' }, { t: 111, kind: 'tallCoral' }, { t: 147, kind: 'rock' }, { t: 182, kind: 'tallCoral' },
     ] },
-    { at: 27600, hint: 'Das andere Ufer ist nah! Die Felsen heben dich hinauf.', parts: [
-      { t: 80, pit: 144 }, { t: 92, step: 28, y: 120, lift: 36 }, { t: 142, step: 28, y: 80, lift: 36 }, { t: 192, step: 24, y: 110 }, { t: 262, kind: 'tallCoral' },
+    { at: 27600, hint: 'Gott bremst die Wagen! Spring über die Trümmer, gleich seid ihr drüben.', source: '2. Mose 14,25', parts: [
+      { t: 76, kind: 'cart', roll: 4 }, { t: 112, kind: 'tallCoral' }, { t: 148, kind: 'cart', roll: 2 }, { t: 184, kind: 'coral' },
     ] },
   ],
   obstacles: [
     ['jar', 'jars', 'bricks', 'pillar', 'bird', 'banner'],
     ['bush', 'rock', 'boulder', 'bird', 'scorpion'],
-    ['coral', 'tallCoral', 'fish', 'fish'],
+    ['coral', 'tallCoral', 'rock'],
   ],
   chase: {
     from: [DESERT + 1500, SEA + 2500], until: STUCK,
@@ -97,13 +101,13 @@ export const exodus: Chapter = {
     story: [{ at: 0, text: 'Die Ägypter jagen euch mitten ins Meer nach. Dreimal wird es knapp!', source: '2. Mose 14,23' }],
     tricks: [
       { at: 1000, hint: 'Eins von drei! Die Wagen jagen heran.', parts: [
-        { t: 76, kind: 'coral' }, { t: 114, kind: 'tallCoral' }, { t: 152, pit: 18 }, { t: 196, kind: 'coral' },
+        { t: 76, kind: 'coral' }, { t: 114, kind: 'tallCoral' }, { t: 150, kind: 'coral' }, { t: 185, kind: 'tallCoral' },
       ] },
-      { at: 3500, hint: 'Zwei von drei! Unter den hohen Fischen durch, über die tiefen springen.', parts: [
-        { t: 76, kind: 'fish', hop: 1 }, { t: 110, pit: 20 }, { t: 158, kind: 'tallCoral' }, { t: 194, kind: 'fish', hop: 0 },
+      { at: 3500, hint: 'Zwei von drei! Immer weiter auf dem trockenen Boden.', parts: [
+        { t: 76, kind: 'tallCoral' }, { t: 111, kind: 'rock' }, { t: 145, kind: 'coral' }, { t: 181, kind: 'tallCoral' }, { t: 217, kind: 'coral' },
       ] },
       { at: 6000, hint: 'Drei von drei! Noch einmal alles geben.', parts: [
-        { t: 76, kind: 'coral' }, { t: 111, pit: 14 }, { t: 154, kind: 'tallCoral' }, { t: 189, pit: 22 }, { t: 240, kind: 'coral' },
+        { t: 76, kind: 'coral' }, { t: 110, kind: 'rock' }, { t: 145, kind: 'tallCoral' }, { t: 180, kind: 'coral' }, { t: 214, kind: 'tallCoral' }, { t: 250, kind: 'coral' },
       ] },
     ],
     done: { text: 'Mose sagt: Habt keine Angst! Der HERR kämpft für euch.', source: '2. Mose 14,13–14' },

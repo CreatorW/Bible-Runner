@@ -49,6 +49,11 @@ export const joseph: Chapter = {
       no: 'Noch nicht ganz: Josef könnte sich rächen. Aber würde dann irgendetwas wieder gut?',
     },
   ],
+  rescue: [
+    { text: 'Für wie viel wird Josef verkauft?', answers: ['Für zwanzig Silberstücke', 'Für einen Sack Korn'], right: 0, source: '1. Mose 37,28' },
+    { text: 'Wie viele fette Kühe sieht der Pharao im Traum?', answers: ['Zwei', 'Sieben'], right: 1, source: '1. Mose 41,2' },
+    { text: 'Was tut Josef, als er seine Brüder wiedersieht?', answers: ['Er vergibt ihnen', 'Er sperrt sie für immer ein'], right: 0, source: '1. Mose 45,4–15' },
+  ],
   goal: { text: 'Geschafft! Josef wurde verkauft und eingesperrt. Aber durch ihn hat Gott viele Menschen gerettet.', source: '1. Mose 50,20' },
   treasure: [
     { text: 'Josef sagt zu seinen Brüdern: Ihr wolltet mir Böses tun, aber Gott hat Gutes daraus gemacht.', source: '1. Mose 50,20' },
@@ -59,17 +64,16 @@ export const joseph: Chapter = {
   sparks: [9000, 9400, 9800, 11150, 13790, 14800, 15200, 15600, 16000],
   sparkName: 'Korn',
   platforms: [{ at: 4760, w: 440, y: 84 }, { at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2700, hint: 'Die Grube! In der Mitte steht ein Stein. Spring darauf und gleich weiter.', parts: [
-      { t: 80, pit: 72 }, { t: 100, step: 20, y: 116 }, { t: 192, kind: 'rock' }, { t: 226, pit: 24 },
+  tricks: [    { at: 2700, hint: 'Die Karawane zieht nach Ägypten! Kamele, beladen mit Gewürzen.', source: '1. Mose 37,25', parts: [
+      { t: 76, kind: 'camel', roll: 2 }, { t: 112, kind: 'jars' }, { t: 148, kind: 'camel', roll: 4 }, { t: 184, kind: 'rock' },
     ] },
-    { at: 11450, hint: 'Ernte! Säcke hüpfen vom Wagen, und ein Karren kommt dir entgegen.', parts: [
-      { t: 76, kind: 'sack', hop: 0 }, { t: 112, kind: 'cart', roll: 5 }, { t: 146, kind: 'sack', hop: 1 }, { t: 180, kind: 'sack', hop: 0 }, { t: 215, kind: 'jars' },
+    { at: 11450, hint: 'So viel Korn wie Sand am Meer! Über Säcke, Krüge und Karren.', source: '1. Mose 41,49', parts: [
+      { t: 76, kind: 'sack' }, { t: 112, kind: 'cart', roll: 5 }, { t: 146, kind: 'sack' }, { t: 181, kind: 'jars' }, { t: 217, kind: 'sack' },
     ] },
-    { at: 17550, hint: 'Der Nil sinkt! Die Steine wackeln unter dir weg.', parts: [
-      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    { at: 17550, hint: 'Wie im Traum: Die mageren Kühe laufen den fetten hinterher!', source: '1. Mose 41,20', parts: [
+      { t: 76, kind: 'cow', roll: 1 }, { t: 111, kind: 'thinCow', roll: 4 }, { t: 147, kind: 'thinCow', roll: 3 },
     ] },
-    { at: 20100, hint: 'Risse in der trockenen Erde! Finde den Takt, der letzte ist breit.', parts: [
+    { at: 20100, hint: 'In allen Ländern ist Hunger! Die Erde ist trocken und rissig.', source: '1. Mose 41,54', parts: [
       { t: 76, pit: 14 }, { t: 114, pit: 14 }, { t: 152, pit: 14 }, { t: 190, pit: 26 }, { t: 240, kind: 'thorns' }, { t: 276, kind: 'tumbleweed', roll: 4 }, { t: 311, kind: 'boulder' },
     ] },
   ],

@@ -53,6 +53,11 @@ export const jerusalem: Chapter = {
       no: 'Noch nicht ganz: Jesus weiß schon, wen sie in der Stadt treffen. Was trägt er wohl?',
     },
   ],
+  rescue: [
+    { text: 'Worauf reitet Jesus in die Stadt?', answers: ['Auf einem Kamel', 'Auf einem Esel'], right: 1, source: 'Matthäus 21,7' },
+    { text: 'Was gibt die arme Witwe?', answers: ['Zwei kleine Münzen', 'Einen Beutel Gold'], right: 0, source: 'Lukas 21,2' },
+    { text: 'Wer verrät Jesus für Geld?', answers: ['Johannes', 'Judas'], right: 1, source: 'Lukas 22,3–5' },
+  ],
   goal: { text: 'Geschafft! Du bist mit am Tisch. Jesus sagt: Tut das, um an mich zu denken.', source: 'Lukas 22,19' },
   treasure: [
     { text: 'Noah, Abraham, Sinai, David: Immer wieder schloss Gott einen Bund. Und er versprach einen neuen.', source: 'Jeremia 31,31' },
@@ -63,23 +68,22 @@ export const jerusalem: Chapter = {
   pace: [{ at: 0, speed: 8 }, { at: 20000, speed: 6 }, { at: 24300, speed: 6 }, { at: 25000, speed: 3 }],
   forks: [{ at: 18250, up: true, kind: 'jar' }, { at: 20030, up: false, kind: 'jar' }, { at: 22450, up: true, kind: 'jar' }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2900, hint: 'Steil geht es den Ölberg hinunter! Steine rollen mit.', parts: [
+  tricks: [    { at: 2900, hint: 'Den Ölberg hinunter! Alle jubeln, und Steine rollen mit.', source: 'Lukas 19,37', parts: [
       { t: 76, kind: 'rockfall', roll: 3 }, { t: 111, pit: 20 }, { t: 160, kind: 'rockfall', roll: 6 }, { t: 194, kind: 'stump' }, { t: 226, kind: 'boulder' },
     ] },
-    { at: 5850, hint: 'Die Straße ist voller Menschen und Zweige!', parts: [
-      { t: 76, kind: 'stump' }, { t: 110, kind: 'sheep', hop: 1 }, { t: 145, kind: 'boulder' }, { t: 181, kind: 'rockfall', roll: 4 }, { t: 216, kind: 'bush' },
+    { at: 5850, hint: 'Sie legen grüne Zweige und Mäntel auf den Weg!', source: 'Markus 11,8', parts: [
+      { t: 76, kind: 'stump' }, { t: 111, kind: 'bush' }, { t: 146, kind: 'boulder' }, { t: 182, kind: 'rockfall', roll: 4 }, { t: 217, kind: 'bush' },
     ] },
-    { at: 8550, hint: 'Tauben und Tische im Tempelhof! Drüber oder drunter durch?', parts: [
+    { at: 8550, hint: 'Tauben, Tische und Tiere im Tempelhof! Drüber oder drunter durch?', source: 'Johannes 2,14 und Markus 11,15', parts: [
       { t: 76, kind: 'whiteDove', hop: 1 }, { t: 110, kind: 'stall' }, { t: 146, kind: 'whiteDove', hop: 0 }, { t: 181, kind: 'sheep', roll: 5 },
     ] },
-    { at: 11700, hint: 'Tische kippen, Tauben fliegen, Schafe rennen davon!', parts: [
+    { at: 11700, hint: 'Jesus stößt die Tische um! Tauben fliegen, Schafe rennen davon.', source: 'Markus 11,15', parts: [
       { t: 76, kind: 'stall' }, { t: 112, kind: 'whiteDove', hop: 1 }, { t: 146, kind: 'sheep', roll: 4 }, { t: 183, kind: 'whiteDove', hop: 0 }, { t: 219, kind: 'stall' },
     ] },
-    { at: 14950, hint: 'Die Stufen am Tempel! Eine hebt dich hoch.', parts: [
-      { t: 80, pit: 140 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 22, y: 62 }, { t: 182, step: 22, y: 100 },
+    { at: 14950, hint: 'Schon früh am Morgen kommen alle zu Jesus in den Tempel!', source: 'Lukas 21,38', parts: [
+      { t: 76, kind: 'jars' }, { t: 112, kind: 'cart', roll: 3 }, { t: 148, kind: 'jars' }, { t: 184, kind: 'cart', roll: 1 },
     ] },
-    { at: 20600, hint: 'Über die Treppen zwischen den Häusern!', parts: [
+    { at: 20600, hint: 'Dem Mann mit dem Krug nach, über die Treppen!', source: 'Lukas 22,10', parts: [
       { t: 80, pit: 100 }, { t: 93, step: 24, y: 108 }, { t: 136, step: 22, y: 74 }, { t: 224, kind: 'cart' },
     ] },
   ],

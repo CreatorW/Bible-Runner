@@ -55,6 +55,11 @@ export const daniel: Chapter = {
       no: 'Noch nicht ganz: Was war Daniel sein Leben lang das Wichtigste?',
     },
   ],
+  rescue: [
+    { text: 'Was essen Daniel und seine Freunde?', answers: ['Das Essen des Königs', 'Gemüse'], right: 1, source: 'Daniel 1,12' },
+    { text: 'Wie viele Männer sieht der König im Feuerofen?', answers: ['Vier', 'Zehn'], right: 0, source: 'Daniel 3,25' },
+    { text: 'Was tut Gott in der Löwengrube?', answers: ['Er lässt die Löwen einschlafen', 'Sein Engel hält den Löwen das Maul zu'], right: 1, source: 'Daniel 6,23' },
+  ],
   goal: { text: 'Geschafft! Gott war immer bei Daniel, in der Fremde und sogar bei den Löwen.', source: 'Daniel 6,23' },
   treasure: [
     { text: 'Gott hat einen neuen Bund versprochen: Er vergibt die Schuld und schreibt sein Wort ins Herz.', source: 'Jeremia 31,31–34' },
@@ -70,20 +75,19 @@ export const daniel: Chapter = {
     done: { text: 'Geschafft! Gott hat seinen Engel geschickt. Kein Löwe hat Daniel etwas getan.', source: 'Daniel 6,23' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2900, hint: 'Ein breiter Fluss! Spring von Stein zu Stein, erst hinauf, dann hinunter.', parts: [
+  tricks: [    { at: 2900, hint: 'An den Flüssen von Babylon! Spring von Stein zu Stein.', source: 'Psalm 137,1', parts: [
       { t: 78, pit: 162 }, { t: 92, step: 16, y: 122 }, { t: 130, step: 16, y: 88 }, { t: 168, step: 16, y: 62 }, { t: 208, step: 14, y: 118 },
     ] },
-    { at: 8550, hint: 'Durch das große Tor! Karren, Tücher und Mauersteine.', parts: [
+    { at: 8550, hint: 'Daniel geht zum König und bittet um Zeit! Quer durch die Stadt.', source: 'Daniel 2,16', parts: [
       { t: 76, kind: 'cart', roll: 4 }, { t: 112, kind: 'banner' }, { t: 146, kind: 'bricks' }, { t: 181, kind: 'cart', roll: 2 },
     ] },
-    { at: 11700, hint: 'Vorbei am Feuerofen! Manche Flammen kommen dir entgegen.', parts: [
+    { at: 11700, hint: 'Der Ofen ist siebenmal heißer als sonst! Manche Flammen kommen dir entgegen.', source: 'Daniel 3,19', parts: [
       { t: 76, kind: 'blaze' }, { t: 109, kind: 'blaze', roll: 4 }, { t: 147, kind: 'blaze' }, { t: 179, kind: 'blaze', roll: 2 }, { t: 216, kind: 'blaze', roll: 5 },
     ] },
-    { at: 14950, hint: 'Die Stufen im Palast! Eine hebt dich hoch, dann weit hinunter.', parts: [
-      { t: 80, pit: 100 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 22, y: 62 },
+    { at: 14950, hint: 'Dreimal am Tag betet Daniel! Drei hohe Sprünge, ganz ruhig im Takt.', source: 'Daniel 6,11', parts: [
+      { t: 76, kind: 'boulder' }, { t: 116, kind: 'boulder' }, { t: 156, kind: 'boulder' },
     ] },
-    { at: 20600, hint: 'Ganz Babylon ist unterwegs! Unter den Tüchern nicht springen.', parts: [
+    { at: 20600, hint: 'Der Brief des Königs geht an alle Völker! Unter den Tüchern nicht springen.', source: 'Daniel 6,26', parts: [
       { t: 76, kind: 'boulder' }, { t: 113, kind: 'cart', roll: 5 }, { t: 150, kind: 'banner' }, { t: 183, pit: 18 }, { t: 226, kind: 'boulder' },
     ] },
   ],

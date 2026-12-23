@@ -25,7 +25,7 @@ import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
 import { noah } from './chapters/noah.ts'
-import { ACTION_TAPS, HEARTS, MAX_SCORE, W, answer, current, newGame, score, step, stillStage, watch, type State } from './game.ts'
+import { ACTION_TAPS, HEARTS, MAX_SCORE, W, answer, current, newGame, rescueQuestion, score, step, stillStage, watch, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
@@ -207,7 +207,11 @@ function telling(s: State): [text: string, source: string] {
     }
     case 'parting': return [s.note!.text, s.note!.source]
     case 'caught': return [chase!.caught, '']
-    case 'retry': return [!s.hearts ? 'Kurz verschnaufen! Vom letzten Kontrollpunkt geht es mit vollen Herzen weiter.' : `Fast! Gleich noch einmal. ${tricks[s.trick]?.hint ?? 'Spring über die Lücke!'}`, '']
+    case 'rescue': {
+      const { text, answers, right, source } = rescueQuestion(s)
+      return s.wrong ? [`Leider falsch. Richtig ist: ${answers[right]}. Das Level beginnt von vorn.`, join(source, 'Tippe für weiter')] : [`Alle Herzen sind weg! Beantworte die Frage, dann läufst du hier weiter. ${text}`, '']
+    }
+    case 'retry': return [!s.hearts ? 'Das war das letzte Herz!' : `Fast! Gleich noch einmal. ${tricks[s.trick]?.hint ?? 'Spring über die Lücke!'}`, '']
     case 'end': {
       if (s.detour) return [goal.text, goal.source]
       if (s.page === 0) return [goal.text, s.modeFrame > 180 ? join(goal.source, s.chapter.walk ? 'Tippe für weiter' : 'Tippe, um die Truhe zu öffnen') : goal.source]
@@ -226,7 +230,7 @@ function telling(s: State): [text: string, source: string] {
     const words = verse.map(([right]) => right)
     return [s.sign && s.sign.at - s.dist < 600 || s.word ? `Welches Wort kommt jetzt? „${[...words.slice(0, s.word), '…'].join(' ')}“` : `Merke dir den Vers: „${words.join(' ')}“`, s.chapter.story[0].source]
   }
-  if (s.trick >= 0) return [tricks[s.trick].hint, '']
+  if (s.trick >= 0) return [tricks[s.trick].hint, tricks[s.trick].source ?? '']
   const line = s.noteFrames > 0 && s.note ? s.note : s.chapter.story.findLast(({ at }) => s.dist >= at)!
   return [line.text, s.chapter.walk && !s.busy ? join(line.source, 'Halte gedrückt, um zu gehen') : line.source]
 }
@@ -262,14 +266,15 @@ function showStatus(s: State) {
   foe.hidden = !run.chased
   foe.style.left = `${done - run.lead * 0.15}%`
   // Wo man nicht scheitern kann, braucht es keine Herzen.
-  hearts.hidden = !run.chapter.obstacles
+  hearts.hidden = !run.chapter.rescue
   hearts.ariaLabel = `${run.hearts} von ${HEARTS} Herzen`
   ;[...hearts.children].forEach((heart, i) => heart.classList.toggle('lost', i >= run.hearts))
   icons.forEach((icon, i) => icon.classList.toggle('found', s.found[i]))
   setText(points, s.chapter.walk ? '' : detour?.item ? `${run.sparks.filter(k => k.got).length}/${run.sparks.length}` : String(score(s)))
   cards.hidden = !(s.mode === 'title' && intro[s.line].finds)
-  choices.hidden = s.mode !== 'quiz' || paused
-  if (s.mode === 'quiz') answers.forEach((button, i) => setText(button, `${i + 1}. ${questions[s.question].answers[i]}`))
+  const question = s.mode === 'quiz' ? questions[s.question] : s.mode === 'rescue' && !s.wrong ? rescueQuestion(s) : null
+  choices.hidden = !question || paused
+  if (question) answers.forEach((button, i) => setText(button, `${i + 1}. ${question.answers[i]}`))
 }
 
 function setPaused(value: boolean) {
@@ -298,7 +303,7 @@ addEventListener('keydown', e => {
   if (e.target instanceof HTMLButtonElement && (e.code === 'Space' || e.code === 'Enter')) return
   if (e.code === 'KeyP' && !e.repeat && !home) return setPaused(!paused)
   if (e.code === 'KeyM' && !e.repeat) return soundButton.click()
-  if (!home && state.mode === 'quiz' && !paused && (e.key === '1' || e.key === '2')) return choose(Number(e.key) - 1)
+  if (!home && (state.mode === 'quiz' || state.mode === 'rescue') && !paused && (e.key === '1' || e.key === '2')) return choose(Number(e.key) - 1)
   if (!JUMP_KEYS.includes(e.code)) return
   e.preventDefault()
   if (e.repeat || levels) return

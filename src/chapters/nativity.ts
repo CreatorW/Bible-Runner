@@ -50,6 +50,11 @@ export const nativity: Chapter = {
       no: 'Noch nicht ganz: Maria und Josef sind nicht im Palast. Was hat der Engel gesagt?',
     },
   ],
+  rescue: [
+    { text: 'In welcher Stadt wird Jesus geboren?', answers: ['In Rom', 'In Bethlehem'], right: 1, source: 'Lukas 2,4–7' },
+    { text: 'Worin liegt das Kind?', answers: ['In einer Krippe', 'In einem goldenen Bett'], right: 0, source: 'Lukas 2,7' },
+    { text: 'Wer erzählt den Hirten von Jesus?', answers: ['Ein Soldat', 'Ein Engel'], right: 1, source: 'Lukas 2,10' },
+  ],
   goal: { text: 'Geschafft! Die Hirten loben Gott und erzählen allen, was sie gesehen haben.', source: 'Lukas 2,17–20' },
   treasure: [
     { text: 'Gott hält sein Wort: Der Sohn Davids ist da! Sein Reich hört niemals auf.', source: 'Lukas 1,32–33 und 2. Samuel 7,16' },
@@ -59,14 +64,13 @@ export const nativity: Chapter = {
   treasureSprite: 'manger',
   forks: [{ at: 6500, up: true }, { at: 9100, up: false }, { at: 15800, up: true }, { at: 18250, up: false }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2500, hint: 'Die Schafe hüpfen durcheinander! Drüber oder drunter durch?', parts: [
+  tricks: [    { at: 2500, hint: 'Die Hirten passen nachts auf ihre Herde auf! Die Schafe hüpfen durcheinander.', source: 'Lukas 2,8', parts: [
       { t: 76, kind: 'sheep', hop: 0 }, { t: 112, kind: 'sheep', hop: 1 }, { t: 147, kind: 'boulder' }, { t: 184, kind: 'sheep', hop: 0 }, { t: 220, kind: 'sheep', hop: 1 }, { t: 255, kind: 'bush' }, { t: 292, kind: 'sheep', hop: 0 },
     ] },
-    { at: 11050, hint: 'Gräben und Dornen auf dem Feld!', parts: [
+    { at: 11050, hint: 'Gottes Glanz macht die Nacht hell! Jetzt siehst du Gräben und Dornen.', source: 'Lukas 2,9', parts: [
       { t: 76, pit: 15 }, { t: 116, kind: 'thorns' }, { t: 150, pit: 24 }, { t: 202, kind: 'boulder' }, { t: 236, kind: 'rock' }, { t: 271, pit: 20 },
     ] },
-    { at: 20100, hint: 'Durch die engen Gassen! Unter den Tüchern nicht springen.', parts: [
+    { at: 20100, hint: 'Schnell durch Bethlehem! Die Hirten suchen das Kind.', source: 'Lukas 2,16', parts: [
       { t: 76, kind: 'jars' }, { t: 111, kind: 'cart', roll: 4 }, { t: 146, kind: 'banner' }, { t: 178, kind: 'jar' }, { t: 212, kind: 'boulder' }, { t: 248, kind: 'banner' }, { t: 283, kind: 'cart', roll: 5 },
     ] },
   ],

@@ -52,6 +52,11 @@ export const elijah: Chapter = {
       no: 'Noch nicht ganz: Elia wartet ja auf Feuer. Kann ein Mensch nasses Holz so einfach anzünden?',
     },
   ],
+  rescue: [
+    { text: 'Welche Vögel bringen Elia zu essen?', answers: ['Tauben', 'Raben'], right: 1, source: '1. Könige 17,6' },
+    { text: 'Wie viele Steine nimmt Elia für den Altar?', answers: ['Zwölf', 'Zwei'], right: 0, source: '1. Könige 18,31' },
+    { text: 'Worin hört Elia am Ende Gott?', answers: ['Im Feuer', 'In einem leisen Säuseln'], right: 1, source: '1. Könige 19,12' },
+  ],
   goal: { text: 'Geschafft! Elia konnte nicht mehr. Aber Gott hat ihn nicht losgelassen.', source: '1. Könige 19,4–18' },
   treasure: [
     { text: 'Elia dachte: Ich bin ganz allein. Aber Gott hat ihn gestärkt und ganz leise mit ihm geredet.', source: '1. Könige 19,10–13' },
@@ -73,23 +78,22 @@ export const elijah: Chapter = {
     done: { text: 'Gott sagt: Geh wieder los! Du bist nicht allein. Siebentausend in Israel halten zu mir.', source: '1. Könige 19,15–18' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2900, hint: 'Raben! Über die tiefen springen, unter den hohen durchlaufen.', parts: [
+  tricks: [    { at: 2900, hint: 'Raben bringen Elia Brot und Fleisch! Unter den hohen durch, über die tiefen springen.', source: '1. Könige 17,6', parts: [
       { t: 76, kind: 'raven', hop: 0 }, { t: 114, kind: 'raven', hop: 1 }, { t: 152, kind: 'raven', hop: 0 }, { t: 188, kind: 'boulder' }, { t: 226, kind: 'raven', hop: 1 },
     ] },
-    { at: 5850, hint: 'Kein Tropfen Regen! Der Bach ist leer und voller Risse.', parts: [
+    { at: 5850, hint: 'Der Bach Krit ist ausgetrocknet! Es hat nicht geregnet.', source: '1. Könige 17,7', parts: [
       { t: 76, pit: 16 }, { t: 117, kind: 'raven', hop: 1 }, { t: 152, pit: 22 }, { t: 202, kind: 'thistle' }, { t: 237, kind: 'raven', hop: 0 },
     ] },
-    { at: 8550, hint: 'Hinauf auf den Karmel! Die Felsen tragen dich nach oben.', parts: [
-      { t: 80, pit: 100 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 24, y: 62 },
+    { at: 8550, hint: 'Ganz Israel steigt auf den Karmel, dazu 450 Propheten von Baal!', source: '1. Könige 18,19–20', parts: [
+      { t: 76, kind: 'rock' }, { t: 112, kind: 'boulder' }, { t: 148, kind: 'stump' }, { t: 184, kind: 'boulder' },
     ] },
-    { at: 11700, hint: 'Krüge und Gräben, immer im Wechsel!', parts: [
+    { at: 11700, hint: 'Ein Graben rund um den Altar, und Krüge voll Wasser!', source: '1. Könige 18,32–34', parts: [
       { t: 76, kind: 'jars' }, { t: 111, pit: 14 }, { t: 154, kind: 'jars' }, { t: 189, pit: 22 }, { t: 240, kind: 'jar' },
     ] },
-    { at: 14980, hint: 'Zwölf Krüge Wasser! Finde den Takt.', parts: [
-      { t: 76, kind: 'jars' }, { t: 110, kind: 'jar' }, { t: 143, kind: 'boulder' }, { t: 178, kind: 'jar' },
+    { at: 14980, hint: 'Vier Krüge Wasser, und das dreimal! Hier sind vier davon.', source: '1. Könige 18,34', parts: [
+      { t: 76, kind: 'jar' }, { t: 110, kind: 'jar' }, { t: 143, kind: 'jar' }, { t: 177, kind: 'jar' },
     ] },
-    { at: 20900, hint: 'Wüstensturm! Manche Büsche rollen, andere stehen fest.', parts: [
+    { at: 20900, hint: 'Elia flieht einen ganzen Tag weit in die Wüste!', source: '1. Könige 19,4', parts: [
       { t: 76, kind: 'thorns' }, { t: 113, kind: 'tumbleweed', roll: 5 }, { t: 147, kind: 'scorpion' }, { t: 182, kind: 'tumbleweed', roll: 2 }, { t: 215, kind: 'thorns' },
     ] },
   ],

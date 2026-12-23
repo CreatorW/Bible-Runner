@@ -51,6 +51,11 @@ export const pentecost: Chapter = {
       no: 'Noch nicht ganz: Petrus ist nicht mehr allein. Wer hilft ihm jetzt?',
     },
   ],
+  rescue: [
+    { text: 'Was hören die Jünger plötzlich vom Himmel?', answers: ['Ein Lied', 'Ein Brausen wie von einem Sturm'], right: 1, source: 'Apostelgeschichte 2,2' },
+    { text: 'Wer kommt für Judas zu den Aposteln dazu?', answers: ['Matthias', 'Mose'], right: 0, source: 'Apostelgeschichte 1,26' },
+    { text: 'Wie viele Menschen lassen sich an diesem Tag taufen?', answers: ['Etwa zwölf', 'Etwa dreitausend'], right: 1, source: 'Apostelgeschichte 2,41' },
+  ],
   goal: { text: 'Geschafft! Die neuen Christen halten zusammen, teilen alles und loben Gott.', source: 'Apostelgeschichte 2,42–47' },
   treasure: [
     { text: 'In Babel wollten die Menschen zu Gott hinauf. An Pfingsten kommt Gott zu den Menschen.', source: '1. Mose 11,4 und Apostelgeschichte 2,4' },
@@ -64,17 +69,16 @@ export const pentecost: Chapter = {
   ],
   sparkName: 'Worte',
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2500, hint: 'Alle wollen zum Fest in die Stadt! Pass auf Karren und Schafe auf.', parts: [
+  tricks: [    { at: 2500, hint: 'Zum Fest kommen Menschen aus allen Völkern in die Stadt!', source: 'Apostelgeschichte 2,1.5', parts: [
       { t: 76, kind: 'cart', roll: 3 }, { t: 112, kind: 'sheep', hop: 0 }, { t: 147, kind: 'jars' }, { t: 184, kind: 'sheep', hop: 1 }, { t: 219, kind: 'boulder' }, { t: 255, kind: 'cart', roll: 5 }, { t: 290, kind: 'jars' },
     ] },
-    { at: 5850, hint: 'Alle strömen zusammen! Schafe hüpfen, Karren rollen.', parts: [
+    { at: 5850, hint: 'Jerusalem ist voll! Schafe hüpfen, Karren rollen.', source: 'Apostelgeschichte 2,5', parts: [
       { t: 76, kind: 'sheep', hop: 1 }, { t: 110, kind: 'cart', roll: 5 }, { t: 145, kind: 'boulder' }, { t: 180, kind: 'sheep', hop: 0 }, { t: 216, kind: 'cart', roll: 2 },
     ] },
-    { at: 11050, hint: 'Der Wind braust! Unter den Tüchern nicht springen.', parts: [
+    { at: 11050, hint: 'Ein Brausen wie ein gewaltiger Sturm! Unter den Tüchern nicht springen.', source: 'Apostelgeschichte 2,2', parts: [
       { t: 76, kind: 'tumbleweed', roll: 5 }, { t: 112, kind: 'banner' }, { t: 145, kind: 'barrel', roll: 2 }, { t: 181, kind: 'whiteDove', hop: 1 }, { t: 217, kind: 'tumbleweed', roll: 6 }, { t: 252, kind: 'boulder' }, { t: 288, kind: 'whiteDove', hop: 0 },
     ] },
-    { at: 20600, hint: 'Von Stufe zu Stufe über die Wasserbecken!', parts: [
+    { at: 20600, hint: 'Wer glaubt, lässt sich taufen! Über die Stufen der Wasserbecken.', source: 'Apostelgeschichte 2,41', parts: [
       { t: 80, pit: 134 }, { t: 93, step: 18, y: 112 }, { t: 127, step: 18, y: 78 }, { t: 161, step: 18, y: 46 }, { t: 197, step: 18, y: 88 },
     ] },
   ],

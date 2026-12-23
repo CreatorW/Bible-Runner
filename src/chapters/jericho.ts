@@ -48,6 +48,11 @@ export const jericho: Chapter = {
       no: 'Noch nicht ganz: Gott hat gesagt, was am siebten Tag geschieht. Hält er, was er verspricht?',
     },
   ],
+  rescue: [
+    { text: 'Wer versteckt die zwei Kundschafter?', answers: ['Rut', 'Rahab'], right: 1, source: 'Josua 2,1–4' },
+    { text: 'Wie oft zieht das Volk am siebten Tag um die Stadt?', answers: ['Siebenmal', 'Einmal'], right: 0, source: 'Josua 6,15' },
+    { text: 'Was hängt an Rahabs Fenster?', answers: ['Eine Lampe', 'Eine rote Schnur'], right: 1, source: 'Josua 2,18' },
+  ],
   goal: { text: 'Alle rufen laut, und die Mauer stürzt ein! Rahab und ihre Familie sind gerettet.', source: 'Josua 6,20–25' },
   treasure: [
     { text: 'Rahab kam aus einem fremden Volk und hatte vieles falsch gemacht. Aber sie vertraute Gott und wurde gerettet.', source: 'Josua 2,11 und Hebräer 11,31' },
@@ -56,20 +61,19 @@ export const jericho: Chapter = {
   ],
   treasureSprite: 'cord',
   rounds: DAYS,
-  tricks: [
-    { at: 2500, hint: 'Steil hinab zum Jordan! Spring auf den Felsen. Unter den Ranken nur laufen.', parts: [
+  tricks: [    { at: 2500, hint: 'Hinunter zum Jordan! Spring auf den Felsen. Unter den Ranken nur laufen.', source: 'Josua 3,1', parts: [
       { t: 80, pit: 70 }, { t: 98, step: 20, y: 104 }, { t: 186, kind: 'vine' }, { t: 220, kind: 'boulder' }, { t: 256, kind: 'rockfall', roll: 4 }, { t: 291, kind: 'vine' },
     ] },
-    { at: 11700, hint: 'Der Weg um die Stadt ist eng! Kurz, kurz, weit, hoch.', parts: [
+    { at: 11700, hint: 'Sieben Priester mit Hörnern gehen voran! Der Weg um die Stadt ist eng.', source: 'Josua 6,4', parts: [
       { t: 76, kind: 'rock' }, { t: 110, kind: 'bush' }, { t: 146, pit: 26 }, { t: 194, kind: 'thorns' },
     ] },
-    { at: 14650, hint: 'Der sechste Tag! Unter den Ranken durch, über die Steine.', parts: [
+    { at: 14650, hint: 'Kein Wort darf zu hören sein! Lauf still weiter um die Stadt.', source: 'Josua 6,10', parts: [
       { t: 76, kind: 'boulder' }, { t: 112, kind: 'vine' }, { t: 147, kind: 'rockfall', roll: 4 }, { t: 182, kind: 'rock' }, { t: 217, kind: 'boulder' },
     ] },
-    { at: 17600, hint: 'Die erste Runde! Der Boden zittert, und Steine hüpfen.', parts: [
-      { t: 76, kind: 'rockfall', hop: 0 }, { t: 112, kind: 'bush' }, { t: 147, kind: 'rockfall', hop: 1 }, { t: 182, pit: 22 }, { t: 232, kind: 'thorns' },
+    { at: 17600, hint: 'Früh am siebten Tag, als es hell wird, geht es los!', source: 'Josua 6,15', parts: [
+      { t: 76, kind: 'rock' }, { t: 112, kind: 'bush' }, { t: 147, kind: 'boulder' }, { t: 183, kind: 'jars' }, { t: 219, kind: 'thorns' },
     ] },
-    { at: 20600, hint: 'Siebenmal herum! Schaffst du sieben Sprünge ohne Fehler?', parts: [
+    { at: 20600, hint: 'Siebenmal herum! Schaffst du sieben Sprünge ohne Fehler?', source: 'Josua 6,15', parts: [
       { t: 76, kind: 'rock' }, { t: 114, kind: 'bush' }, { t: 150, kind: 'rock' }, { t: 194, kind: 'boulder' }, { t: 232, kind: 'rock' }, { t: 268, kind: 'bush' }, { t: 312, kind: 'thorns' },
     ] },
   ],

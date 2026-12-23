@@ -54,6 +54,11 @@ export const jonah: Chapter = {
       no: 'Noch nicht ganz: Jona lag mitten im tiefen Meer. Was wäre ohne den Fisch passiert?',
     },
   ],
+  rescue: [
+    { text: 'In welche Stadt soll Jona gehen?', answers: ['Nach Ninive', 'Nach Jericho'], right: 0, source: 'Jona 1,2' },
+    { text: 'Wie lange ist Jona im Fisch?', answers: ['Vierzig Tage', 'Drei Tage und drei Nächte'], right: 1, source: 'Jona 2,1' },
+    { text: 'Was tut Jona, während der Sturm tobt?', answers: ['Er schläft unten im Schiff', 'Er rudert'], right: 0, source: 'Jona 1,5' },
+  ],
   goal: { text: 'Geschafft! Gott hat Geduld und ein großes Herz: für Jona und für Ninive.', source: 'Jona 4,2.10–11' },
   treasure: [
     { text: 'Jesus sagt: Jona war drei Tage im Fisch. Das ist ein Zeichen für das, was mit mir geschieht.', source: 'Matthäus 12,39–40' },
@@ -63,23 +68,22 @@ export const jonah: Chapter = {
   treasureSprite: 'bigFish',
   leftUntil: TURN,
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2900, hint: 'Das Schiff bricht fast! Löcher im Deck und rollende Fässer.', parts: [
+  tricks: [    { at: 2900, hint: 'Der Sturm ist so stark, dass das Schiff fast zerbricht!', source: 'Jona 1,4', parts: [
       { t: 76, pit: 14 }, { t: 116, kind: 'barrel', roll: 4 }, { t: 150, pit: 18 }, { t: 198, kind: 'barrel', roll: 1 }, { t: 232, kind: 'barrel', roll: 6 },
     ] },
-    { at: 5850, hint: 'Das Schiff kippt! Fässer rollen, Eimer schwingen.', parts: [
-      { t: 76, kind: 'barrel', roll: 5 }, { t: 111, kind: 'bucket', hop: 1 }, { t: 146, kind: 'planks' }, { t: 181, kind: 'bucket', hop: 0 }, { t: 217, kind: 'barrel', roll: 2 },
+    { at: 5850, hint: 'Die Seeleute werfen die Ladung ins Meer! Pass auf die Fässer auf.', source: 'Jona 1,5', parts: [
+      { t: 76, kind: 'barrel', roll: 5 }, { t: 111, kind: 'jars' }, { t: 146, kind: 'planks' }, { t: 181, kind: 'sack' }, { t: 217, kind: 'barrel', roll: 2 },
     ] },
-    { at: 8450, hint: 'Tief unten im Meer! Unter den hohen Fischen durch.', parts: [
-      { t: 76, kind: 'tallCoral' }, { t: 111, kind: 'fish', hop: 1 }, { t: 145, pit: 18 }, { t: 191, kind: 'fish', hop: 0 },
+    { at: 8450, hint: 'Wasser überall! Jona sinkt bis auf den Grund des Meeres.', source: 'Jona 2,4–7', parts: [
+      { t: 76, kind: 'tallCoral' }, { t: 111, kind: 'fish', hop: 1 }, { t: 147, kind: 'coral' }, { t: 182, kind: 'fish', hop: 0 },
     ] },
-    { at: 11700, hint: 'Im Fischbauch! Hüpfende Fische und Wasserlöcher.', parts: [
+    { at: 11700, hint: 'Drei Tage und drei Nächte im Bauch des Fisches!', source: 'Jona 2,1', parts: [
       { t: 76, kind: 'fish', hop: 1 }, { t: 110, pit: 20 }, { t: 158, kind: 'tallCoral' }, { t: 194, kind: 'fish', hop: 0 },
     ] },
-    { at: 17550, hint: 'Am Strand! Die Steine sinken im Sand, spring weiter.', parts: [
-      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    { at: 17550, hint: 'Der Fisch hat Jona an Land gespuckt! Jetzt aber los.', source: 'Jona 2,11', parts: [
+      { t: 76, kind: 'rock' }, { t: 112, kind: 'boulder' }, { t: 147, kind: 'rock' },
     ] },
-    { at: 20600, hint: 'Gedränge am Stadttor! Manche Karren sind schnell, manche langsam.', parts: [
+    { at: 20600, hint: 'Ninive ist riesig, drei Tagereisen groß! Manche Karren sind schnell.', source: 'Jona 3,3', parts: [
       { t: 76, kind: 'cart', roll: 5 }, { t: 110, kind: 'boulder' }, { t: 144, kind: 'cart', roll: 1 }, { t: 177, kind: 'jar' }, { t: 212, kind: 'boulder' },
     ] },
   ],

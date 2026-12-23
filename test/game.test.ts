@@ -25,7 +25,7 @@ import { pentecost } from '../src/chapters/pentecost.ts'
 import { paul } from '../src/chapters/paul.ts'
 import { newCreation } from '../src/chapters/newCreation.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, current, gust, FIND_Y, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, current, gust, FIND_Y, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, rescueQuestion, score, step, velocity, type Input, type State } from '../src/game.ts'
 
 const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, pentecost, paul, newCreation, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
@@ -167,7 +167,7 @@ for (const chapter of CHAPTERS) {
 }
 
 test('wer an einer kniffligen Stelle scheitert, beginnt genau dort neu', () => {
-  const s = newGame(exodus)
+  const s = newGame({ ...exodus, obstacles: undefined })
   while (s.mode === 'title') {
     step(s, { jump: true })
     step(s, WAIT)
@@ -417,26 +417,56 @@ test('an Pfingsten wird jedes Wort lesbar, in das man springt', () => {
   assert.deepEqual(s.sparks.slice(0, 2).map(k => k.got), [true, false])
 })
 
-test('nach drei Stolperern geht es am letzten Kontrollpunkt mit vollen Herzen weiter', () => {
+/** Stolpert, bis alle Herzen weg sind und die Frage kommt. */
+function loseHearts() {
   const s = Object.assign(newGame({ ...fall, tricks: [], obstacles: undefined }), { mode: 'run', dist: 5000 })
   step(s, WAIT)
-  const { dist } = s.checkpoint
-  assert.equal(dist, s.dist, 'der Weg ist frei, also liegt hier ein Kontrollpunkt')
+  assert.equal(s.checkpoint.dist, s.dist, 'der Weg ist frei, also liegt hier ein Kontrollpunkt')
   for (let i = 0; i < 3; i++) {
     assert.deepEqual([s.mode, s.hearts], ['run', 3 - i])
     s.hurt = 0
     s.obstacles.push({ kind: 'rock', x: s.x + 10, y: 114, w: 36, h: 26, gap: 0 })
     step(s, WAIT)
   }
-  assert.equal(s.mode, 'retry')
   while (s.mode === 'retry') step(s, WAIT)
-  assert.deepEqual([s.dist, s.hearts, s.stumbles], [dist, 3, 3])
+  assert.deepEqual([s.mode, s.hearts], ['rescue', 0])
+  for (let i = 0; i < 40; i++) step(s, { jump: i % 2 === 0 })
+  assert.equal(s.mode, 'rescue', 'Tippen allein hilft nicht')
+  return s
+}
+
+test('sind alle Herzen weg, geht es mit der richtigen Antwort am Kontrollpunkt weiter', () => {
+  const s = loseHearts()
+  const { dist } = s.checkpoint
+  answer(s, rescueQuestion(s).right)
+  assert.deepEqual([s.mode, s.dist, s.hearts, s.asked], ['run', dist, 3, 1])
 })
 
-test('ein Stein, der sich hebt, trägt die Figur nach oben', () => {
-  const s = Object.assign(newGame({ ...fall, obstacles: undefined, tricks: [{ at: 5000, hint: '', parts: [{ t: 0, step: 60, y: 140, lift: 40 }] }] }), { mode: 'run', dist: 4999 })
-  while (s.mode === 'run' && s.y > 60) step(s, WAIT)
-  assert.deepEqual([s.jumping, s.y], [false, s.steps[0].y - HERO_H])
+test('mit der falschen Antwort beginnt das Level von vorn', () => {
+  const s = loseHearts()
+  const { right } = rescueQuestion(s)
+  answer(s, 1 - right)
+  answer(s, right)
+  assert.equal(s.mode, 'rescue', 'eine zweite Antwort zählt nicht')
+  for (let i = 0; i < 60 && s.mode === 'rescue'; i++) step(s, { jump: i % 2 === 0 })
+  assert.deepEqual([s.mode, s.dist, s.hearts, s.stumbles, s.asked], ['run', 0, 3, 0, 1])
+})
+
+test('auch an einer kniffligen Stelle kostet jeder Fehler ein Herz, im Extra nicht', () => {
+  const s = Object.assign(newGame({ ...fall, obstacles: undefined }), { mode: 'run', dist: fall.tricks[0].at - 1 })
+  while (s.mode !== 'rescue') step(s, WAIT)
+  assert.equal(s.stumbles, 3)
+  const extra = enter({ ...noah, extra: { ...noah.extra! } }).extra!
+  for (let i = 0; i < 1500; i++) step(extra, WAIT)
+  assert.ok(extra.stumbles > 2)
+  assert.equal(extra.hearts, 3)
+})
+
+test('jede knifflige Stelle nennt ihre Bibelstelle, und jedes Level hat Fragen für leere Herzen', () => {
+  for (const { title, tricks, rescue } of CHAPTERS) {
+    assert.ok(tricks.every(t => t.source), title)
+    assert.equal(rescue?.length ?? 0, tricks.length ? 3 : 0, title)
+  }
 })
 
 test('in der neuen Schöpfung gibt es keine Hindernisse', () => {

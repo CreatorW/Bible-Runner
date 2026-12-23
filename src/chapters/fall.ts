@@ -45,6 +45,11 @@ export const fall: Chapter = {
       no: 'Noch nicht ganz: Ihr Fehler hat Folgen, aber Gott hat sie trotzdem lieb. Überlege noch einmal!',
     },
   ],
+  rescue: [
+    { text: 'Womit bedecken sich Adam und Eva zuerst?', answers: ['Mit Schafwolle', 'Mit Feigenblättern'], right: 1, source: '1. Mose 3,7' },
+    { text: 'Wer bewacht den Weg zum Baum des Lebens?', answers: ['Engel mit einem flammenden Schwert', 'Ein Löwe'], right: 0, source: '1. Mose 3,24' },
+    { text: 'Was bedeutet der Name Eva?', answers: ['Königin im Garten', 'Mutter aller Menschen'], right: 1, source: '1. Mose 3,20' },
+  ],
   goal: { text: 'Geschafft! Das Leben draußen ist schwer, aber Gott lässt die Menschen nicht allein. Was glänzt da zwischen den Dornen?', source: '1. Mose 3,21' },
   treasure: [
     { text: 'Weißt du noch? Gott versprach: Ein Nachkomme der Frau wird der Schlange den Kopf zertreten.', source: '1. Mose 3,15' },
@@ -52,23 +57,22 @@ export const fall: Chapter = {
     { text: 'Am Kreuz trug Jesus eine Krone aus Dornen. Er hat das Böse besiegt und macht den Weg zu Gott wieder frei.', source: 'Johannes 19,2 und 14,6' },
   ],
   treasureSprite: 'star',
-  tricks: [
-    { at: 2900, hint: 'Steine unter Ranken! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
+  tricks: [    { at: 2900, hint: 'Schnell zwischen die Bäume! Tippe unter den Zweigen nur ganz kurz.', source: '1. Mose 3,8', parts: [
       { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 116, kind: 'vine' }, { t: 152, kind: 'rock' }, { t: 150, kind: 'vine', hang: 30 },
     ] },
-    { at: 5850, hint: 'Der Garten wird wild! Erst ein kleiner Sprung, dann ein großer.', parts: [
+    { at: 5850, hint: 'Gott ruft: „Wo bist du?“ Und ihr versteckt euch immer tiefer.', source: '1. Mose 3,9–10', parts: [
       { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 120, kind: 'bush' }, { t: 156, kind: 'vine' }, { t: 192, kind: 'thistle' },
     ] },
-    { at: 8550, hint: 'Der Boden bricht unter dir weg! Spring sofort weiter.', parts: [
-      { t: 80, pit: 96 }, { t: 92, step: 24, y: 112, lift: -14 }, { t: 136, step: 22, y: 100, lift: -14 },
+    { at: 8550, hint: 'Die Schlange muss jetzt auf dem Bauch kriechen! Spring über sie.', source: '1. Mose 3,14', parts: [
+      { t: 76, kind: 'snake', roll: 1 }, { t: 112, kind: 'snake', roll: 4 }, { t: 148, kind: 'bush' }, { t: 184, kind: 'snake', roll: 2 },
     ] },
-    { at: 11700, hint: 'Der Boden reißt auf! Spring von Insel zu Insel.', parts: [
-      { t: 76, pit: 20 }, { t: 118, pit: 24 }, { t: 162, pit: 18 },
+    { at: 11700, hint: 'Überall Dornen und Disteln! Hoch und kurz im Wechsel.', source: '1. Mose 3,18', parts: [
+      { t: 76, kind: 'thistle' }, { t: 112, kind: 'thorns' }, { t: 146, kind: 'thistle' }, { t: 182, kind: 'thorns' },
     ] },
-    { at: 14650, hint: 'Dornen, Ranken und Risse! Hoch, unten durch und weit.', parts: [
-      { t: 76, kind: 'thorns' }, { t: 112, kind: 'thornVine' }, { t: 146, pit: 20 }, { t: 194, kind: 'roller', roll: 3 },
+    { at: 14650, hint: 'Hinaus aus dem Garten! Unter den Dornenranken nicht springen.', source: '1. Mose 3,23', parts: [
+      { t: 76, kind: 'thorns' }, { t: 112, kind: 'thornVine' }, { t: 147, kind: 'thorns' }, { t: 183, kind: 'rock' },
     ] },
-    { at: 20700, hint: 'Rollende Steine! Sie kommen dir schneller entgegen.', parts: [
+    { at: 20700, hint: 'Die Arbeit auf dem Acker macht Mühe! Steine rollen dir entgegen.', source: '1. Mose 3,17', parts: [
       { t: 76, kind: 'roller', roll: 3 }, { t: 124, kind: 'thorns' }, { t: 172, kind: 'roller', roll: 4 },
     ] },
   ],

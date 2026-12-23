@@ -47,6 +47,11 @@ export const creation: Chapter = {
       no: 'Noch nicht ganz: Die Erde gehört Gott, und er hat sie lieb. Wie geht man mit etwas Kostbarem um?',
     },
   ],
+  rescue: [
+    { text: 'Was erschafft Gott am ersten Tag?', answers: ['Das Licht', 'Die Tiere'], right: 0, source: '1. Mose 1,3–5' },
+    { text: 'Wie nennt Gott den weiten Raum über dem Wasser?', answers: ['Garten', 'Himmel'], right: 1, source: '1. Mose 1,8' },
+    { text: 'Was tut Gott am siebten Tag?', answers: ['Er ruht', 'Er macht die Sterne'], right: 0, source: '1. Mose 2,2' },
+  ],
   goal: { text: 'Geschafft! Gott sah alles an, und es war sehr gut. Doch was glänzt da? Ein Schatz!', source: '1. Mose 1,31' },
   treasure: [
     { text: 'Weißt du noch? Am Anfang war alles dunkel. Dann sprach Gott, und es wurde hell.', source: '1. Mose 1,3' },
@@ -55,14 +60,13 @@ export const creation: Chapter = {
   ],
   treasureSprite: 'light',
   sparks: [700, 2300, 3700, 8300, 9900, 11300, 14900, 15700, 17200],
-  tricks: [
-    { at: 5400, hint: 'Felsen tauchen auf! Landen und gleich wieder springen.', parts: [
+  tricks: [    { at: 5400, hint: 'Das trockene Land taucht auf! Spring von Fels zu Fels.', source: '1. Mose 1,9', parts: [
       { t: 76, kind: 'rock' }, { t: 112, kind: 'boulder' }, { t: 148, kind: 'rock' }, { t: 182, kind: 'boulder' },
     ] },
-    { at: 11950, hint: 'Springende Fische! Unter den hohen durch, über die tiefen springen.', parts: [
+    { at: 11950, hint: 'Im Wasser wimmelt es! Unter den hohen Fischen durch, über die tiefen springen.', source: '1. Mose 1,20', parts: [
       { t: 76, kind: 'fish', hop: 1 }, { t: 112, kind: 'fish', hop: 0 }, { t: 152, kind: 'fish', hop: 1 }, { t: 186, kind: 'fish', hop: 0 },
     ] },
-    { at: 18300, hint: 'Niedrige Zweige! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
+    { at: 18300, hint: 'Im Garten wachsen Bäume mit guten Früchten! Tippe unter den Zweigen nur ganz kurz.', source: '1. Mose 2,9', parts: [
       { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 116, kind: 'bush' }, { t: 114, kind: 'vine', hang: 30 }, { t: 158, kind: 'boulder' }, { t: 200, kind: 'rock' }, { t: 198, kind: 'vine', hang: 30 }, { t: 238, kind: 'bush' }, { t: 236, kind: 'vine', hang: 30 },
     ] },
   ],

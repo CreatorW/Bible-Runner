@@ -49,6 +49,11 @@ export const sinai: Chapter = {
       no: 'Noch nicht ganz: Nur weil alle mitmachen, ist es nicht richtig. Wer hat euch wirklich befreit?',
     },
   ],
+  rescue: [
+    { text: 'Was gibt Gott dem Volk jeden Morgen zu essen?', answers: ['Manna', 'Fische'], right: 0, source: '2. Mose 16,13–15' },
+    { text: 'Wie viele Gebote stehen auf den Tafeln?', answers: ['Drei', 'Zehn'], right: 1, source: '2. Mose 34,28' },
+    { text: 'Woher kommt das Wasser für das durstige Volk?', answers: ['Aus einem Felsen', 'Aus einem Brunnen'], right: 0, source: '2. Mose 17,6' },
+  ],
   goal: { text: 'Geschafft! Gott hat sein Volk versorgt, ihm vergeben und wohnt jetzt mitten bei ihm.', source: '2. Mose 40,34–38' },
   treasure: [
     { text: 'In der Wüste gab Gott jeden Morgen Brot vom Himmel. Ohne das Manna wäre Israel verhungert.', source: '2. Mose 16,4' },
@@ -65,17 +70,16 @@ export const sinai: Chapter = {
     tooMuch: { text: 'Zu viel! Der schwere Korb macht dich langsam, und morgen ist es verdorben.', source: '2. Mose 16,19–20' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2500, hint: 'Skorpione! Manche krabbeln schneller als andere.', parts: [
-      { t: 76, kind: 'scorpion', roll: 1 }, { t: 114, kind: 'scorpion', roll: 5 }, { t: 152, kind: 'boulder' }, { t: 188, kind: 'scorpion', roll: 2 }, { t: 224, kind: 'scorpion', roll: 6 }, { t: 260, kind: 'thorns' },
+  tricks: [    { at: 2500, hint: 'Die große Wüste ist voller Schlangen und Skorpione! Manche sind schnell.', source: '5. Mose 8,15', parts: [
+      { t: 76, kind: 'scorpion', roll: 1 }, { t: 114, kind: 'snake', roll: 5 }, { t: 152, kind: 'boulder' }, { t: 188, kind: 'scorpion', roll: 2 }, { t: 224, kind: 'snake', roll: 6 }, { t: 260, kind: 'thorns' },
     ] },
-    { at: 5850, hint: 'Glühender Sand! Skorpione, Risse und ein hoher Fels.', parts: [
+    { at: 5850, hint: 'Drei Tage lang kein Wasser! Weiter durch die heiße Wüste.', source: '2. Mose 15,22', parts: [
       { t: 76, kind: 'scorpion', roll: 4 }, { t: 112, pit: 18 }, { t: 158, kind: 'boulder' }, { t: 194, kind: 'scorpion', roll: 1 },
     ] },
-    { at: 11050, hint: 'Der Berg bebt! Steine rollen, und die Felsen sinken unter dir weg.', parts: [
-      { t: 76, kind: 'rockfall', roll: 4 }, { t: 112, pit: 20 }, { t: 158, kind: 'rockfall', hop: 1 }, { t: 194, kind: 'rockfall', hop: 0 }, { t: 232, pit: 92 }, { t: 244, step: 22, y: 114, lift: -14 }, { t: 286, step: 22, y: 104, lift: -14 },
+    { at: 11050, hint: 'Der ganze Berg bebt! Steine rollen herunter.', source: '2. Mose 19,18', parts: [
+      { t: 76, kind: 'rockfall', roll: 4 }, { t: 112, kind: 'boulder' }, { t: 148, kind: 'rockfall', roll: 2 }, { t: 184, kind: 'rock' }, { t: 220, kind: 'rockfall', roll: 5 }, { t: 256, kind: 'boulder' },
     ] },
-    { at: 20600, hint: 'Eine Schlucht mit drei schmalen Felsen! Jeder ist anders hoch.', parts: [
+    { at: 20600, hint: 'Früh am Morgen steigt Mose noch einmal hinauf! Jeder Felsen ist anders hoch.', source: '2. Mose 34,4', parts: [
       { t: 80, pit: 130 }, { t: 94, step: 20, y: 116 }, { t: 134, step: 18, y: 88 }, { t: 174, step: 19, y: 124 },
     ] },
   ],

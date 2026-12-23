@@ -25,7 +25,7 @@ const STUMBLE_COST = 34
 /** Dauer der Meeresteilung. */
 export const PART_FRAMES = 200
 
-/** So oft darf man seit dem letzten Kontrollpunkt stolpern, dann geht es dort weiter. */
+/** Jedes Stolpern kostet eins. Sind alle weg, hilft nur eine Bibelfrage. */
 export const HEARTS = 3
 
 /** Fundstücke schweben so hoch, dass man nur im Sprung herankommt. */
@@ -36,26 +36,26 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze' | 'sheep' | 'wave' | 'crest' | 'stall' | 'whiteDove'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze' | 'sheep' | 'wave' | 'crest' | 'stall' | 'whiteDove' | 'snake' | 'camel' | 'elephant' | 'cow' | 'thinCow' | 'net'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40], sheep: [24, 24], wave: [36, 32], crest: [32, 48], stall: [44, 28], whiteDove: [24, 24],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40], sheep: [24, 24], wave: [36, 32], crest: [32, 48], stall: [44, 28], whiteDove: [24, 24], snake: [36, 20], camel: [32, 32], elephant: [36, 32], cow: [24, 24], thinCow: [24, 24], net: [24, 24],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 /** Kommt manchmal entgegengerollt oder gelaufen. */
 const ROLLING: Kind[] = ['roller', 'log', 'barrel', 'cart', 'scorpion', 'lionRun', 'bear', 'wave', 'tumbleweed']
 /** Hüpft manchmal: Unter dem hohen läuft man durch, über das tiefe springt man. */
-const HOPPING: Kind[] = ['bucket', 'sack', 'sheep', 'rockfall', 'tumbleweed']
+const HOPPING: Kind[] = ['bucket', 'sheep', 'tumbleweed']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number; /** Im Dunkeln erst aus der Nähe zu sehen. */ dim?: boolean }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'caught' | 'retry' | 'extra' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'caught' | 'retry' | 'rescue' | 'extra' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
-export type Platform = { x: number; w: number; y: number; /** Trittstein, der sich bewegt: Höhe bei Ankunft und Weg nach oben. */ lift?: { y: number; by: number } }
+export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
 
 export type Spark = { at: number; y: number; got: boolean }
@@ -108,6 +108,8 @@ export type State = {
   hurt: number
   stumbles: number
   hearts: number
+  /** So viele Bibelfragen gab es schon, damit immer eine andere kommt. */
+  asked: number
   obstacles: Obstacle[]
   pits: { x: number; w: number; gap?: number }[]
   /** Getragene Steine, gelegte je Lücke und Bilder, bis der neueste liegt. */
@@ -146,7 +148,7 @@ export function newGame(chapter: Chapter, seed = 1, detour: Extra | null = null)
     mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, rival: 70, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: startSpeed(chapter), lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
-    jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, hearts: HEARTS, obstacles: [], trail: [],
+    jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, hearts: HEARTS, asked: 0, obstacles: [], trail: [],
     pits: [], steps: [], base: BASE_Y, camera: 0, trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: startSpeed(chapter), chased: false, trick: -1 }, events: [], seed,
     extra: null, left: -IRIS, detour, lit: 0, word: 0, tries: 0, sign: null,
   }
@@ -242,10 +244,9 @@ function setMode(s: State, mode: Mode) {
   s.modeFrame = 0
 }
 
-/** Kontrollpunkt: Hier geht es nach einem Fehler weiter, und die Herzen sind wieder voll. */
+/** Kontrollpunkt: Hier geht es nach einem Fehler weiter. */
 function secure(s: State, dist = s.dist, trick = -1) {
   s.checkpoint = { dist, speed: s.speed, chased: s.chased && dist < s.chapter.chase!.until, trick }
-  s.hearts = HEARTS
 }
 
 /** Nach einem Halt läuft es von hier aus weiter. */
@@ -257,14 +258,44 @@ function resume(s: State) {
 
 function restart(s: State) {
   const { dist, speed, chased, trick } = s.checkpoint
-  Object.assign(s, { dist, speed, chased, lead: chased ? 60 : 100, y: BASE_Y, base: BASE_Y, vy: 0, jumping: false, jumpBuffer: 0, hurt: 0, hearts: HEARTS, noteFrames: 0 })
+  Object.assign(s, { dist, speed, chased, lead: chased ? 60 : 100, y: BASE_Y, base: BASE_Y, vy: 0, jumping: false, jumpBuffer: 0, hurt: 0, noteFrames: 0 })
   s.obstacles = []
   s.pits = []
   s.steps = []
   s.trail = []
   s.trick = -1
   if (trick >= 0) startTrick(s, trick)
+  setMode(s, s.hearts ? 'run' : 'rescue')
+}
+
+/** Ein Herz weniger. Das Extra ist ein Geschenk und kostet keine. */
+function stumble(s: State) {
+  s.stumbles++
+  if (!s.detour) s.hearts--
+  s.events.push('stumble')
+}
+
+/** Die Frage, mit der man alle Herzen zurückbekommt. */
+export const rescueQuestion = (s: State) => s.chapter.rescue![s.asked % s.chapter.rescue!.length]
+
+function rescue(s: State, choice: number) {
+  if (s.wrong) return
+  if (choice !== rescueQuestion(s).right) {
+    s.wrong = true
+    s.modeFrame = 0
+    s.events.push('wrong')
+    return
+  }
+  s.asked++
+  s.hearts = HEARTS
+  s.events.push('right')
   setMode(s, 'run')
+}
+
+/** Falsch geantwortet: Das Level beginnt ohne Einstieg von vorn. */
+function startOver(s: State) {
+  const { frame, taps, asked, jumpHeld } = s
+  Object.assign(s, newGame(s.chapter, s.seed), { mode: 'run', frame, taps, asked: asked + 1, jumpHeld })
 }
 
 export function step(s: State, input: Input) {
@@ -287,6 +318,9 @@ export function step(s: State, input: Input) {
       else s.line++
       return
     case 'quiz':
+      return
+    case 'rescue':
+      if (s.wrong && pressed && s.modeFrame > 40) startOver(s)
       return
     case 'extra':
       return runExtra(s, input)
@@ -469,7 +503,9 @@ function serve(s: State, pressed: boolean) {
 
 export function answer(s: State, choice: number) {
   // Wer noch mitten im Tippen ist, soll nicht aus Versehen antworten.
-  if (s.mode !== 'quiz' || s.modeFrame < 30) return
+  if (s.modeFrame < 30) return
+  if (s.mode === 'rescue') return rescue(s, choice)
+  if (s.mode !== 'quiz') return
   const { right, yes, parts } = s.chapter.questions[s.question]
   if (choice !== right) {
     s.wrong = true
@@ -478,6 +514,7 @@ export function answer(s: State, choice: number) {
   }
   if (!s.wrong) s.solved++
   s.wrong = false
+  s.hearts = HEARTS
   s.note = yes
   s.events.push('right')
   if (parts) {
@@ -623,7 +660,6 @@ function moveWorld(s: State) {
     if (o.hop !== undefined) o.y = hopY(s, o)
   }
   for (const p of [...s.pits, ...s.steps]) p.x -= v
-  for (const p of s.steps) if (p.lift) ride(s, p, p.lift)
   s.obstacles = s.obstacles.filter(o => o.x + o.w > 0)
   s.pits = s.pits.filter(p => p.x + p.w > 0)
   s.steps = s.steps.filter(p => p.x + p.w > 0)
@@ -647,10 +683,7 @@ function moveWorld(s: State) {
   }
   spawn(s)
   // Sobald der Weg einmal frei ist, liegt dort ein Kontrollpunkt.
-  if (s.trick < 0 && !s.obstacles.length && !s.pits.length && s.dist > s.checkpoint.dist + 1500) {
-    if (s.hearts < HEARTS) s.events.push('checkpoint')
-    secure(s)
-  }
+  if (s.trick < 0 && !s.obstacles.length && !s.pits.length && s.dist > s.checkpoint.dist + 1500) secure(s)
   collect(s)
   if (s.detour?.verse) return spell(s)
   const { extra } = s.chapter
@@ -675,21 +708,19 @@ function moveWorld(s: State) {
 
   const hit = !s.hurt && s.obstacles.some(o => hits(s, o) || (s.detour?.partner && hits({ x: s.x - PARTNER_BEHIND, y: partnerY(s) }, o)))
   if ((s.trick >= 0 && hit) || (!s.jumping && s.pits.some(p => overPit(s, p)))) {
-    s.stumbles++
-    s.events.push('stumble')
+    stumble(s)
     return setMode(s, 'retry')
   }
   if (hit) {
     s.hurt = 75
-    s.stumbles++
-    s.events.push('stumble')
+    stumble(s)
     if (chase && s.chased && s.dist < chase.until) s.lead -= STUMBLE_COST
     if (s.lead <= 0) {
       s.lead = 0
       s.events.push('caught')
       return setMode(s, 'caught')
     }
-    if (!--s.hearts) return setMode(s, 'retry')
+    if (!s.hearts) return setMode(s, 'retry')
   }
 
   const section = sections.findIndex(({ end }) => passed(end))
@@ -840,7 +871,7 @@ function startTrick(s: State, index: number) {
       continue
     }
     if ('step' in part) {
-      s.steps.push({ x: front(s) + part.t * s.speed, w: part.step * s.speed, y: part.y, lift: part.lift === undefined ? undefined : { y: part.y, by: part.lift } })
+      s.steps.push({ x: front(s) + part.t * s.speed, w: part.step * s.speed, y: part.y })
       continue
     }
     const { kind, hang, roll = 0, hop } = part
@@ -856,16 +887,6 @@ function startTrick(s: State, index: number) {
 function hopY(s: State, o: Obstacle) {
   const frames = (o.x - front(s)) / s.speed
   return GROUND - 18 - 96 * Math.abs(Math.sin(frames * 0.055 + (o.hop! * Math.PI) / 2))
-}
-
-/** Der Stein hebt oder senkt sich und nimmt mit, wer darauf steht. Auch das hängt nur am Abstand. */
-function ride(s: State, p: Platform, { y, by }: { y: number; by: number }) {
-  const old = p.y - HERO_H
-  p.y = y + by * Math.sin(Math.max(-Math.PI / 2, Math.min(Math.PI / 2, ((p.x - front(s)) / s.speed) * 0.06)))
-  const now = p.y - HERO_H
-  if (p.x >= s.x + 30 || p.x + p.w <= s.x + 10) return
-  // Wer gerade im Fallen ist, darf nicht durch einen steigenden Stein rutschen.
-  if (s.jumping ? s.vy > 0 && s.y <= old && s.y >= now : s.y === old) Object.assign(s, { y: now, base: now, vy: 0, jumping: false })
 }
 
 const overPit = (s: State, p: { x: number; w: number }) => s.y >= BASE_Y && s.x + 17 > p.x && s.x + 25 < p.x + p.w

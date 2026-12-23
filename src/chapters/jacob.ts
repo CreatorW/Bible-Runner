@@ -47,6 +47,11 @@ export const jacob: Chapter = {
       no: 'Noch nicht ganz: Wer immer ausweicht, bekommt keinen Frieden. Was könnte Jakob mutig tun?',
     },
   ],
+  rescue: [
+    { text: 'Wofür gibt Esau sein Vorrecht her?', answers: ['Für ein Pferd', 'Für ein Linsengericht'], right: 1, source: '1. Mose 25,34' },
+    { text: 'Was legt Jakob beim Schlafen unter seinen Kopf?', answers: ['Einen Stein', 'Einen Mantel'], right: 0, source: '1. Mose 28,11' },
+    { text: 'Welchen neuen Namen bekommt Jakob?', answers: ['Abraham', 'Israel'], right: 1, source: '1. Mose 32,29' },
+  ],
   goal: { text: 'Geschafft! Jakob hat betrogen, aber Gott blieb bei ihm und hat ihn verändert.', source: '1. Mose 28,15 und 32,29' },
   treasure: [
     { text: 'Jakob sah eine Leiter vom Himmel zur Erde. Er musste nicht hinaufklettern: Gott kam ihm nahe.', source: '1. Mose 28,12–15' },
@@ -62,21 +67,20 @@ export const jacob: Chapter = {
     { at: 19160, w: 440, y: 84 },
     { at: 22960, w: 280, y: 84 }, { at: 23300, w: 360, y: 44 },
   ],
-  tricks: [
-    { at: 2500, hint: 'Eine Schlucht! Von Fels zu Fels, und dann rollt es dir entgegen.', parts: [
+  tricks: [    { at: 2500, hint: 'Jakob muss vor Esau fliehen, über Berge und Schluchten!', source: '1. Mose 27,43–44', parts: [
       { t: 80, pit: 104 }, { t: 92, step: 28, y: 112 }, { t: 142, step: 28, y: 92 }, { t: 226, kind: 'rockfall', roll: 3 },
     ] },
-    { at: 5850, hint: 'Steinschlag am Abend! Manche Steine hüpfen über dich hinweg.', parts: [
-      { t: 76, kind: 'rockfall', hop: 0 }, { t: 112, kind: 'rockfall', roll: 4 }, { t: 148, kind: 'rockfall', hop: 1 }, { t: 184, kind: 'boulder' }, { t: 220, kind: 'rockfall', roll: 2 },
+    { at: 5850, hint: 'Die Sonne ist weg, und überall liegen Steine. Einer wird gleich Jakobs Kissen.', source: '1. Mose 28,11', parts: [
+      { t: 76, kind: 'rock' }, { t: 112, kind: 'boulder' }, { t: 148, kind: 'rock' }, { t: 184, kind: 'boulder' }, { t: 220, kind: 'rock' },
     ] },
-    { at: 11700, hint: 'Wolken wie Stufen! Jeder Sprung bringt dich höher.', parts: [
+    { at: 11700, hint: 'Die Leiter reicht bis in den Himmel! Spring Stufe um Stufe hinauf.', source: '1. Mose 28,12', parts: [
       { t: 80, pit: 136 }, { t: 92, step: 26, y: 106 }, { t: 136, step: 26, y: 70 }, { t: 180, step: 26, y: 34 },
     ] },
-    { at: 20600, hint: 'Der Fluss Jabbok! Die Steine sind schmal, spring im Takt.', parts: [
+    { at: 20600, hint: 'Jakob geht nachts über den Fluss Jabbok! Die Steine sind schmal, spring im Takt.', source: '1. Mose 32,23–24', parts: [
       { t: 80, pit: 130 }, { t: 96, step: 17, y: 128 }, { t: 134, step: 17, y: 128 }, { t: 172, step: 17, y: 128 },
     ] },
-    { at: 24050, hint: 'Die ganze Herde ist unterwegs! Drüber oder drunter durch?', parts: [
-      { t: 76, kind: 'sheep', hop: 1 }, { t: 111, kind: 'boulder' }, { t: 147, kind: 'sheep', hop: 0 },
+    { at: 24050, hint: 'Schafe, Kamele und Kühe! Jakob schenkt Esau ganze Herden.', source: '1. Mose 33,8–11', parts: [
+      { t: 76, kind: 'sheep', hop: 1 }, { t: 111, kind: 'camel' }, { t: 147, kind: 'cow' },
     ] },
   ],
   obstacles: [

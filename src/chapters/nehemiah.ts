@@ -52,6 +52,11 @@ export const nehemiah: Chapter = {
       no: 'Noch nicht ganz: Erst haben sie gelacht, dann gedroht. Meinen sie es jetzt wirklich gut?',
     },
   ],
+  rescue: [
+    { text: 'Was will Nehemia in Jerusalem bauen?', answers: ['Die Stadtmauer', 'Einen Turm'], right: 0, source: 'Nehemia 2,17' },
+    { text: 'Nach wie vielen Tagen ist die Mauer fertig?', answers: ['Nach 7 Tagen', 'Nach 52 Tagen'], right: 1, source: 'Nehemia 6,15' },
+    { text: 'Wer liest dem Volk aus Gottes Wort vor?', answers: ['Esra', 'Goliat'], right: 0, source: 'Nehemia 8,1–3' },
+  ],
   goal: { text: 'Geschafft! Die Mauer steht, weil Gott geholfen hat und alle mitgebaut haben.', source: 'Nehemia 6,15–16' },
   treasure: [
     { text: 'Die Mauer war heil. Aber später vergaßen viele Gott wieder. Auch Herzen müssen heil werden.', source: 'Nehemia 13,15–18' },
@@ -63,15 +68,14 @@ export const nehemiah: Chapter = {
   sparkName: 'Steine',
   gaps: [6900, 9750, 16250, FINISHED],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2500, hint: 'Trümmer auf dem Weg! Mal liegen sie eng, mal weit.', parts: [
+  tricks: [    { at: 2500, hint: 'Jerusalems Mauer liegt in Trümmern! Mal liegen sie eng, mal weit.', source: 'Nehemia 1,3', parts: [
       { t: 76, kind: 'bricks' }, { t: 110, kind: 'boulder' }, { t: 146, kind: 'rockfall', roll: 4 }, { t: 180, pit: 18 }, { t: 226, kind: 'boulder' }, { t: 262, kind: 'rockfall', roll: 2 }, { t: 298, kind: 'bricks' },
     ] },
-    { at: 11050, hint: 'Baustelle! Eimer hüpfen am Seil, unter Leitern nur laufen.', parts: [
+    { at: 11050, hint: 'Alle arbeiten mit ganzem Herzen! Eimer am Seil, unter Leitern nur laufen.', source: 'Nehemia 3,38', parts: [
       { t: 76, kind: 'planks' }, { t: 113, kind: 'bucket', hop: 0 }, { t: 147, kind: 'ladder' }, { t: 180, kind: 'bucket', hop: 1 }, { t: 214, kind: 'planks' }, { t: 250, kind: 'ladder' }, { t: 284, kind: 'bricks' },
     ] },
-    { at: 20100, hint: 'Von Turm zu Turm! Kurze Dächer, und das letzte hebt dich hoch.', parts: [
-      { t: 78, pit: 192 }, { t: 91, step: 17, y: 114 }, { t: 125, step: 17, y: 80 }, { t: 159, step: 17, y: 114 }, { t: 193, step: 17, y: 80 }, { t: 228, step: 26, y: 112, lift: 30 }, { t: 306, kind: 'boulder' },
+    { at: 20100, hint: 'Zwei Chöre ziehen über die Mauer! Von Turm zu Turm, spring im Takt.', source: 'Nehemia 12,31.38', parts: [
+      { t: 78, pit: 192 }, { t: 91, step: 17, y: 114 }, { t: 125, step: 17, y: 80 }, { t: 159, step: 17, y: 114 }, { t: 193, step: 17, y: 80 }, { t: 228, step: 26, y: 112 }, { t: 306, kind: 'boulder' },
     ] },
   ],
   obstacles: [

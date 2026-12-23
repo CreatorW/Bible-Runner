@@ -112,13 +112,13 @@ export function jacobScene({ g, calm, view, box, bands, stars, moon, hills, tree
     },
     platform(s, { x, w, y }) {
       if (dream(s)) {
-        // Wolken aus dem Traum
-        box('#fff8e0', x, y, w, 8)
-        box('#d8d4ee', x + 6, y + 8, w - 12, 4)
-        for (let dx = 8; dx < w - 20; dx += 34) {
-          box('#fff8e0', x + dx, y - 2, 20, 4)
-          box('#d8d4ee', x + dx + 6, y + 12, 14, 4)
-        }
+        // Stufen der Himmelsleiter. Sie steht auf der Erde.
+        const bottom = s.pits.some(p => x > p.x && x < p.x + p.w) ? view.bottom : HORIZON + 6
+        box('#d9a441', x + 4, y, 6, bottom - y)
+        box('#d9a441', x + w - 10, y, 6, bottom - y)
+        for (let at = y + 22; at < bottom; at += 18) box('#b98436', x + 4, at, w - 8, 4)
+        box('#ffe08a', x, y, w, 8)
+        box('#fff8e0', x, y, w, 2)
         return
       }
       const land = (color: RGB) => mix(color, [44, 44, 84], night(s) * 0.6)

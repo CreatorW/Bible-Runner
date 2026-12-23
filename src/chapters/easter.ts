@@ -54,6 +54,11 @@ export const easter: Chapter = {
       no: 'Noch nicht ganz: Darin war Jesus eingewickelt, als er ins Grab gelegt wurde.',
     },
   ],
+  rescue: [
+    { text: 'Was ist mit dem großen Stein am Grab?', answers: ['Er ist weggerollt', 'Er ist zerbrochen'], right: 0, source: 'Lukas 24,2' },
+    { text: 'Für wen hält Maria Jesus zuerst?', answers: ['Für einen Soldaten', 'Für den Gärtner'], right: 1, source: 'Johannes 20,15' },
+    { text: 'Was sagt Jesus zu seinen Jüngern?', answers: ['Friede sei mit euch!', 'Geht weg!'], right: 0, source: 'Johannes 20,19' },
+  ],
   goal: { text: 'Geschafft! Jesus zeigt ihnen seine Hände und seine Seite. Er ist es wirklich, und alle freuen sich!', source: 'Johannes 20,20' },
   treasure: [
     { text: 'Ganz am Anfang versprach Gott: Einer wird die Schlange besiegen. Jesus hat gesiegt!', source: '1. Mose 3,15 und Hebräer 2,14' },
@@ -64,23 +69,22 @@ export const easter: Chapter = {
   race: { until: GRAVE },
   pace: [{ at: 0, speed: 6.5 }, { at: GRAVE, speed: 9.5 }, { at: 17600, speed: 8 }, { at: 24300, speed: 7 }, { at: 25000, speed: 3 }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2900, hint: 'Durch die dunklen Gassen! Unter den Tüchern nicht springen.', parts: [
+  tricks: [    { at: 2900, hint: 'Es ist noch dunkel! Unter den Tüchern nicht springen.', source: 'Johannes 20,1', parts: [
       { t: 76, kind: 'jars' }, { t: 111, kind: 'cart', roll: 4 }, { t: 147, kind: 'banner' }, { t: 180, kind: 'boulder' }, { t: 212, pit: 22 },
     ] },
-    { at: 5850, hint: 'Petrus gibt alles! Bleib dran, über Krüge und Karren.', parts: [
+    { at: 5850, hint: 'Petrus und Johannes laufen los! Über Krüge und Karren.', source: 'Johannes 20,3–4', parts: [
       { t: 76, kind: 'cart', roll: 5 }, { t: 110, kind: 'bricks' }, { t: 144, kind: 'banner' }, { t: 178, kind: 'jars' }, { t: 213, pit: 20 },
     ] },
-    { at: 8550, hint: 'Über die Gartenmauer! Die Steine wackeln unter dir weg.', parts: [
-      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    { at: 8550, hint: 'Da ist der Garten! Lauf durch Büsche und Dornen.', source: 'Johannes 19,41', parts: [
+      { t: 76, kind: 'thorns' }, { t: 112, kind: 'bush' }, { t: 147, kind: 'log', roll: 3 }, { t: 183, kind: 'stump' },
     ] },
-    { at: 11700, hint: 'Quer durch den Garten, so schnell du kannst!', parts: [
+    { at: 11700, hint: 'Johannes läuft voraus, schneller als Petrus!', source: 'Johannes 20,4', parts: [
       { t: 76, kind: 'thorns' }, { t: 110, kind: 'log', roll: 4 }, { t: 144, pit: 24 }, { t: 194, kind: 'bush' }, { t: 226, kind: 'boulder' },
     ] },
-    { at: 17550, hint: 'Erzähl es allen! Schnell den Hang hinunter.', parts: [
-      { t: 76, kind: 'rockfall', roll: 5 }, { t: 110, kind: 'stump' }, { t: 144, pit: 18 },
+    { at: 17550, hint: 'Jesus schickt Maria zu seinen Jüngern! Schnell durch den Garten.', source: 'Johannes 20,17', parts: [
+      { t: 76, kind: 'bush' }, { t: 112, kind: 'rock' }, { t: 148, kind: 'stump' },
     ] },
-    { at: 20600, hint: 'Von Stein zu Stein über das Tal!', parts: [
+    { at: 20600, hint: 'Maria hat eine große Nachricht! Von Stein zu Stein in die Stadt.', source: 'Johannes 20,18', parts: [
       { t: 78, pit: 114 }, { t: 91, step: 17, y: 112 }, { t: 125, step: 17, y: 78 }, { t: 159, step: 17, y: 112 }, { t: 228, kind: 'jars' },
     ] },
   ],

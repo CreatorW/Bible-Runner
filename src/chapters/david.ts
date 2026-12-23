@@ -51,6 +51,11 @@ export const david: Chapter = {
       no: 'Noch nicht ganz: Wer hat David geholfen, als der Löwe und der Bär kamen?',
     },
   ],
+  rescue: [
+    { text: 'Was spielt David für König Saul?', answers: ['Trommel', 'Harfe'], right: 1, source: '1. Samuel 16,23' },
+    { text: 'Wie viele Steine nimmt David aus dem Bach?', answers: ['Fünf', 'Zwölf'], right: 0, source: '1. Samuel 17,40' },
+    { text: 'Vor welchen Tieren hat Gott David gerettet?', answers: ['Vor Wolf und Schlange', 'Vor Löwe und Bär'], right: 1, source: '1. Samuel 17,37' },
+  ],
   goal: { text: 'Geschafft! Gott hat aus einem Hirtenjungen einen König gemacht.', source: '2. Samuel 7,8–9' },
   treasure: [
     { text: 'Gott hat David versprochen: Einer aus deiner Familie wird für immer König sein.', source: '2. Samuel 7,12–16' },
@@ -65,20 +70,19 @@ export const david: Chapter = {
     hit: { text: 'Getroffen! Der Riese fällt um. Nicht mit Schwert oder Spieß hat Gott geholfen.', source: '1. Samuel 17,47–50' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2900, hint: 'Löwe und Bär! Einer schleicht, einer rennt.', parts: [
+  tricks: [    { at: 2900, hint: 'Löwe und Bär wollen ein Schaf holen! David läuft ihnen nach.', source: '1. Samuel 17,34–35', parts: [
       { t: 76, kind: 'lionRun', roll: 3 }, { t: 116, kind: 'bear', roll: 1 }, { t: 156, kind: 'lionRun', roll: 6 }, { t: 198, kind: 'boulder' },
     ] },
-    { at: 8550, hint: 'Ein Bär auf dem Pfad, und Schafe springen durcheinander!', parts: [
-      { t: 76, kind: 'bear', roll: 3 }, { t: 112, kind: 'sheep', hop: 1 }, { t: 147, kind: 'boulder' }, { t: 183, kind: 'sheep', hop: 0 },
+    { at: 8550, hint: 'David bringt seinen Brüdern Korn, Brot und Käse ins Lager.', source: '1. Samuel 17,17–20', parts: [
+      { t: 76, kind: 'jars' }, { t: 112, kind: 'cart', roll: 3 }, { t: 148, kind: 'sack' }, { t: 183, kind: 'boulder' },
     ] },
-    { at: 11700, hint: 'Der Bach im Tal! Spring von Stein zu Stein.', parts: [
+    { at: 11700, hint: 'Fünf glatte Steine aus dem Bach! Spring von Stein zu Stein.', source: '1. Samuel 17,40', parts: [
       { t: 80, pit: 130 }, { t: 95, step: 18, y: 130 }, { t: 134, step: 18, y: 110 }, { t: 174, step: 18, y: 130 },
     ] },
-    { at: 14650, hint: 'Verstecke in den Felsen! Die Steine sinken, spring sofort weiter.', parts: [
-      { t: 80, pit: 136 }, { t: 92, step: 22, y: 116, lift: -14 }, { t: 134, step: 22, y: 106, lift: -14 }, { t: 176, step: 22, y: 96, lift: -14 },
+    { at: 14650, hint: 'Alle Soldaten fliehen vor Goliat! Nur David läuft weiter.', source: '1. Samuel 17,24', parts: [
+      { t: 76, kind: 'boulder' }, { t: 112, kind: 'cart', roll: 4 }, { t: 147, kind: 'rock' }, { t: 183, kind: 'jars' },
     ] },
-    { at: 20100, hint: 'Tanz im Takt der Trommel! Hoch, kurz, kurz, hoch, kurz. Und noch einmal!', parts: [
+    { at: 20100, hint: 'David tanzt mit ganzer Kraft vor Gott! Hoch, kurz, kurz, hoch, kurz. Und noch einmal!', source: '2. Samuel 6,14', parts: [
       { t: 76, kind: 'boulder' }, { t: 114, kind: 'jar' }, { t: 147, kind: 'jar' }, { t: 184, kind: 'boulder' }, { t: 222, kind: 'jar' }, { t: 258, kind: 'boulder' }, { t: 296, kind: 'jar' },
     ] },
   ],

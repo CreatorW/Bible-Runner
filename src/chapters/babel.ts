@@ -45,6 +45,11 @@ export const babel: Chapter = {
       no: 'Noch nicht ganz: Vom Umwerfen steht hier nichts in der Bibel. Hör einmal genau hin, was die Leute sagen!',
     },
   ],
+  rescue: [
+    { text: 'Woraus bauen die Menschen den Turm?', answers: ['Aus Holz', 'Aus Ziegeln'], right: 1, source: '1. Mose 11,3' },
+    { text: 'Bis wohin soll der Turm reichen?', answers: ['Bis an den Himmel', 'Bis zum Meer'], right: 0, source: '1. Mose 11,4' },
+    { text: 'Wie heißt die Stadt am Ende?', answers: ['Bethlehem', 'Babel'], right: 1, source: '1. Mose 11,9' },
+  ],
   goal: { text: 'Geschafft! Der Turm wird nie fertig. Aber Gott hat schon einen Plan, der allen Völkern Gutes bringt.', source: '1. Mose 11,8 und 12,3' },
   treasure: [
     { text: 'Die Menschen wollten sich selbst groß machen und bis an den Himmel kommen. Das ging schief.', source: '1. Mose 11,4–8' },
@@ -53,23 +58,22 @@ export const babel: Chapter = {
   ],
   treasureSprite: 'flame',
   garbleFrom: TOWER,
-  tricks: [
-    { at: 2900, hint: 'Strickleitern! Darunter nicht springen, dazwischen schon.', parts: [
+  tricks: [    { at: 2900, hint: 'Auf, wir bauen einen Turm! Unter den Leitern nicht springen.', source: '1. Mose 11,4', parts: [
       { t: 76, kind: 'ladder' }, { t: 114, kind: 'bricks' }, { t: 150, kind: 'ladder' }, { t: 188, kind: 'bricks' },
     ] },
-    { at: 5850, hint: 'Karren voller Ziegel! Dazwischen hängt eine Leiter.', parts: [
+    { at: 5850, hint: 'Ziegel brennen! Volle Karren kommen vom Ofen.', source: '1. Mose 11,3', parts: [
       { t: 76, kind: 'cart', roll: 2 }, { t: 112, kind: 'bricks' }, { t: 148, kind: 'ladder' }, { t: 182, kind: 'cart', roll: 5 }, { t: 218, kind: 'planks' },
     ] },
-    { at: 8550, hint: 'Der Lastenaufzug! Er hebt dich hoch, dann spring weiter.', parts: [
-      { t: 80, pit: 100 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 24, y: 62 },
+    { at: 8550, hint: 'Ziegel statt Steine, Erdharz statt Mörtel! Lauf unter den hohen Eimern durch.', source: '1. Mose 11,3', parts: [
+      { t: 76, kind: 'bricks' }, { t: 112, kind: 'bucket', hop: 1 }, { t: 147, kind: 'bricks' }, { t: 183, kind: 'bucket', hop: 0 },
     ] },
-    { at: 11700, hint: 'Eimer am Seil! Unter den hohen durch, über die tiefen springen.', parts: [
+    { at: 11700, hint: 'Bis an den Himmel soll er reichen! Über tiefe Eimer springen, unter hohen durch.', source: '1. Mose 11,4', parts: [
       { t: 76, kind: 'bucket', hop: 0 }, { t: 114, kind: 'bucket', hop: 1 }, { t: 150, pit: 20 }, { t: 202, kind: 'bucket', hop: 0 },
     ] },
-    { at: 20600, hint: 'Karren kommen dir entgegen! Der zweite ist schneller.', parts: [
+    { at: 20600, hint: 'Keiner versteht mehr den anderen! Die Karren fahren durcheinander.', source: '1. Mose 11,7', parts: [
       { t: 76, kind: 'cart', roll: 3 }, { t: 118, kind: 'jars' }, { t: 160, kind: 'cart', roll: 6 }, { t: 198, pit: 24 },
     ] },
-    { at: 23750, hint: 'Weg vom Turm! Jeder rennt woandershin.', parts: [
+    { at: 23750, hint: 'Gott zerstreut die Menschen in alle Länder! Alle brechen auf.', source: '1. Mose 11,8', parts: [
       { t: 76, kind: 'cart', roll: 6 }, { t: 110, kind: 'rock' }, { t: 144, pit: 22 }, { t: 192, kind: 'jars' },
     ] },
   ],

@@ -53,6 +53,11 @@ export const ministry: Chapter = {
       no: 'Noch nicht ganz: Jesus braucht kein Ruder. Wer hat das Meer gemacht?',
     },
   ],
+  rescue: [
+    { text: 'Was waren Petrus und Andreas von Beruf?', answers: ['Fischer', 'Hirten'], right: 0, source: 'Markus 1,16' },
+    { text: 'Was tut Jesus zuerst im Sturm?', answers: ['Er rudert', 'Er schläft'], right: 1, source: 'Markus 4,38' },
+    { text: 'Wie viele Brote hat der Junge?', answers: ['Fünf', 'Hundert'], right: 0, source: 'Johannes 6,9' },
+  ],
   goal: { text: 'Geschafft! Wo Jesus ist, kann man schon sehen, wie Gottes Reich ist.', source: 'Markus 1,15 und Lukas 7,22' },
   treasure: [
     { text: 'Gott hatte versprochen: Mein Retter macht Kranke gesund. Jesus sagt: Heute ist es wahr geworden!', source: 'Lukas 4,17–21' },
@@ -67,23 +72,22 @@ export const ministry: Chapter = {
     done: { text: 'Alle sind satt! Und zwölf Körbe voll bleiben übrig.', source: 'Markus 6,42–44' },
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2900, hint: 'Vögel und Fässer am Ufer! Drüber oder drunter durch?', parts: [
-      { t: 76, kind: 'barrel', roll: 4 }, { t: 112, kind: 'bird', hop: 1 }, { t: 146, kind: 'jars' }, { t: 183, kind: 'bird', hop: 0 }, { t: 219, kind: 'boulder' },
+  tricks: [    { at: 2900, hint: 'Am See werfen die Fischer ihre Netze aus!', source: 'Markus 1,16', parts: [
+      { t: 76, kind: 'net' }, { t: 112, kind: 'barrel', roll: 4 }, { t: 147, kind: 'bird', hop: 1 }, { t: 182, kind: 'jars' }, { t: 218, kind: 'net' },
     ] },
-    { at: 5850, hint: 'Netze und Fässer am Hafen! Die Vögel tauchen ab.', parts: [
-      { t: 76, kind: 'bird', hop: 0 }, { t: 112, kind: 'barrel', roll: 5 }, { t: 147, kind: 'bird', hop: 1 }, { t: 181, kind: 'jars' }, { t: 217, kind: 'barrel', roll: 2 },
+    { at: 5850, hint: 'So viele Menschen, dass niemand mehr durchkommt!', source: 'Markus 2,2', parts: [
+      { t: 76, kind: 'jars' }, { t: 112, kind: 'barrel', roll: 5 }, { t: 147, kind: 'boulder' }, { t: 182, kind: 'jars' }, { t: 218, kind: 'barrel', roll: 2 },
     ] },
-    { at: 8550, hint: 'Die ersten Wellen! Nach der hohen kommt sofort die nächste.', parts: [
+    { at: 8550, hint: 'Ein großer Sturm kommt auf! Nach der hohen Welle kommt sofort die nächste.', source: 'Markus 4,37', parts: [
       { t: 76, kind: 'crest' }, { t: 111, kind: 'wave', roll: 5 }, { t: 146, kind: 'crest', roll: 2 }, { t: 181, kind: 'wave' },
     ] },
-    { at: 11700, hint: 'Riesige Wellen! Manche rollen viel schneller heran.', parts: [
+    { at: 11700, hint: 'Die Wellen schlagen ins Boot! Manche rollen viel schneller heran.', source: 'Markus 4,37', parts: [
       { t: 76, kind: 'wave', roll: 2 }, { t: 111, kind: 'crest' }, { t: 147, kind: 'wave', roll: 6 }, { t: 180, kind: 'crest', roll: 1 }, { t: 218, kind: 'wave', roll: 4 },
     ] },
-    { at: 14950, hint: 'Das Boot schwankt! Welle um Welle, immer schneller.', parts: [
+    { at: 14950, hint: 'Das Boot läuft voll! Welle um Welle, immer schneller.', source: 'Markus 4,37–38', parts: [
       { t: 76, kind: 'wave', roll: 1 }, { t: 112, kind: 'wave', roll: 3 }, { t: 148, kind: 'crest', roll: 2 }, { t: 184, kind: 'wave', roll: 5 },
     ] },
-    { at: 20600, hint: 'Steine rollen den Hang herunter, und der Weg hat Löcher!', parts: [
+    { at: 20600, hint: 'Die Menschen laufen Jesus zu Fuß hinterher! Der Hang ist steinig.', source: 'Markus 6,33', parts: [
       { t: 76, kind: 'rockfall', roll: 4 }, { t: 110, pit: 20 }, { t: 159, kind: 'boulder' }, { t: 193, kind: 'rockfall', roll: 1 }, { t: 225, kind: 'rockfall', roll: 5 },
     ] },
   ],

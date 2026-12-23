@@ -46,6 +46,11 @@ export const abraham: Chapter = {
       no: 'Noch nicht ganz: Für Abraham sieht es unmöglich aus. Aber wer hat es ihm versprochen?',
     },
   ],
+  rescue: [
+    { text: 'Wie heißt Abrahams Frau?', answers: ['Sara', 'Rut'], right: 0, source: '1. Mose 12,5' },
+    { text: 'Womit vergleicht Gott Abrahams viele Nachkommen?', answers: ['Mit Schafen', 'Mit den Sternen'], right: 1, source: '1. Mose 15,5' },
+    { text: 'Wie heißt der Sohn von Abraham und Sara?', answers: ['Isaak', 'Mose'], right: 0, source: '1. Mose 21,3' },
+  ],
   goal: { text: 'Geschafft! Abraham ging los, ohne den Weg zu kennen. Er hat Gott vertraut.', source: 'Hebräer 11,8' },
   treasure: [
     { text: 'Einmal sollte Abraham sogar Isaak hergeben. Aber Gott hielt ihn auf und gab selbst einen Widder.', source: '1. Mose 22,1–14' },
@@ -55,23 +60,22 @@ export const abraham: Chapter = {
   treasureSprite: 'star',
   sparks: [900, 2350, 7750, 8650, 14650, 16750, 18100, 24500, 25300],
   sparkName: 'Sterne',
-  tricks: [
-    { at: 2900, hint: 'Dornbüsche hüpfen im Wind! Unter den hohen durch, über die tiefen springen.', parts: [
+  tricks: [    { at: 2900, hint: 'Gott sagt: Geh aus deinem Land! Unterwegs treibt der Wind Büsche heran.', source: '1. Mose 12,1', parts: [
       { t: 76, kind: 'tumbleweed', roll: 3, hop: 1 }, { t: 114, kind: 'rock' }, { t: 156, kind: 'tumbleweed', roll: 3, hop: 0 }, { t: 196, kind: 'tumbleweed', roll: 4, hop: 1 },
     ] },
-    { at: 6100, hint: 'Ein trockenes Flusstal! Steine rollen, und der Boden hat Risse.', parts: [
+    { at: 6100, hint: 'Abraham zieht immer weiter nach Süden, durch trockenes Land.', source: '1. Mose 12,9', parts: [
       { t: 76, kind: 'rockfall', roll: 3 }, { t: 112, pit: 18 }, { t: 158, kind: 'boulder' },
     ] },
-    { at: 8900, hint: 'Zelte im Wind! Unter den Tüchern nicht springen.', parts: [
+    { at: 8900, hint: 'Abraham schlägt seine Zelte bei Hebron auf! Unter den Tüchern nicht springen.', source: '1. Mose 13,18', parts: [
       { t: 76, kind: 'jars' }, { t: 112, kind: 'banner' }, { t: 148, kind: 'tumbleweed', roll: 4 },
     ] },
-    { at: 11700, hint: 'Gruben im Dunkeln! Schau genau hin und spring erst an der Kante.', parts: [
+    { at: 11700, hint: 'Das Tal Siddim ist voller Gruben! Schau im Dunkeln genau hin.', source: '1. Mose 14,10', parts: [
       { t: 76, pit: 22 }, { t: 118, pit: 12 }, { t: 154, pit: 25 }, { t: 200, pit: 16 },
     ] },
-    { at: 14900, hint: 'Sandhügel im Sternenlicht! Der Sand gibt nach, spring schnell weiter.', parts: [
-      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    { at: 14900, hint: 'Lot ist gefangen! Abraham jagt nachts hinterher und holt alle zurück.', source: '1. Mose 14,14–16', parts: [
+      { t: 76, kind: 'camel', roll: 3 }, { t: 112, kind: 'boulder' }, { t: 148, kind: 'jars' },
     ] },
-    { at: 20600, hint: 'Krüge unter Zelttüchern! Erst kurz tippen, dann hoch springen.', parts: [
+    { at: 20600, hint: 'Drei Gäste! Abraham läuft ihnen zwischen den Zelten entgegen.', source: '1. Mose 18,2', parts: [
       { t: 76, kind: 'jar' }, { t: 73, kind: 'banner', hang: 30 }, { t: 122, kind: 'boulder' }, { t: 160, pit: 24 }, { t: 208, kind: 'jar' }, { t: 205, kind: 'banner', hang: 30 },
     ] },
   ],

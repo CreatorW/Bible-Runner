@@ -6,7 +6,7 @@ export type Line = { who?: 'Mose' | 'Frau'; text: string; source: string }
 /** Ein Teil einer kniffligen Stelle. `t`: So viele Bilder nach dem Beginn erreicht ihn die Figur. */
 export type TrickPart = { t: number } & (
   | { pit: number } // Spalte im Boden, Breite in Bildern
-  | { step: number; y: number; /** So weit hebt er sich nach der Ankunft, unter null sinkt er. */ lift?: number } // Trittstein, Breite in Bildern und Höhe der Oberkante
+  | { step: number; y: number } // Trittstein, Breite in Bildern und Höhe der Oberkante
   | {
       kind: Kind
       /** Länge, falls das Hindernis von oben hängt. */
@@ -64,13 +64,15 @@ export type Chapter = {
   finds: { name: string; sprite: Name; at: number; /** Höhe, sonst FIND_Y */ y?: number; /** Liegt auch auf dem zweiten Weg. */ alsoY?: number; text: string; source: string }[]
   /** `parts`: Nach der richtigen Antwort teilt sich das Meer. */
   questions: { text: string; answers: [string, string]; right: number; yes: Line; no: string; parts?: true }[]
+  /** Sind alle Herzen weg, geht es nur mit einer richtigen Antwort weiter. Fehlt, wo man nicht scheitern kann. */
+  rescue?: { text: string; answers: [string, string]; right: number; source: string }[]
   goal: Line
   /** Die Brücke von dieser Geschichte zu Jesus Christus. */
   treasure: Line[]
   /** Fehlt nur, wenn `walk` gesetzt ist. */
   treasureSprite?: Name
   /** Feste Stellen, die man üben muss. Wer scheitert, beginnt an der Stelle neu. */
-  tricks: { at: number; hint: string; parts: TrickPart[] }[]
+  tricks: { at: number; hint: string; source?: string; parts: TrickPart[] }[]
   /** Ab hier erscheinen Texte erst in fremden Zeichen und werden dann lesbar. */
   garbleFrom?: number
   /** Ebenen, auf denen man landen und weiterlaufen kann. `y` ist die Oberkante. */

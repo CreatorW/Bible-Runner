@@ -52,6 +52,11 @@ export const paul: Chapter = {
       no: 'Noch nicht ganz: Auch ein starkes Schiff kann zerbrechen. Auf wen verlässt er sich?',
     },
   ],
+  rescue: [
+    { text: 'Wohin ist Saulus unterwegs, als er das Licht sieht?', answers: ['Nach Damaskus', 'Nach Bethlehem'], right: 0, source: 'Apostelgeschichte 9,3' },
+    { text: 'Was tun Paulus und Silas nachts im Gefängnis?', answers: ['Sie schlafen', 'Sie singen für Gott'], right: 1, source: 'Apostelgeschichte 16,25' },
+    { text: 'Vor welcher Insel zerbricht das Schiff?', answers: ['Vor Malta', 'Vor Kreta'], right: 0, source: 'Apostelgeschichte 27,41 und 28,1' },
+  ],
   goal: { text: 'Geschafft! Zwei Jahre lang erzählt Paulus in Rom allen von Jesus, mutig und ungehindert.', source: 'Apostelgeschichte 28,30–31' },
   treasure: [
     { text: 'Paulus war ein Feind von Jesus. Jesus vergab ihm und machte ihn zu seinem Boten.', source: '1. Timotheus 1,12–16' },
@@ -78,20 +83,19 @@ export const paul: Chapter = {
   },
   pace: [{ at: 0, speed: 6 }, { at: 20000, speed: 9 }, { at: 24300, speed: 9 }, { at: 25300, speed: 7 }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
-  tricks: [
-    { at: 2600, hint: 'Heißer Wind auf der Wüstenstraße!', parts: [
+  tricks: [    { at: 2600, hint: 'Voller Wut eilt Saulus nach Damaskus!', source: 'Apostelgeschichte 9,1–2', parts: [
       { t: 76, kind: 'tumbleweed', roll: 4 }, { t: 112, kind: 'boulder' }, { t: 147, kind: 'scorpion', roll: 3 }, { t: 183, kind: 'stump' }, { t: 218, kind: 'tumbleweed', roll: 6 },
     ] },
-    { at: 8550, hint: 'Über den Gebirgsbach! Die Felsen heben und senken sich.', parts: [
-      { t: 80, pit: 136 }, { t: 92, step: 28, y: 118, lift: 34 }, { t: 140, step: 22, y: 86, lift: -14 }, { t: 182, step: 22, y: 104 },
+    { at: 8550, hint: 'Paulus ist oft in Gefahr auf Flüssen! Spring von Stein zu Stein.', source: '2. Korinther 11,26', parts: [
+      { t: 80, pit: 130 }, { t: 92, step: 22, y: 118 }, { t: 134, step: 22, y: 98 }, { t: 174, step: 22, y: 116 },
     ] },
-    { at: 11700, hint: 'Über die hohen Berge! Von Fels zu Fels, und Steine rollen.', parts: [
+    { at: 11700, hint: 'Zu Fuß über die Berge nach Antiochia! Steine rollen herab.', source: 'Apostelgeschichte 13,14', parts: [
       { t: 80, pit: 96 }, { t: 93, step: 21, y: 106 }, { t: 134, step: 20, y: 72 }, { t: 222, kind: 'rockfall', roll: 3 },
     ] },
-    { at: 17550, hint: 'Auf hoher See! Zwei schnelle Wellen, eine langsame.', parts: [
+    { at: 17550, hint: 'Der Wind kommt von vorn! Zwei schnelle Wellen, eine langsame.', source: 'Apostelgeschichte 27,4', parts: [
       { t: 76, kind: 'wave', roll: 6 }, { t: 110, kind: 'crest', roll: 3 }, { t: 145, kind: 'wave', roll: 1 },
     ] },
-    { at: 20100, hint: 'Haltet euch fest! Der Sturm wirft Welle um Welle.', parts: [
+    { at: 20100, hint: 'Ein Sturm aus Nordosten reißt das Schiff mit! Welle um Welle.', source: 'Apostelgeschichte 27,14–15', parts: [
       { t: 76, kind: 'crest', roll: 2 }, { t: 112, kind: 'wave', roll: 6 }, { t: 147, kind: 'crest' }, { t: 182, kind: 'wave', roll: 3 }, { t: 217, kind: 'crest', roll: 5 }, { t: 252, kind: 'wave' }, { t: 287, kind: 'crest', roll: 3 },
     ] },
   ],
