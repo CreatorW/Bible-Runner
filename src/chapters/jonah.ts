@@ -67,15 +67,24 @@ export const jonah: Chapter = {
     { at: 2900, hint: 'Das Schiff bricht fast! Löcher im Deck und rollende Fässer.', parts: [
       { t: 76, pit: 14 }, { t: 116, kind: 'barrel', roll: 4 }, { t: 150, pit: 18 }, { t: 198, kind: 'barrel', roll: 1 }, { t: 232, kind: 'barrel', roll: 6 },
     ] },
+    { at: 5850, hint: 'Das Schiff kippt! Fässer rollen, Eimer schwingen.', parts: [
+      { t: 76, kind: 'barrel', roll: 5 }, { t: 111, kind: 'bucket', hop: 1 }, { t: 146, kind: 'planks' }, { t: 181, kind: 'bucket', hop: 0 }, { t: 217, kind: 'barrel', roll: 2 },
+    ] },
+    { at: 8450, hint: 'Tief unten im Meer! Unter den hohen Fischen durch.', parts: [
+      { t: 76, kind: 'tallCoral' }, { t: 111, kind: 'fish', hop: 1 }, { t: 145, pit: 18 }, { t: 191, kind: 'fish', hop: 0 },
+    ] },
     { at: 11700, hint: 'Im Fischbauch! Hüpfende Fische und Wasserlöcher.', parts: [
       { t: 76, kind: 'fish', hop: 1 }, { t: 110, pit: 20 }, { t: 158, kind: 'tallCoral' }, { t: 194, kind: 'fish', hop: 0 },
+    ] },
+    { at: 17550, hint: 'Am Strand! Die Steine sinken im Sand, spring weiter.', parts: [
+      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
     ] },
     { at: 20600, hint: 'Gedränge am Stadttor! Manche Karren sind schnell, manche langsam.', parts: [
       { t: 76, kind: 'cart', roll: 5 }, { t: 110, kind: 'boulder' }, { t: 144, kind: 'cart', roll: 1 }, { t: 177, kind: 'jar' }, { t: 212, kind: 'boulder' },
     ] },
   ],
   obstacles: [
-    ['jars', 'sack', 'bucket', 'planks'],
+    ['jars', 'sack', 'bucket', 'planks', 'barrel'],
     ['coral', 'tallCoral', 'fish'],
     ['rock', 'boulder', 'jars', 'cart'],
   ],

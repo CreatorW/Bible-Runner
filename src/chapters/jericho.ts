@@ -57,20 +57,26 @@ export const jericho: Chapter = {
   treasureSprite: 'cord',
   rounds: DAYS,
   tricks: [
-    { at: 2900, hint: 'Steil hinab zum Jordan! Spring auf den Felsen. Unter den Ranken nur laufen.', parts: [
-      { t: 80, pit: 70 }, { t: 98, step: 20, y: 104 }, { t: 186, kind: 'vine' }, { t: 220, kind: 'boulder' },
+    { at: 2500, hint: 'Steil hinab zum Jordan! Spring auf den Felsen. Unter den Ranken nur laufen.', parts: [
+      { t: 80, pit: 70 }, { t: 98, step: 20, y: 104 }, { t: 186, kind: 'vine' }, { t: 220, kind: 'boulder' }, { t: 256, kind: 'rockfall', roll: 4 }, { t: 291, kind: 'vine' },
     ] },
     { at: 11700, hint: 'Der Weg um die Stadt ist eng! Kurz, kurz, weit, hoch.', parts: [
       { t: 76, kind: 'rock' }, { t: 110, kind: 'bush' }, { t: 146, pit: 26 }, { t: 194, kind: 'thorns' },
+    ] },
+    { at: 14650, hint: 'Der sechste Tag! Unter den Ranken durch, über die Steine.', parts: [
+      { t: 76, kind: 'boulder' }, { t: 112, kind: 'vine' }, { t: 147, kind: 'rockfall', roll: 4 }, { t: 182, kind: 'rock' }, { t: 217, kind: 'boulder' },
+    ] },
+    { at: 17600, hint: 'Die erste Runde! Der Boden zittert, und Steine hüpfen.', parts: [
+      { t: 76, kind: 'rockfall', hop: 0 }, { t: 112, kind: 'bush' }, { t: 147, kind: 'rockfall', hop: 1 }, { t: 182, pit: 22 }, { t: 232, kind: 'thorns' },
     ] },
     { at: 20600, hint: 'Siebenmal herum! Schaffst du sieben Sprünge ohne Fehler?', parts: [
       { t: 76, kind: 'rock' }, { t: 114, kind: 'bush' }, { t: 150, kind: 'rock' }, { t: 194, kind: 'boulder' }, { t: 232, kind: 'rock' }, { t: 268, kind: 'bush' }, { t: 312, kind: 'thorns' },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder'],
-    ['rock', 'bush', 'jars', 'boulder'],
-    ['rock', 'bush', 'jars', 'boulder', 'thorns'],
+    ['rock', 'bush', 'boulder', 'rockfall'],
+    ['rock', 'bush', 'jars', 'boulder', 'rockfall'],
+    ['rock', 'bush', 'jars', 'boulder', 'thorns', 'rockfall', 'vine'],
   ],
   extra: {
     at: [6300, 7100], title: 'Rahabs Fenster', length: 6600, from: 10600, hero: 'man', crew: ['simon'], night: 0.55, obstacles: ['rock', 'bush', 'boulder'],

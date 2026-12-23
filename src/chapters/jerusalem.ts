@@ -67,17 +67,26 @@ export const jerusalem: Chapter = {
     { at: 2900, hint: 'Steil geht es den Ölberg hinunter! Steine rollen mit.', parts: [
       { t: 76, kind: 'rockfall', roll: 3 }, { t: 111, pit: 20 }, { t: 160, kind: 'rockfall', roll: 6 }, { t: 194, kind: 'stump' }, { t: 226, kind: 'boulder' },
     ] },
+    { at: 5850, hint: 'Die Straße ist voller Menschen und Zweige!', parts: [
+      { t: 76, kind: 'stump' }, { t: 110, kind: 'sheep', hop: 1 }, { t: 145, kind: 'boulder' }, { t: 181, kind: 'rockfall', roll: 4 }, { t: 216, kind: 'bush' },
+    ] },
+    { at: 8550, hint: 'Tauben und Tische im Tempelhof! Drüber oder drunter durch?', parts: [
+      { t: 76, kind: 'whiteDove', hop: 1 }, { t: 110, kind: 'stall' }, { t: 146, kind: 'whiteDove', hop: 0 }, { t: 181, kind: 'sheep', roll: 5 },
+    ] },
     { at: 11700, hint: 'Tische kippen, Tauben fliegen, Schafe rennen davon!', parts: [
       { t: 76, kind: 'stall' }, { t: 112, kind: 'whiteDove', hop: 1 }, { t: 146, kind: 'sheep', roll: 4 }, { t: 183, kind: 'whiteDove', hop: 0 }, { t: 219, kind: 'stall' },
+    ] },
+    { at: 14950, hint: 'Die Stufen am Tempel! Eine hebt dich hoch.', parts: [
+      { t: 80, pit: 140 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 22, y: 62 }, { t: 182, step: 22, y: 100 },
     ] },
     { at: 20600, hint: 'Über die Treppen zwischen den Häusern!', parts: [
       { t: 80, pit: 100 }, { t: 93, step: 24, y: 108 }, { t: 136, step: 22, y: 74 }, { t: 224, kind: 'cart' },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'stump', 'boulder'],
+    ['rock', 'bush', 'stump', 'boulder', 'rockfall'],
     ['stall', 'jars', 'sheep', 'cart'],
-    ['jar', 'jars', 'bricks', 'cart'],
+    ['jar', 'jars', 'bricks', 'cart', 'banner'],
   ],
   extra: {
     at: [SUPPER], title: 'Nachts im Garten', length: 9000, land: easter, from: -9800, hero: 'john', night: 0, item: 'lamp', obstacles: ['rock', 'bush', 'stump'],

@@ -63,8 +63,11 @@ export const jacob: Chapter = {
     { at: 22960, w: 280, y: 84 }, { at: 23300, w: 360, y: 44 },
   ],
   tricks: [
-    { at: 2900, hint: 'Eine Schlucht! Spring von Fels zu Fels.', parts: [
-      { t: 80, pit: 104 }, { t: 92, step: 28, y: 112 }, { t: 142, step: 28, y: 92 },
+    { at: 2500, hint: 'Eine Schlucht! Von Fels zu Fels, und dann rollt es dir entgegen.', parts: [
+      { t: 80, pit: 104 }, { t: 92, step: 28, y: 112 }, { t: 142, step: 28, y: 92 }, { t: 226, kind: 'rockfall', roll: 3 },
+    ] },
+    { at: 5850, hint: 'Steinschlag am Abend! Manche Steine hüpfen über dich hinweg.', parts: [
+      { t: 76, kind: 'rockfall', hop: 0 }, { t: 112, kind: 'rockfall', roll: 4 }, { t: 148, kind: 'rockfall', hop: 1 }, { t: 184, kind: 'boulder' }, { t: 220, kind: 'rockfall', roll: 2 },
     ] },
     { at: 11700, hint: 'Wolken wie Stufen! Jeder Sprung bringt dich höher.', parts: [
       { t: 80, pit: 136 }, { t: 92, step: 26, y: 106 }, { t: 136, step: 26, y: 70 }, { t: 180, step: 26, y: 34 },
@@ -72,11 +75,14 @@ export const jacob: Chapter = {
     { at: 20600, hint: 'Der Fluss Jabbok! Die Steine sind schmal, spring im Takt.', parts: [
       { t: 80, pit: 130 }, { t: 96, step: 17, y: 128 }, { t: 134, step: 17, y: 128 }, { t: 172, step: 17, y: 128 },
     ] },
+    { at: 24050, hint: 'Die ganze Herde ist unterwegs! Drüber oder drunter durch?', parts: [
+      { t: 76, kind: 'sheep', hop: 1 }, { t: 111, kind: 'boulder' }, { t: 147, kind: 'sheep', hop: 0 },
+    ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder'],
-    ['rock', 'bush', 'boulder'],
-    ['rock', 'bush', 'jars', 'boulder'],
+    ['rock', 'bush', 'boulder', 'rockfall'],
+    ['rock', 'bush', 'boulder', 'rockfall'],
+    ['rock', 'bush', 'jars', 'boulder', 'sheep'],
   ],
   extra: {
     at: [16200], title: 'Bei Laban', length: 7500, land: david, from: 300, hero: 'jacob', waiting: 'rahel', obstacles: ['rock', 'bush', 'stump'],

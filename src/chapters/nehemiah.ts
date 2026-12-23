@@ -64,18 +64,18 @@ export const nehemiah: Chapter = {
   gaps: [6900, 9750, 16250, FINISHED],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
   tricks: [
-    { at: 2900, hint: 'Trümmer auf dem Weg! Mal liegen sie eng, mal weit.', parts: [
-      { t: 76, kind: 'bricks' }, { t: 108, kind: 'boulder' }, { t: 146, kind: 'rockfall', roll: 4 }, { t: 180, pit: 18 }, { t: 226, kind: 'boulder' },
+    { at: 2500, hint: 'Trümmer auf dem Weg! Mal liegen sie eng, mal weit.', parts: [
+      { t: 76, kind: 'bricks' }, { t: 110, kind: 'boulder' }, { t: 146, kind: 'rockfall', roll: 4 }, { t: 180, pit: 18 }, { t: 226, kind: 'boulder' }, { t: 262, kind: 'rockfall', roll: 2 }, { t: 298, kind: 'bricks' },
     ] },
-    { at: 11700, hint: 'Baustelle! Eimer hüpfen am Seil, unter Leitern nur laufen.', parts: [
-      { t: 76, kind: 'planks' }, { t: 113, kind: 'bucket', hop: 0 }, { t: 147, kind: 'ladder' }, { t: 180, kind: 'bucket', hop: 1 }, { t: 214, kind: 'planks' },
+    { at: 11050, hint: 'Baustelle! Eimer hüpfen am Seil, unter Leitern nur laufen.', parts: [
+      { t: 76, kind: 'planks' }, { t: 113, kind: 'bucket', hop: 0 }, { t: 147, kind: 'ladder' }, { t: 180, kind: 'bucket', hop: 1 }, { t: 214, kind: 'planks' }, { t: 250, kind: 'ladder' }, { t: 284, kind: 'bricks' },
     ] },
-    { at: 20600, hint: 'Von Turm zu Turm! Kurze Dächer, schnelle Sprünge.', parts: [
-      { t: 78, pit: 148 }, { t: 91, step: 15, y: 114 }, { t: 125, step: 15, y: 80 }, { t: 159, step: 15, y: 114 }, { t: 193, step: 15, y: 80 },
+    { at: 20100, hint: 'Von Turm zu Turm! Kurze Dächer, und das letzte hebt dich hoch.', parts: [
+      { t: 78, pit: 192 }, { t: 91, step: 17, y: 114 }, { t: 125, step: 17, y: 80 }, { t: 159, step: 17, y: 114 }, { t: 193, step: 17, y: 80 }, { t: 228, step: 26, y: 112, lift: 30 }, { t: 306, kind: 'boulder' },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder', 'cart'],
+    ['rock', 'bush', 'boulder', 'cart', 'rockfall'],
     ['bricks', 'planks', 'bucket', 'ladder'],
     ['jars', 'bricks', 'boulder', 'banner'],
   ],

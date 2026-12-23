@@ -71,17 +71,26 @@ export const ministry: Chapter = {
     { at: 2900, hint: 'Vögel und Fässer am Ufer! Drüber oder drunter durch?', parts: [
       { t: 76, kind: 'barrel', roll: 4 }, { t: 112, kind: 'bird', hop: 1 }, { t: 146, kind: 'jars' }, { t: 183, kind: 'bird', hop: 0 }, { t: 219, kind: 'boulder' },
     ] },
+    { at: 5850, hint: 'Netze und Fässer am Hafen! Die Vögel tauchen ab.', parts: [
+      { t: 76, kind: 'bird', hop: 0 }, { t: 112, kind: 'barrel', roll: 5 }, { t: 147, kind: 'bird', hop: 1 }, { t: 181, kind: 'jars' }, { t: 217, kind: 'barrel', roll: 2 },
+    ] },
+    { at: 8550, hint: 'Die ersten Wellen! Nach der hohen kommt sofort die nächste.', parts: [
+      { t: 76, kind: 'crest' }, { t: 111, kind: 'wave', roll: 5 }, { t: 146, kind: 'crest', roll: 2 }, { t: 181, kind: 'wave' },
+    ] },
     { at: 11700, hint: 'Riesige Wellen! Manche rollen viel schneller heran.', parts: [
       { t: 76, kind: 'wave', roll: 2 }, { t: 111, kind: 'crest' }, { t: 147, kind: 'wave', roll: 6 }, { t: 180, kind: 'crest', roll: 1 }, { t: 218, kind: 'wave', roll: 4 },
+    ] },
+    { at: 14950, hint: 'Das Boot schwankt! Welle um Welle, immer schneller.', parts: [
+      { t: 76, kind: 'wave', roll: 1 }, { t: 112, kind: 'wave', roll: 3 }, { t: 148, kind: 'crest', roll: 2 }, { t: 184, kind: 'wave', roll: 5 },
     ] },
     { at: 20600, hint: 'Steine rollen den Hang herunter, und der Weg hat Löcher!', parts: [
       { t: 76, kind: 'rockfall', roll: 4 }, { t: 110, pit: 20 }, { t: 159, kind: 'boulder' }, { t: 193, kind: 'rockfall', roll: 1 }, { t: 225, kind: 'rockfall', roll: 5 },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'jars', 'bird'],
+    ['rock', 'bush', 'jars', 'bird', 'barrel'],
     ['wave', 'crest', 'wave', 'fish'],
-    ['rock', 'bush', 'boulder', 'stump'],
+    ['rock', 'bush', 'boulder', 'stump', 'rockfall'],
   ],
   extra: {
     at: [FULL], title: 'Zwölf Körbe', length: 9000, from: 27500, hero: 'andreas', waiting: 'jesus', item: 'bread', obstacles: ['rock', 'bush', 'stump'],

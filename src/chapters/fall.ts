@@ -56,8 +56,17 @@ export const fall: Chapter = {
     { at: 2900, hint: 'Steine unter Ranken! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
       { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 116, kind: 'vine' }, { t: 152, kind: 'rock' }, { t: 150, kind: 'vine', hang: 30 },
     ] },
+    { at: 5850, hint: 'Der Garten wird wild! Erst ein kleiner Sprung, dann ein großer.', parts: [
+      { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 120, kind: 'bush' }, { t: 156, kind: 'vine' }, { t: 192, kind: 'thistle' },
+    ] },
+    { at: 8550, hint: 'Der Boden bricht unter dir weg! Spring sofort weiter.', parts: [
+      { t: 80, pit: 96 }, { t: 92, step: 24, y: 112, lift: -14 }, { t: 136, step: 22, y: 100, lift: -14 },
+    ] },
     { at: 11700, hint: 'Der Boden reißt auf! Spring von Insel zu Insel.', parts: [
       { t: 76, pit: 20 }, { t: 118, pit: 24 }, { t: 162, pit: 18 },
+    ] },
+    { at: 14650, hint: 'Dornen, Ranken und Risse! Hoch, unten durch und weit.', parts: [
+      { t: 76, kind: 'thorns' }, { t: 112, kind: 'thornVine' }, { t: 146, pit: 20 }, { t: 194, kind: 'roller', roll: 3 },
     ] },
     { at: 20700, hint: 'Rollende Steine! Sie kommen dir schneller entgegen.', parts: [
       { t: 76, kind: 'roller', roll: 3 }, { t: 124, kind: 'thorns' }, { t: 172, kind: 'roller', roll: 4 },
@@ -66,7 +75,7 @@ export const fall: Chapter = {
   obstacles: [
     ['rock', 'rock', 'vine'],
     ['rock', 'bush', 'thistle', 'vine'],
-    ['bush', 'thistle', 'thorns', 'boulder', 'thornVine'],
+    ['bush', 'thistle', 'thorns', 'boulder', 'thornVine', 'roller'],
   ],
   extra: {
     at: [24300], title: 'Brot vom Acker', length: 9000, from: 27500, hero: 'adamFur', waiting: 'eveFur', item: 'grain', obstacles: ['thistle', 'thorns', 'rock'],

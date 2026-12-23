@@ -1,4 +1,4 @@
-import { BASE_Y, FIND_Y, GROUND, H, HANGING, HERO_H, HERO_X, IRIS, PARTNER_BEHIND, W, findHeights, follower, gust, iris, newGame, partnerY, platforms, type State } from './game.ts'
+import { BASE_Y, FIND_Y, GROUND, H, HANGING, HERO_H, HERO_X, IRIS, PARTNER_BEHIND, W, findHeights, follower, gust, iris, newGame, partnerY, platforms, type Platform, type State } from './game.ts'
 import { HORIZON, clamp, createPainter, hash, type Scene } from './paint.ts'
 import { creationScene } from './scenes/creation.ts'
 import { fallScene } from './scenes/fall.ts'
@@ -53,6 +53,13 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
         box('#5a4038', x + w - 2 - ((i + 1) % 3) * 4, y, 4 + ((i + 1) % 3) * 4, 10)
       }
     }
+  }
+
+  /** Trittstein, wenn die Landschaft keinen eigenen hat. */
+  function slab(_: State, { x, w, y }: Platform) {
+    box('#6e5a52', x + 4, y + 6, w - 8, 10)
+    box('#c9ae88', x, y, w, 8)
+    box('#f1dcb0', x, y, w, 2)
   }
 
   function obstacles(s: State) {
@@ -279,7 +286,11 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
       g.scale(-1, 1)
     }
     pits(run, scene.pit)
-    for (const p of platforms(run)) if (p.x < W && p.x + p.w > 0) scene.platform?.(s, p)
+    for (const p of platforms(run)) if (p.x < W && p.x + p.w > 0) {
+      (scene.platform ?? slab)(s, p)
+      // Pfeile zeigen, ob der Stein steigt oder sinkt.
+      if (p.lift) for (let dx = p.w / 2 % 24 + 4; dx < p.w - 12; dx += 24) for (const i of [0, 1, 2]) box('#e9503c', p.x + dx + i * 2, p.y + (p.lift.by > 0 ? 12 - i * 2 : 8 + i * 2), 12 - i * 4, 2)
+    }
     obstacles(run)
     sparks(run)
     finds(run)

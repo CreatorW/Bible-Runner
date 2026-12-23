@@ -65,20 +65,23 @@ export const pentecost: Chapter = {
   sparkName: 'Worte',
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
   tricks: [
-    { at: 2900, hint: 'Alle wollen zum Fest in die Stadt! Pass auf Karren und Schafe auf.', parts: [
-      { t: 76, kind: 'cart', roll: 3 }, { t: 112, kind: 'sheep', hop: 0 }, { t: 147, kind: 'jars' }, { t: 184, kind: 'sheep', hop: 1 }, { t: 219, kind: 'boulder' },
+    { at: 2500, hint: 'Alle wollen zum Fest in die Stadt! Pass auf Karren und Schafe auf.', parts: [
+      { t: 76, kind: 'cart', roll: 3 }, { t: 112, kind: 'sheep', hop: 0 }, { t: 147, kind: 'jars' }, { t: 184, kind: 'sheep', hop: 1 }, { t: 219, kind: 'boulder' }, { t: 255, kind: 'cart', roll: 5 }, { t: 290, kind: 'jars' },
     ] },
-    { at: 11700, hint: 'Der Wind braust! Unter den Tüchern nicht springen.', parts: [
-      { t: 76, kind: 'tumbleweed', roll: 5 }, { t: 112, kind: 'banner' }, { t: 145, kind: 'barrel', roll: 2 }, { t: 181, kind: 'whiteDove', hop: 1 }, { t: 217, kind: 'tumbleweed', roll: 6 },
+    { at: 5850, hint: 'Alle strömen zusammen! Schafe hüpfen, Karren rollen.', parts: [
+      { t: 76, kind: 'sheep', hop: 1 }, { t: 110, kind: 'cart', roll: 5 }, { t: 145, kind: 'boulder' }, { t: 180, kind: 'sheep', hop: 0 }, { t: 216, kind: 'cart', roll: 2 },
+    ] },
+    { at: 11050, hint: 'Der Wind braust! Unter den Tüchern nicht springen.', parts: [
+      { t: 76, kind: 'tumbleweed', roll: 5 }, { t: 112, kind: 'banner' }, { t: 145, kind: 'barrel', roll: 2 }, { t: 181, kind: 'whiteDove', hop: 1 }, { t: 217, kind: 'tumbleweed', roll: 6 }, { t: 252, kind: 'boulder' }, { t: 288, kind: 'whiteDove', hop: 0 },
     ] },
     { at: 20600, hint: 'Von Stufe zu Stufe über die Wasserbecken!', parts: [
       { t: 80, pit: 134 }, { t: 93, step: 18, y: 112 }, { t: 127, step: 18, y: 78 }, { t: 161, step: 18, y: 46 }, { t: 197, step: 18, y: 88 },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'stump', 'boulder'],
-    ['jars', 'cart', 'bricks', 'tumbleweed'],
-    ['jars', 'cart', 'boulder', 'bricks'],
+    ['rock', 'bush', 'stump', 'boulder', 'sheep', 'cart'],
+    ['jars', 'cart', 'bricks', 'tumbleweed', 'banner'],
+    ['jars', 'cart', 'boulder', 'bricks', 'sheep'],
   ],
   extra: {
     at: [BAPTISM], title: 'Er kann springen!', length: 7600, land: solomon, from: -4000, hero: 'mason', partner: 'man', obstacles: ['jar', 'rock', 'jars'],

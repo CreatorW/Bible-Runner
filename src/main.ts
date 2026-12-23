@@ -25,7 +25,7 @@ import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
 import { noah } from './chapters/noah.ts'
-import { ACTION_TAPS, MAX_SCORE, W, answer, current, newGame, score, step, stillStage, watch, type State } from './game.ts'
+import { ACTION_TAPS, HEARTS, MAX_SCORE, W, answer, current, newGame, score, step, stillStage, watch, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
@@ -39,6 +39,7 @@ const story = $('story')
 const source = $('source')
 const track = $('track')
 const points = $('points')
+const hearts = $('hearts')
 const cards = $('cards')
 const choices = $('choices')
 const answers = [...choices.querySelectorAll('button')]
@@ -78,6 +79,7 @@ function mark(className: string, share: number) {
   return element
 }
 const foe = mark('foe', 0)
+hearts.append(...Array.from({ length: HEARTS }, () => image('heart')))
 
 /** Die Bühne füllt den Bildschirm. Nur auf sehr flachen Fenstern bleibt links und rechts Rand. */
 function fit() {
@@ -205,7 +207,7 @@ function telling(s: State): [text: string, source: string] {
     }
     case 'parting': return [s.note!.text, s.note!.source]
     case 'caught': return [chase!.caught, '']
-    case 'retry': return [`Fast! Gleich noch einmal. ${tricks[s.trick]?.hint ?? 'Spring über die Lücke!'}`, '']
+    case 'retry': return [!s.hearts ? 'Kurz verschnaufen! Vom letzten Kontrollpunkt geht es mit vollen Herzen weiter.' : `Fast! Gleich noch einmal. ${tricks[s.trick]?.hint ?? 'Spring über die Lücke!'}`, '']
     case 'end': {
       if (s.detour) return [goal.text, goal.source]
       if (s.page === 0) return [goal.text, s.modeFrame > 180 ? join(goal.source, s.chapter.walk ? 'Tippe für weiter' : 'Tippe, um die Truhe zu öffnen') : goal.source]
@@ -259,6 +261,10 @@ function showStatus(s: State) {
   // Der Verfolger rückt auf der Leiste an die eigene Marke heran.
   foe.hidden = !run.chased
   foe.style.left = `${done - run.lead * 0.15}%`
+  // Wo man nicht scheitern kann, braucht es keine Herzen.
+  hearts.hidden = !run.chapter.obstacles
+  hearts.ariaLabel = `${run.hearts} von ${HEARTS} Herzen`
+  ;[...hearts.children].forEach((heart, i) => heart.classList.toggle('lost', i >= run.hearts))
   icons.forEach((icon, i) => icon.classList.toggle('found', s.found[i]))
   setText(points, s.chapter.walk ? '' : detour?.item ? `${run.sparks.filter(k => k.got).length}/${run.sparks.length}` : String(score(s)))
   cards.hidden = !(s.mode === 'title' && intro[s.line].finds)

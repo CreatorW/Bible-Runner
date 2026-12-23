@@ -6,7 +6,7 @@ export type Line = { who?: 'Mose' | 'Frau'; text: string; source: string }
 /** Ein Teil einer kniffligen Stelle. `t`: So viele Bilder nach dem Beginn erreicht ihn die Figur. */
 export type TrickPart = { t: number } & (
   | { pit: number } // Spalte im Boden, Breite in Bildern
-  | { step: number; y: number } // Trittstein, Breite in Bildern und Höhe der Oberkante
+  | { step: number; y: number; /** So weit hebt er sich nach der Ankunft, unter null sinkt er. */ lift?: number } // Trittstein, Breite in Bildern und Höhe der Oberkante
   | {
       kind: Kind
       /** Länge, falls das Hindernis von oben hängt. */

@@ -60,20 +60,20 @@ export const nativity: Chapter = {
   forks: [{ at: 6500, up: true }, { at: 9100, up: false }, { at: 15800, up: true }, { at: 18250, up: false }],
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
   tricks: [
-    { at: 2900, hint: 'Die Schafe hüpfen durcheinander! Drüber oder drunter durch?', parts: [
-      { t: 76, kind: 'sheep', hop: 0 }, { t: 112, kind: 'sheep', hop: 1 }, { t: 147, kind: 'boulder' }, { t: 184, kind: 'sheep', hop: 0 }, { t: 220, kind: 'sheep', hop: 1 },
+    { at: 2500, hint: 'Die Schafe hüpfen durcheinander! Drüber oder drunter durch?', parts: [
+      { t: 76, kind: 'sheep', hop: 0 }, { t: 112, kind: 'sheep', hop: 1 }, { t: 147, kind: 'boulder' }, { t: 184, kind: 'sheep', hop: 0 }, { t: 220, kind: 'sheep', hop: 1 }, { t: 255, kind: 'bush' }, { t: 292, kind: 'sheep', hop: 0 },
     ] },
-    { at: 11700, hint: 'Gräben und Dornen auf dem Feld!', parts: [
-      { t: 76, pit: 15 }, { t: 116, kind: 'thorns' }, { t: 150, pit: 24 }, { t: 202, kind: 'boulder' }, { t: 235, kind: 'rock' },
+    { at: 11050, hint: 'Gräben und Dornen auf dem Feld!', parts: [
+      { t: 76, pit: 15 }, { t: 116, kind: 'thorns' }, { t: 150, pit: 24 }, { t: 202, kind: 'boulder' }, { t: 236, kind: 'rock' }, { t: 271, pit: 20 },
     ] },
-    { at: 20600, hint: 'Durch die engen Gassen! Unter den Tüchern nicht springen.', parts: [
-      { t: 76, kind: 'jars' }, { t: 111, kind: 'cart', roll: 4 }, { t: 146, kind: 'banner' }, { t: 178, kind: 'jar' }, { t: 212, kind: 'boulder' },
+    { at: 20100, hint: 'Durch die engen Gassen! Unter den Tüchern nicht springen.', parts: [
+      { t: 76, kind: 'jars' }, { t: 111, kind: 'cart', roll: 4 }, { t: 146, kind: 'banner' }, { t: 178, kind: 'jar' }, { t: 212, kind: 'boulder' }, { t: 248, kind: 'banner' }, { t: 283, kind: 'cart', roll: 5 },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder', 'stump'],
-    ['rock', 'thorns', 'bush', 'stump'],
-    ['jars', 'cart', 'boulder', 'bricks'],
+    ['rock', 'bush', 'boulder', 'stump', 'sheep'],
+    ['rock', 'thorns', 'bush', 'stump', 'sheep'],
+    ['jars', 'cart', 'boulder', 'bricks', 'banner'],
   ],
   extra: {
     at: [MANGER], title: 'Erzählt es allen!', length: 8800, from: 25500, back: true, hero: 'shepherd', item: 'song', obstacles: ['jar', 'boulder', 'rock'],

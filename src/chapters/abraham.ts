@@ -53,23 +53,32 @@ export const abraham: Chapter = {
     { text: 'Jesus starb am Kreuz und lebt. Durch ihn kommt der Segen, den Gott Abraham versprach, zu allen Völkern.', source: 'Galater 3,14' },
   ],
   treasureSprite: 'star',
-  sparks: [900, 6100, 7000, 9100, 15300, 16200, 18100, 24500, 25300],
+  sparks: [900, 2350, 7750, 8650, 14650, 16750, 18100, 24500, 25300],
   sparkName: 'Sterne',
   tricks: [
     { at: 2900, hint: 'Dornbüsche hüpfen im Wind! Unter den hohen durch, über die tiefen springen.', parts: [
       { t: 76, kind: 'tumbleweed', roll: 3, hop: 1 }, { t: 114, kind: 'rock' }, { t: 156, kind: 'tumbleweed', roll: 3, hop: 0 }, { t: 196, kind: 'tumbleweed', roll: 4, hop: 1 },
     ] },
+    { at: 6100, hint: 'Ein trockenes Flusstal! Steine rollen, und der Boden hat Risse.', parts: [
+      { t: 76, kind: 'rockfall', roll: 3 }, { t: 112, pit: 18 }, { t: 158, kind: 'boulder' },
+    ] },
+    { at: 8900, hint: 'Zelte im Wind! Unter den Tüchern nicht springen.', parts: [
+      { t: 76, kind: 'jars' }, { t: 112, kind: 'banner' }, { t: 148, kind: 'tumbleweed', roll: 4 },
+    ] },
     { at: 11700, hint: 'Gruben im Dunkeln! Schau genau hin und spring erst an der Kante.', parts: [
       { t: 76, pit: 22 }, { t: 118, pit: 12 }, { t: 154, pit: 25 }, { t: 200, pit: 16 },
+    ] },
+    { at: 14900, hint: 'Sandhügel im Sternenlicht! Der Sand gibt nach, spring schnell weiter.', parts: [
+      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
     ] },
     { at: 20600, hint: 'Krüge unter Zelttüchern! Erst kurz tippen, dann hoch springen.', parts: [
       { t: 76, kind: 'jar' }, { t: 73, kind: 'banner', hang: 30 }, { t: 122, kind: 'boulder' }, { t: 160, pit: 24 }, { t: 208, kind: 'jar' }, { t: 205, kind: 'banner', hang: 30 },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder'],
-    ['rock', 'jars', 'bush', 'boulder'],
-    ['rock', 'jars', 'bush', 'boulder'],
+    ['rock', 'bush', 'boulder', 'tumbleweed'],
+    ['rock', 'jars', 'bush', 'boulder', 'tumbleweed'],
+    ['rock', 'jars', 'bush', 'boulder', 'tumbleweed', 'banner'],
   ],
   extra: {
     at: [5550], title: 'Durch die Wüste', length: 9000, land: joseph, from: -9500, hero: 'abraham', crew: ['sara'], wind: '#d9b36c', obstacles: ['tumbleweed', 'bird'],

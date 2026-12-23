@@ -74,8 +74,14 @@ export const daniel: Chapter = {
     { at: 2900, hint: 'Ein breiter Fluss! Spring von Stein zu Stein, erst hinauf, dann hinunter.', parts: [
       { t: 78, pit: 162 }, { t: 92, step: 16, y: 122 }, { t: 130, step: 16, y: 88 }, { t: 168, step: 16, y: 62 }, { t: 208, step: 14, y: 118 },
     ] },
+    { at: 8550, hint: 'Durch das große Tor! Karren, Tücher und Mauersteine.', parts: [
+      { t: 76, kind: 'cart', roll: 4 }, { t: 112, kind: 'banner' }, { t: 146, kind: 'bricks' }, { t: 181, kind: 'cart', roll: 2 },
+    ] },
     { at: 11700, hint: 'Vorbei am Feuerofen! Manche Flammen kommen dir entgegen.', parts: [
       { t: 76, kind: 'blaze' }, { t: 109, kind: 'blaze', roll: 4 }, { t: 147, kind: 'blaze' }, { t: 179, kind: 'blaze', roll: 2 }, { t: 216, kind: 'blaze', roll: 5 },
+    ] },
+    { at: 14950, hint: 'Die Stufen im Palast! Eine hebt dich hoch, dann weit hinunter.', parts: [
+      { t: 80, pit: 100 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 22, y: 62 },
     ] },
     { at: 20600, hint: 'Ganz Babylon ist unterwegs! Unter den Tüchern nicht springen.', parts: [
       { t: 76, kind: 'boulder' }, { t: 113, kind: 'cart', roll: 5 }, { t: 150, kind: 'banner' }, { t: 183, pit: 18 }, { t: 226, kind: 'boulder' },

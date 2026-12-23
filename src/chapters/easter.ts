@@ -68,17 +68,26 @@ export const easter: Chapter = {
     { at: 2900, hint: 'Durch die dunklen Gassen! Unter den Tüchern nicht springen.', parts: [
       { t: 76, kind: 'jars' }, { t: 111, kind: 'cart', roll: 4 }, { t: 147, kind: 'banner' }, { t: 180, kind: 'boulder' }, { t: 212, pit: 22 },
     ] },
+    { at: 5850, hint: 'Petrus gibt alles! Bleib dran, über Krüge und Karren.', parts: [
+      { t: 76, kind: 'cart', roll: 5 }, { t: 110, kind: 'bricks' }, { t: 144, kind: 'banner' }, { t: 178, kind: 'jars' }, { t: 213, pit: 20 },
+    ] },
+    { at: 8550, hint: 'Über die Gartenmauer! Die Steine wackeln unter dir weg.', parts: [
+      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    ] },
     { at: 11700, hint: 'Quer durch den Garten, so schnell du kannst!', parts: [
       { t: 76, kind: 'thorns' }, { t: 110, kind: 'log', roll: 4 }, { t: 144, pit: 24 }, { t: 194, kind: 'bush' }, { t: 226, kind: 'boulder' },
+    ] },
+    { at: 17550, hint: 'Erzähl es allen! Schnell den Hang hinunter.', parts: [
+      { t: 76, kind: 'rockfall', roll: 5 }, { t: 110, kind: 'stump' }, { t: 144, pit: 18 },
     ] },
     { at: 20600, hint: 'Von Stein zu Stein über das Tal!', parts: [
       { t: 78, pit: 114 }, { t: 91, step: 17, y: 112 }, { t: 125, step: 17, y: 78 }, { t: 159, step: 17, y: 112 }, { t: 228, kind: 'jars' },
     ] },
   ],
   obstacles: [
-    ['jars', 'cart', 'bricks'],
-    ['rock', 'bush', 'stump', 'thorns'],
-    ['rock', 'bush', 'boulder', 'jars'],
+    ['jars', 'cart', 'bricks', 'banner'],
+    ['rock', 'bush', 'stump', 'thorns', 'log'],
+    ['rock', 'bush', 'boulder', 'jars', 'rockfall'],
   ],
   extra: {
     at: [22800], title: 'Zurück aus Emmaus', length: 8800, land: jacob, from: 38000, back: true, hero: 'man', crew: ['simon'], item: 'heart', obstacles: ['rock', 'bush', 'bird'],

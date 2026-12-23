@@ -77,17 +77,26 @@ export const elijah: Chapter = {
     { at: 2900, hint: 'Raben! Über die tiefen springen, unter den hohen durchlaufen.', parts: [
       { t: 76, kind: 'raven', hop: 0 }, { t: 114, kind: 'raven', hop: 1 }, { t: 152, kind: 'raven', hop: 0 }, { t: 188, kind: 'boulder' }, { t: 226, kind: 'raven', hop: 1 },
     ] },
+    { at: 5850, hint: 'Kein Tropfen Regen! Der Bach ist leer und voller Risse.', parts: [
+      { t: 76, pit: 16 }, { t: 117, kind: 'raven', hop: 1 }, { t: 152, pit: 22 }, { t: 202, kind: 'thistle' }, { t: 237, kind: 'raven', hop: 0 },
+    ] },
+    { at: 8550, hint: 'Hinauf auf den Karmel! Die Felsen tragen dich nach oben.', parts: [
+      { t: 80, pit: 100 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 24, y: 62 },
+    ] },
     { at: 11700, hint: 'Krüge und Gräben, immer im Wechsel!', parts: [
       { t: 76, kind: 'jars' }, { t: 111, pit: 14 }, { t: 154, kind: 'jars' }, { t: 189, pit: 22 }, { t: 240, kind: 'jar' },
+    ] },
+    { at: 14980, hint: 'Zwölf Krüge Wasser! Finde den Takt.', parts: [
+      { t: 76, kind: 'jars' }, { t: 110, kind: 'jar' }, { t: 143, kind: 'boulder' }, { t: 178, kind: 'jar' },
     ] },
     { at: 20900, hint: 'Wüstensturm! Manche Büsche rollen, andere stehen fest.', parts: [
       { t: 76, kind: 'thorns' }, { t: 113, kind: 'tumbleweed', roll: 5 }, { t: 147, kind: 'scorpion' }, { t: 182, kind: 'tumbleweed', roll: 2 }, { t: 215, kind: 'thorns' },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'raven', 'thistle'],
-    ['jars', 'boulder', 'stump', 'rock'],
-    ['rock', 'boulder', 'thorns', 'thistle'],
+    ['rock', 'bush', 'raven', 'thistle', 'scorpion'],
+    ['jars', 'boulder', 'stump', 'rock', 'rockfall'],
+    ['rock', 'boulder', 'thorns', 'thistle', 'tumbleweed'],
   ],
   extra: {
     at: [SENT], title: 'Elisa kommt mit', length: 9000, from: 27500, hero: 'elijah', partner: 'man', obstacles: ['rock', 'bush', 'stump'],

@@ -82,16 +82,22 @@ export const paul: Chapter = {
     { at: 2600, hint: 'Heißer Wind auf der Wüstenstraße!', parts: [
       { t: 76, kind: 'tumbleweed', roll: 4 }, { t: 112, kind: 'boulder' }, { t: 147, kind: 'scorpion', roll: 3 }, { t: 183, kind: 'stump' }, { t: 218, kind: 'tumbleweed', roll: 6 },
     ] },
+    { at: 8550, hint: 'Über den Gebirgsbach! Die Felsen heben und senken sich.', parts: [
+      { t: 80, pit: 136 }, { t: 92, step: 28, y: 118, lift: 34 }, { t: 140, step: 22, y: 86, lift: -14 }, { t: 182, step: 22, y: 104 },
+    ] },
     { at: 11700, hint: 'Über die hohen Berge! Von Fels zu Fels, und Steine rollen.', parts: [
       { t: 80, pit: 96 }, { t: 93, step: 21, y: 106 }, { t: 134, step: 20, y: 72 }, { t: 222, kind: 'rockfall', roll: 3 },
     ] },
-    { at: 20600, hint: 'Haltet euch fest! Der Sturm wirft Welle um Welle.', parts: [
-      { t: 76, kind: 'crest', roll: 2 }, { t: 112, kind: 'wave', roll: 6 }, { t: 147, kind: 'crest' }, { t: 182, kind: 'wave', roll: 3 }, { t: 217, kind: 'crest', roll: 5 },
+    { at: 17550, hint: 'Auf hoher See! Zwei schnelle Wellen, eine langsame.', parts: [
+      { t: 76, kind: 'wave', roll: 6 }, { t: 110, kind: 'crest', roll: 3 }, { t: 145, kind: 'wave', roll: 1 },
+    ] },
+    { at: 20100, hint: 'Haltet euch fest! Der Sturm wirft Welle um Welle.', parts: [
+      { t: 76, kind: 'crest', roll: 2 }, { t: 112, kind: 'wave', roll: 6 }, { t: 147, kind: 'crest' }, { t: 182, kind: 'wave', roll: 3 }, { t: 217, kind: 'crest', roll: 5 }, { t: 252, kind: 'wave' }, { t: 287, kind: 'crest', roll: 3 },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'tumbleweed', 'boulder'],
-    ['rock', 'jars', 'cart', 'stump'],
+    ['rock', 'bush', 'tumbleweed', 'boulder', 'scorpion'],
+    ['rock', 'jars', 'cart', 'stump', 'rockfall'],
     ['wave', 'crest', 'wave', 'fish'],
   ],
   extra: {

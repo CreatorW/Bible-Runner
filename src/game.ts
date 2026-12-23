@@ -18,10 +18,15 @@ const RISE_MAX = 63
 const START_SPEED = 6
 const MAX_SPEED = 10 // Original 13, aber hier steht die Figur weiter rechts und sieht weniger Weg
 const ACCELERATION = 0.001
+/** Mit jedem Level beginnt der Lauf etwas schneller. */
+const startSpeed = ({ pace, number }: Chapter) => pace?.[0].speed ?? START_SPEED + number * 0.05
 const STUMBLE_COST = 34
 
 /** Dauer der Meeresteilung. */
 export const PART_FRAMES = 200
+
+/** So oft darf man seit dem letzten Kontrollpunkt stolpern, dann geht es dort weiter. */
+export const HEARTS = 3
 
 /** Fundstücke schweben so hoch, dass man nur im Sprung herankommt. */
 export const FIND_Y = 58
@@ -42,11 +47,15 @@ const SIZE: Record<Kind, [w: number, h: number]> = {
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
+/** Kommt manchmal entgegengerollt oder gelaufen. */
+const ROLLING: Kind[] = ['roller', 'log', 'barrel', 'cart', 'scorpion', 'lionRun', 'bear', 'wave', 'tumbleweed']
+/** Hüpft manchmal: Unter dem hohen läuft man durch, über das tiefe springt man. */
+const HOPPING: Kind[] = ['bucket', 'sack', 'sheep', 'rockfall', 'tumbleweed']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number; /** Im Dunkeln erst aus der Nähe zu sehen. */ dim?: boolean }
 export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'caught' | 'retry' | 'extra' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
-export type Platform = { x: number; w: number; y: number }
+export type Platform = { x: number; w: number; y: number; /** Trittstein, der sich bewegt: Höhe bei Ankunft und Weg nach oben. */ lift?: { y: number; by: number } }
 export type Input = { jump: boolean }
 
 export type Spark = { at: number; y: number; got: boolean }
@@ -98,6 +107,7 @@ export type State = {
   jumpBuffer: number
   hurt: number
   stumbles: number
+  hearts: number
   obstacles: Obstacle[]
   pits: { x: number; w: number; gap?: number }[]
   /** Getragene Steine, gelegte je Lücke und Bilder, bis der neueste liegt. */
@@ -134,10 +144,10 @@ export function newGame(chapter: Chapter, seed = 1, detour: Extra | null = null)
     chapter,
     sparks: chapter.words?.map(({ at }) => ({ at, y: 48, got: false })) ?? (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
     mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, rival: 70, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
-    note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: chapter.pace?.[0].speed ?? START_SPEED, lead: 100,
+    note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: startSpeed(chapter), lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
-    jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
-    pits: [], steps: [], base: BASE_Y, camera: 0, trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: chapter.pace?.[0].speed ?? START_SPEED, chased: false, trick: -1 }, events: [], seed,
+    jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, hearts: HEARTS, obstacles: [], trail: [],
+    pits: [], steps: [], base: BASE_Y, camera: 0, trick: -1, trickEnd: 0, checkpoint: { dist: 0, speed: startSpeed(chapter), chased: false, trick: -1 }, events: [], seed,
     extra: null, left: -IRIS, detour, lit: 0, word: 0, tries: 0, sign: null,
   }
 }
@@ -177,10 +187,8 @@ function runExtra(s: State, input: Input) {
   }
   s.note = sub.chapter.goal
   s.noteFrames = NOTE_FRAMES
-  s.checkpoint = { dist: s.dist, speed: s.speed, chased: s.chased, trick: -1 }
-  s.trail = []
   s.obstacles = []
-  setMode(s, 'run')
+  resume(s)
 }
 /** Von 0 (zu) bis 1 (offen). */
 export function iris(s: State) {
@@ -234,9 +242,22 @@ function setMode(s: State, mode: Mode) {
   s.modeFrame = 0
 }
 
+/** Kontrollpunkt: Hier geht es nach einem Fehler weiter, und die Herzen sind wieder voll. */
+function secure(s: State, dist = s.dist, trick = -1) {
+  s.checkpoint = { dist, speed: s.speed, chased: s.chased && dist < s.chapter.chase!.until, trick }
+  s.hearts = HEARTS
+}
+
+/** Nach einem Halt läuft es von hier aus weiter. */
+function resume(s: State) {
+  secure(s)
+  s.trail = []
+  setMode(s, 'run')
+}
+
 function restart(s: State) {
   const { dist, speed, chased, trick } = s.checkpoint
-  Object.assign(s, { dist, speed, chased, lead: chased ? 60 : 100, y: BASE_Y, base: BASE_Y, vy: 0, jumping: false, jumpBuffer: 0, hurt: 0, noteFrames: 0 })
+  Object.assign(s, { dist, speed, chased, lead: chased ? 60 : 100, y: BASE_Y, base: BASE_Y, vy: 0, jumping: false, jumpBuffer: 0, hurt: 0, hearts: HEARTS, noteFrames: 0 })
   s.obstacles = []
   s.pits = []
   s.steps = []
@@ -272,9 +293,7 @@ export function step(s: State, input: Input) {
     case 'parting':
       if (s.modeFrame >= PART_FRAMES) {
         s.seaOpen = true
-        s.checkpoint = { dist: s.dist, speed: s.speed, chased: false, trick: -1 }
-        s.trail = []
-        setMode(s, 'run')
+        resume(s)
       }
       return
     case 'sling':
@@ -341,7 +360,7 @@ function throwStone(s: State, pressed: boolean) {
   if (s.hit && s.thrown > 120) {
     s.note = s.chapter.sling!.hit
     s.noteFrames = NOTE_FRAMES
-    setMode(s, 'run')
+    resume(s)
   } else if (!s.hit && s.thrown > 70) {
     s.misses++
     s.stumbles++
@@ -371,7 +390,7 @@ function keepStill(s: State, pressed: boolean) {
     s.note = done
     s.noteFrames = NOTE_FRAMES
     s.events.push('right')
-    setMode(s, 'run')
+    resume(s)
   } else if (stage > 0 && stage < stages.length - 1 && s.modeFrame % STILL_FRAMES === 0) s.events.push('part')
 }
 
@@ -412,7 +431,7 @@ function sneak(s: State, held: boolean) {
   s.note = done
   s.noteFrames = NOTE_FRAMES
   s.events.push('right')
-  setMode(s, 'run')
+  resume(s)
 }
 
 /** So lange greift die Hand nach dem Austeilen wieder in den Korb. Blindes Tippen lohnt sich darum nicht. */
@@ -445,7 +464,7 @@ function serve(s: State, pressed: boolean) {
   s.note = done
   s.noteFrames = NOTE_FRAMES
   s.events.push('right')
-  setMode(s, 'run')
+  resume(s)
 }
 
 export function answer(s: State, choice: number) {
@@ -541,6 +560,7 @@ function goRound(s: State) {
   }
   s.note = again(s.gathered)
   s.dist -= to - from
+  secure(s)
   for (const step of s.trail) step.dist -= to - from
 }
 
@@ -555,7 +575,7 @@ function fillGaps(s: State, passed: (d: number) => boolean) {
   const gap = s.chapter.gaps!.findIndex(at => passed(at - GAP_AHEAD))
   if (gap >= 0) {
     const from = s.chapter.gaps![gap] + s.laid[gap] * STONE
-    s.checkpoint = { dist: s.chapter.gaps![gap] - GAP_AHEAD - 20, speed: s.speed, chased: false, trick: -1 }
+    secure(s, s.chapter.gaps![gap] - GAP_AHEAD - 20)
     if (s.laid[gap] < GAP_STONES) s.pits.push({ x: HERO_X + from - s.dist, w: (GAP_STONES - s.laid[gap]) * STONE, gap })
   }
   if (s.laying > 0) return void s.laying--
@@ -598,16 +618,18 @@ function moveWorld(s: State) {
   if (s.trail.length > 60) s.trail.shift()
 
   for (const o of s.obstacles) {
-    o.x -= v + (o.roll ?? 0) + gust(s)
+    // Wird alles langsamer, rollt auch das Hindernis langsamer, damit die Abstände bleiben.
+    o.x -= v * (1 + (o.roll ?? 0) / s.speed) + gust(s)
     if (o.hop !== undefined) o.y = hopY(s, o)
   }
   for (const p of [...s.pits, ...s.steps]) p.x -= v
+  for (const p of s.steps) if (p.lift) ride(s, p, p.lift)
   s.obstacles = s.obstacles.filter(o => o.x + o.w > 0)
   s.pits = s.pits.filter(p => p.x + p.w > 0)
   s.steps = s.steps.filter(p => p.x + p.w > 0)
   const trick = s.chapter.tricks.findIndex(({ at }) => passed(at))
   if (trick >= 0) {
-    s.checkpoint = { dist: s.dist, speed: s.speed, chased: s.chased && s.dist < chase!.until, trick }
+    secure(s, s.dist, trick)
     startTrick(s, trick)
     s.events.push('checkpoint')
   } else if (s.trick >= 0 && s.dist > s.trickEnd) {
@@ -624,6 +646,11 @@ function moveWorld(s: State) {
     s.obstacles.push({ kind, x: HERO_X + fork.at + 100 + i * 38 - s.dist, y: (fork.up ? GROUND : FORK_Y) - h, w, h, gap: 300, dim: true })
   }
   spawn(s)
+  // Sobald der Weg einmal frei ist, liegt dort ein Kontrollpunkt.
+  if (s.trick < 0 && !s.obstacles.length && !s.pits.length && s.dist > s.checkpoint.dist + 1500) {
+    if (s.hearts < HEARTS) s.events.push('checkpoint')
+    secure(s)
+  }
   collect(s)
   if (s.detour?.verse) return spell(s)
   const { extra } = s.chapter
@@ -662,6 +689,7 @@ function moveWorld(s: State) {
       s.events.push('caught')
       return setMode(s, 'caught')
     }
+    if (!--s.hearts) return setMode(s, 'retry')
   }
 
   const section = sections.findIndex(({ end }) => passed(end))
@@ -673,9 +701,9 @@ function moveWorld(s: State) {
 }
 
 function ask(s: State, question: number, dist: number) {
-  s.checkpoint = { dist, speed: s.speed, chased: false, trick: -1 }
   s.question = question
   stop(s, dist, 'quiz')
+  secure(s)
   s.events.push('checkpoint')
 }
 
@@ -722,49 +750,81 @@ function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' |
   setMode(s, mode)
 }
 
-function spawn(s: State) {
-  const { obstacles, sections, finds, tricks } = s.chapter
-  if (!obstacles) return
-  if (s.trick >= 0) return
-  const last = s.obstacles.at(-1)
-  if (last && last.x + last.w + last.gap > W) return
-  const arrival = s.dist + W - HERO_X // hier trifft das Hindernis auf Mose
+/** Ob an dieser Stelle ein Hindernis stehen darf. */
+function isFree(s: State, arrival: number) {
+  const { sections, finds, tricks } = s.chapter
   const section = sections.findIndex(({ end }) => s.dist < end)
-  if (section < 0) return
+  if (section < 0) return false
   // Ruhe nach einem Kontrollpunkt und vor dem nächsten Abschnitt.
   const start = Math.max(s.checkpoint.dist, sections[section - 1]?.end ?? 0)
-  if (arrival < start + 800 || arrival > sections[section].end - 420) return
+  if (arrival < start + 800 || arrival > sections[section].end - 420) return false
   // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
-  if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
+  if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return false
   // Unter einer hohen Straße geht es weiter, erst hinter ihrem letzten Stück braucht man Platz zum Landen.
   if (s.chapter.platforms?.some((p, i, all) => {
     const from = !p.over ? p.at - 400 : all[i + 1]?.over ? Infinity : p.at + p.w - 50
     return arrival > from && arrival < p.at + p.w + 500
-  })) return
-  if (s.chapter.serve && arrival > s.chapter.serve.from - 400 && arrival < s.chapter.serve.to + 400) return
+  })) return false
+  if (s.chapter.serve && arrival > s.chapter.serve.from - 400 && arrival < s.chapter.serve.to + 400) return false
   // Das letzte Stück ist nur noch Gehen.
-  if (s.chapter.pace && arrival > s.chapter.pace.at(-1)!.at - 700) return
+  if (s.chapter.pace && arrival > s.chapter.pace.at(-1)!.at - 700) return false
   const halt = (s.chapter.sling ?? s.chapter.still)?.at ?? s.chapter.leftUntil
   const { sneak } = s.chapter
-  if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return
-  if (s.chapter.gaps?.some(at => arrival > at - 500 && arrival < at + 700)) return
-  if (s.chapter.forks?.some(({ at }) => arrival > at - 500 && arrival < at + FORK_W + 500)) return
-  if (s.chapter.extra?.at.some(at => arrival > at - 400 && arrival < at + 500)) return
-  if (halt && arrival > halt - 400 && arrival < halt + 500) return
-  if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
+  if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return false
+  if (s.chapter.gaps?.some(at => arrival > at - 500 && arrival < at + 700)) return false
+  if (s.chapter.forks?.some(({ at }) => arrival > at - 500 && arrival < at + FORK_W + 500)) return false
+  if (s.chapter.extra?.at.some(at => arrival > at - 400 && arrival < at + 500)) return false
+  if (halt && arrival > halt - 400 && arrival < halt + 500) return false
+  if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return false
 
-  if (tricks.some(t => arrival > t.at - 300 && s.dist < t.at)) return
+  return !tricks.some(t => arrival > t.at - 300 && s.dist < t.at)
+}
 
-  // Hängendes und Fliegendes kommt erst nach der Eingewöhnung.
-  const kinds = obstacles[section].filter(k => (k !== 'bird' && k !== 'raven' && !HANGING.includes(k)) || s.dist > 2500)
-  const kind = kinds[Math.floor(random(s) * kinds.length)]
-  const [w, h] = SIZE[kind]
-  const flying = kind === 'bird' || kind === 'raven' || kind === 'fish'
-  // Hohe Flieger ziehen über den Kopf hinweg, über tiefe muss man springen.
-  const y = HANGING.includes(kind) ? 0 : !flying ? GROUND - h : random(s) < 0.5 ? 82 - h : 130 - h
-  const minGap = w * s.speed + 120 * 0.6
+/** Bilder zwischen zwei Hindernissen einer Gruppe: Landen und gleich wieder springen. */
+const BEAT = 42
+
+/** Setzt eine Gruppe von Hindernissen. Je weiter im Abschnitt und im Spiel, desto länger und lebendiger wird sie. */
+function spawn(s: State) {
+  const { obstacles, sections, number } = s.chapter
+  if (!obstacles || s.trick >= 0) return
+  const last = s.obstacles.at(-1)
+  if (last && last.x + last.w + last.gap > W) return
+  const arrival = s.dist + W - HERO_X // hier trifft das Hindernis auf Mose
+  if (!isFree(s, arrival)) return
+  const section = sections.findIndex(({ end }) => s.dist < end)
+  // Mit Begleiter oder im Wind ist schon ein einzelnes Hindernis schwer genug.
+  const single = !!(s.detour?.partner || s.detour?.wind)
+  const count = single ? 1 : 1 + Math.floor(random(s) * (1.6 + section * 0.5 + number / 25))
+  for (let i = 0, t = 0; i < count && (!i || isFree(s, arrival + t * s.speed)); i++, t += BEAT + random(s) * 10) place(s, obstacles[section], t, single)
+}
+
+/** `t`: So viele Bilder nach einem Hindernis am rechten Bildrand trifft es auf die Figur. */
+function place(s: State, all: Kind[], t: number, single: boolean) {
+  // Hängendes, Fliegendes und Bewegtes kommt erst nach der Eingewöhnung.
+  const settled = s.dist > 2500
+  const kinds = all.filter(k => (k !== 'bird' && k !== 'raven' && !HANGING.includes(k)) || settled)
+  const pick = (from: Kind[]) => from[Math.floor(random(s) * from.length)]
   const roundsLeft = s.chapter.rounds?.filter(at => at > s.dist).length ?? 0
-  s.obstacles.push({ kind, x: W, y, w, h, gap: Math.max(210, minGap) * (1 + random(s) * 0.5) * (1 + roundsLeft * 0.25) })
+  const add = (kind: Kind, more: { hang?: number; roll?: number; hop?: number } = {}) => {
+    const [w, height] = SIZE[kind]
+    const h = more.hang ?? height
+    const flying = kind === 'bird' || kind === 'raven' || kind === 'fish'
+    // Hohe Flieger ziehen über den Kopf hinweg, über tiefe muss man springen.
+    const y = HANGING.includes(kind) ? 0 : !flying ? GROUND - h : random(s) < 0.5 ? 82 - h : 130 - h
+    const gap = Math.max(BEAT * s.speed, w * s.speed + 120 * 0.6) * (1 + random(s) * 0.5) * (1 + roundsLeft * 0.25)
+    const { roll, hop } = more
+    s.obstacles.push({ kind, x: W + t * s.speed + (roll ?? 0) * (t + (W - front(s)) / s.speed), y, w, h, gap, roll, hop })
+  }
+  const kind = pick(kinds)
+  const moves = settled && !single && random(s) < 0.6
+  const low = kinds.filter(k => SIZE[k][0] <= 32 && SIZE[k][1] <= 34 && !HANGING.includes(k) && k !== 'bird' && k !== 'fish' && k !== 'raven')
+  if (moves && HANGING.includes(kind) && low.length) {
+    // Ein Tor: nur mit einem kurzen Tippen zu schaffen.
+    add(kind, { hang: 30 })
+    add(pick(low))
+  } else if (moves && HOPPING.includes(kind)) add(kind, { hop: random(s) < 0.5 ? 0 : 1 })
+  else if (moves && ROLLING.includes(kind)) add(kind, { roll: 1 + random(s) * 3 })
+  else add(kind)
 }
 
 /** Vorderkante der Figur. */
@@ -780,7 +840,7 @@ function startTrick(s: State, index: number) {
       continue
     }
     if ('step' in part) {
-      s.steps.push({ x: front(s) + part.t * s.speed, w: part.step * s.speed, y: part.y })
+      s.steps.push({ x: front(s) + part.t * s.speed, w: part.step * s.speed, y: part.y, lift: part.lift === undefined ? undefined : { y: part.y, by: part.lift } })
       continue
     }
     const { kind, hang, roll = 0, hop } = part
@@ -796,6 +856,16 @@ function startTrick(s: State, index: number) {
 function hopY(s: State, o: Obstacle) {
   const frames = (o.x - front(s)) / s.speed
   return GROUND - 18 - 96 * Math.abs(Math.sin(frames * 0.055 + (o.hop! * Math.PI) / 2))
+}
+
+/** Der Stein hebt oder senkt sich und nimmt mit, wer darauf steht. Auch das hängt nur am Abstand. */
+function ride(s: State, p: Platform, { y, by }: { y: number; by: number }) {
+  const old = p.y - HERO_H
+  p.y = y + by * Math.sin(Math.max(-Math.PI / 2, Math.min(Math.PI / 2, ((p.x - front(s)) / s.speed) * 0.06)))
+  const now = p.y - HERO_H
+  if (p.x >= s.x + 30 || p.x + p.w <= s.x + 10) return
+  // Wer gerade im Fallen ist, darf nicht durch einen steigenden Stein rutschen.
+  if (s.jumping ? s.vy > 0 && s.y <= old && s.y >= now : s.y === old) Object.assign(s, { y: now, base: now, vy: 0, jumping: false })
 }
 
 const overPit = (s: State, p: { x: number; w: number }) => s.y >= BASE_Y && s.x + 17 > p.x && s.x + 25 < p.x + p.w

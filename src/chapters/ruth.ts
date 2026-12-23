@@ -68,19 +68,25 @@ export const ruth: Chapter = {
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
   tricks: [
-    { at: 2900, hint: 'Der steile Weg aus Moab! Ein Stein rollt dir entgegen.', parts: [
-      { t: 76, pit: 18 }, { t: 118, kind: 'boulder' }, { t: 154, pit: 22 }, { t: 202, kind: 'rockfall', roll: 5 },
+    { at: 2500, hint: 'Der steile Weg aus Moab! Ein Stein rollt dir entgegen.', parts: [
+      { t: 76, pit: 18 }, { t: 118, kind: 'boulder' }, { t: 154, pit: 22 }, { t: 202, kind: 'rockfall', roll: 5 }, { t: 238, kind: 'bush' }, { t: 274, kind: 'rockfall', hop: 1 },
+    ] },
+    { at: 5850, hint: 'Über den Bach nach Juda! Der letzte Stein hebt dich ans Ufer.', parts: [
+      { t: 80, pit: 136 }, { t: 92, step: 22, y: 122 }, { t: 132, step: 22, y: 106 }, { t: 172, step: 28, y: 116, lift: 36 },
     ] },
     { at: 11700, hint: 'Erntezeit! Zwischen den Garben kommen Karren.', parts: [
       { t: 76, kind: 'sheaf' }, { t: 114, kind: 'cart', roll: 4 }, { t: 152, kind: 'sheaf' }, { t: 187, kind: 'cart', roll: 6 },
+    ] },
+    { at: 17550, hint: 'Gedränge am Stadttor! Karren kommen verschieden schnell.', parts: [
+      { t: 76, kind: 'cart', roll: 5 }, { t: 111, kind: 'jars' }, { t: 147, kind: 'cart', roll: 2 },
     ] },
     { at: 20600, hint: 'Felsstufen hinauf nach Bethlehem! Hoch, höher und weit hinunter.', parts: [
       { t: 80, pit: 96 }, { t: 93, step: 22, y: 106 }, { t: 134, step: 20, y: 74 }, { t: 222, kind: 'jars' },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder'],
-    ['sheaf', 'jars', 'bush'],
+    ['rock', 'bush', 'boulder', 'rockfall'],
+    ['sheaf', 'jars', 'bush', 'cart'],
     ['jars', 'rock', 'cart', 'bush'],
   ],
   extra: {

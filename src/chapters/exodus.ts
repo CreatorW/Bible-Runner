@@ -63,16 +63,28 @@ export const exodus: Chapter = {
     { at: 5300, hint: 'Tücher hängen über der Gasse! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
       { t: 76, kind: 'bricks' }, { t: 74, kind: 'banner', hang: 30 }, { t: 122, kind: 'jars' }, { t: 160, kind: 'banner' },
     ] },
+    { at: 8650, hint: 'Aufbruch in die Wüste! Skorpione und Risse im Boden.', parts: [
+      { t: 76, kind: 'scorpion', roll: 2 }, { t: 112, pit: 20 }, { t: 160, kind: 'boulder' }, { t: 196, kind: 'scorpion', roll: 5 },
+    ] },
     { at: 12000, hint: 'Risse im Wüstenboden! Spring von Insel zu Insel.', parts: [
       { t: 76, pit: 22 }, { t: 120, pit: 20 }, { t: 166, kind: 'boulder' },
+    ] },
+    { at: 15200, hint: 'Der Weg bricht ab! Die Felsen geben nach, spring sofort weiter.', parts: [
+      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    ] },
+    { at: 19750, hint: 'Zwischen den Wasserwänden! Korallen, Risse und Fische im Wechsel.', parts: [
+      { t: 76, kind: 'tallCoral' }, { t: 112, pit: 16 }, { t: 156, kind: 'fish', hop: 1 }, { t: 191, kind: 'coral' }, { t: 226, pit: 22 }, { t: 276, kind: 'tallCoral' },
     ] },
     { at: 24400, hint: 'Springende Fische! Unter den hohen durch, über die tiefen springen.', parts: [
       { t: 76, kind: 'fish', hop: 0 }, { t: 116, kind: 'fish', hop: 1 }, { t: 154, kind: 'tallCoral' }, { t: 196, kind: 'fish', hop: 1 },
     ] },
+    { at: 27600, hint: 'Das andere Ufer ist nah! Die Felsen heben dich hinauf.', parts: [
+      { t: 80, pit: 144 }, { t: 92, step: 28, y: 120, lift: 36 }, { t: 142, step: 28, y: 80, lift: 36 }, { t: 192, step: 24, y: 110 }, { t: 262, kind: 'tallCoral' },
+    ] },
   ],
   obstacles: [
-    ['jar', 'jars', 'bricks', 'pillar', 'bird'],
-    ['bush', 'rock', 'boulder', 'bird'],
+    ['jar', 'jars', 'bricks', 'pillar', 'bird', 'banner'],
+    ['bush', 'rock', 'boulder', 'bird', 'scorpion'],
     ['coral', 'tallCoral', 'fish', 'fish'],
   ],
   chase: {

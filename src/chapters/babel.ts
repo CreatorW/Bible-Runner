@@ -57,17 +57,26 @@ export const babel: Chapter = {
     { at: 2900, hint: 'Strickleitern! Darunter nicht springen, dazwischen schon.', parts: [
       { t: 76, kind: 'ladder' }, { t: 114, kind: 'bricks' }, { t: 150, kind: 'ladder' }, { t: 188, kind: 'bricks' },
     ] },
+    { at: 5850, hint: 'Karren voller Ziegel! Dazwischen hängt eine Leiter.', parts: [
+      { t: 76, kind: 'cart', roll: 2 }, { t: 112, kind: 'bricks' }, { t: 148, kind: 'ladder' }, { t: 182, kind: 'cart', roll: 5 }, { t: 218, kind: 'planks' },
+    ] },
+    { at: 8550, hint: 'Der Lastenaufzug! Er hebt dich hoch, dann spring weiter.', parts: [
+      { t: 80, pit: 100 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 24, y: 62 },
+    ] },
     { at: 11700, hint: 'Eimer am Seil! Unter den hohen durch, über die tiefen springen.', parts: [
       { t: 76, kind: 'bucket', hop: 0 }, { t: 114, kind: 'bucket', hop: 1 }, { t: 150, pit: 20 }, { t: 202, kind: 'bucket', hop: 0 },
     ] },
     { at: 20600, hint: 'Karren kommen dir entgegen! Der zweite ist schneller.', parts: [
       { t: 76, kind: 'cart', roll: 3 }, { t: 118, kind: 'jars' }, { t: 160, kind: 'cart', roll: 6 }, { t: 198, pit: 24 },
     ] },
+    { at: 23750, hint: 'Weg vom Turm! Jeder rennt woandershin.', parts: [
+      { t: 76, kind: 'cart', roll: 6 }, { t: 110, kind: 'rock' }, { t: 144, pit: 22 }, { t: 192, kind: 'jars' },
+    ] },
   ],
   obstacles: [
     ['bricks', 'jars', 'bucket', 'planks'],
     ['bricks', 'bucket', 'planks', 'ladder'],
-    ['jars', 'rock', 'bush', 'boulder'],
+    ['jars', 'rock', 'bush', 'boulder', 'cart'],
   ],
   extra: {
     at: [15100], title: 'Drei Stockwerke', length: 8000, from: 8600, obstacles: ['bricks', 'planks'],

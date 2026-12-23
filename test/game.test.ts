@@ -112,9 +112,12 @@ function createPlayer() {
     if (find && HERO_X + find.at - s.dist - front < velocity(s) * 9) return { jump: true }
     const spark = s.sparks.find(k => !k.got && HERO_X + k.at + 8 - s.dist > s.x)
     const full = s.chapter.ration && s.sparks.filter(k => k.got).length >= s.chapter.ration.enough
-    if (spark && (full || !s.chapter.ration) && HERO_X + spark.at - s.dist - front < (s.chapter.words ? velocity(s) * 11 : full ? velocity(s) * 4 : 0)) return { jump: true }
-    const next = s.obstacles.find(o => o.x + o.w > s.x + 6 && !HANGING.includes(o.kind) && o.y + o.h > 90)
-    return { jump: !!next && next.x - front < (velocity(s) + gust(s)) * (s.detour?.partner ? 15 : 11) }
+    if (spark && (full || !s.chapter.ration) && HERO_X + spark.at - s.dist - front < (s.chapter.words ? velocity(s) * 11 : full ? velocity(s) * 4 : 0)) return { jump: !s.jumping || full || !!s.chapter.words }
+    const next = s.obstacles.find(o => o.x + o.w > s.x + 6 && !HANGING.includes(o.kind) && o.hop !== 1 && (o.hop === 0 || o.y + o.h > 90))
+    if (!next || next.x - front >= (velocity(s) * (1 + (next.roll ?? 0) / s.speed) + gust(s)) * (s.detour?.partner ? 15 : 11)) return WAIT
+    // Durch ein Tor geht es nur mit einem kurzen Tippen.
+    const gate = s.obstacles.some(o => HANGING.includes(o.kind) && o.h === 30 && Math.abs(o.x - next.x) < 20)
+    return { jump: !gate || !s.jumping }
   }
 }
 
@@ -159,7 +162,7 @@ for (const chapter of CHAPTERS) {
       assert.equal(idle.mode, 'retry', `${where}: geht auch ohne Springen`)
     }
     assert.deepEqual(detours, (chapter.extra!.tricks ?? []).map((_, i) => i))
-    assert.deepEqual(reached, chapter === newCreation ? [] : [0, 1, 2])
+    assert.deepEqual(reached, chapter.tricks.map((_, i) => i))
   })
 }
 
@@ -412,6 +415,28 @@ test('an Pfingsten wird jedes Wort lesbar, in das man springt', () => {
   const [first, second] = pentecost.words!
   while (s.dist < second.at + 100) step(s, { jump: s.dist > first.at - 120 && s.dist < first.at })
   assert.deepEqual(s.sparks.slice(0, 2).map(k => k.got), [true, false])
+})
+
+test('nach drei Stolperern geht es am letzten Kontrollpunkt mit vollen Herzen weiter', () => {
+  const s = Object.assign(newGame({ ...fall, tricks: [], obstacles: undefined }), { mode: 'run', dist: 5000 })
+  step(s, WAIT)
+  const { dist } = s.checkpoint
+  assert.equal(dist, s.dist, 'der Weg ist frei, also liegt hier ein Kontrollpunkt')
+  for (let i = 0; i < 3; i++) {
+    assert.deepEqual([s.mode, s.hearts], ['run', 3 - i])
+    s.hurt = 0
+    s.obstacles.push({ kind: 'rock', x: s.x + 10, y: 114, w: 36, h: 26, gap: 0 })
+    step(s, WAIT)
+  }
+  assert.equal(s.mode, 'retry')
+  while (s.mode === 'retry') step(s, WAIT)
+  assert.deepEqual([s.dist, s.hearts, s.stumbles], [dist, 3, 3])
+})
+
+test('ein Stein, der sich hebt, trägt die Figur nach oben', () => {
+  const s = Object.assign(newGame({ ...fall, obstacles: undefined, tricks: [{ at: 5000, hint: '', parts: [{ t: 0, step: 60, y: 140, lift: 40 }] }] }), { mode: 'run', dist: 4999 })
+  while (s.mode === 'run' && s.y > 60) step(s, WAIT)
+  assert.deepEqual([s.jumping, s.y], [false, s.steps[0].y - HERO_H])
 })
 
 test('in der neuen Schöpfung gibt es keine Hindernisse', () => {

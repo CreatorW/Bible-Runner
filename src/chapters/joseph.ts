@@ -56,24 +56,27 @@ export const joseph: Chapter = {
     { text: 'Menschen brachten Jesus ans Kreuz. Aber Gott machte daraus das Beste: Jesus lebt, vergibt und rettet.', source: 'Apostelgeschichte 2,23–24 und 10,43' },
   ],
   treasureSprite: 'grain',
-  sparks: [9000, 9400, 9800, 11150, 13750, 14800, 15200, 15600, 16000],
+  sparks: [9000, 9400, 9800, 11150, 13790, 14800, 15200, 15600, 16000],
   sparkName: 'Korn',
   platforms: [{ at: 4760, w: 440, y: 84 }, { at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
   tricks: [
     { at: 2700, hint: 'Die Grube! In der Mitte steht ein Stein. Spring darauf und gleich weiter.', parts: [
       { t: 80, pit: 72 }, { t: 100, step: 20, y: 116 }, { t: 192, kind: 'rock' }, { t: 226, pit: 24 },
     ] },
-    { at: 11700, hint: 'Ernte! Säcke hüpfen vom Wagen, und ein Karren kommt dir entgegen.', parts: [
-      { t: 76, kind: 'sack', hop: 0 }, { t: 118, kind: 'cart', roll: 5 }, { t: 154, kind: 'sack', hop: 1 }, { t: 190, kind: 'sack', hop: 0 },
+    { at: 11450, hint: 'Ernte! Säcke hüpfen vom Wagen, und ein Karren kommt dir entgegen.', parts: [
+      { t: 76, kind: 'sack', hop: 0 }, { t: 112, kind: 'cart', roll: 5 }, { t: 146, kind: 'sack', hop: 1 }, { t: 180, kind: 'sack', hop: 0 }, { t: 215, kind: 'jars' },
     ] },
-    { at: 20600, hint: 'Risse in der trockenen Erde! Finde den Takt, der letzte ist breit.', parts: [
-      { t: 76, pit: 14 }, { t: 114, pit: 14 }, { t: 152, pit: 14 }, { t: 190, pit: 26 }, { t: 240, kind: 'thorns' },
+    { at: 17550, hint: 'Der Nil sinkt! Die Steine wackeln unter dir weg.', parts: [
+      { t: 80, pit: 92 }, { t: 92, step: 22, y: 114, lift: -14 }, { t: 134, step: 22, y: 104, lift: -14 },
+    ] },
+    { at: 20100, hint: 'Risse in der trockenen Erde! Finde den Takt, der letzte ist breit.', parts: [
+      { t: 76, pit: 14 }, { t: 114, pit: 14 }, { t: 152, pit: 14 }, { t: 190, pit: 26 }, { t: 240, kind: 'thorns' }, { t: 276, kind: 'tumbleweed', roll: 4 }, { t: 311, kind: 'boulder' },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder'],
-    ['jars', 'sack'],
-    ['rock', 'thistle', 'thorns', 'boulder'],
+    ['rock', 'bush', 'boulder', 'tumbleweed'],
+    ['jars', 'sack', 'cart'],
+    ['rock', 'thistle', 'thorns', 'boulder', 'tumbleweed'],
   ],
   extra: {
     at: [6900], title: 'Im Gefängnis', length: 9000, land: jerusalem, from: 28000, hero: 'josephSlave', night: 0.3, item: 'lamp', obstacles: ['jar', 'jars', 'boulder'],

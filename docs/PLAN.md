@@ -31,7 +31,9 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 - Länge 60 bis 90 Sekunden, zusammen rund 30 Minuten.
 - Ablauf: ein Satz Einleitung, Lauf, Schlussbild mit Bibelstelle.
 - Bei einem Fehler geht es am letzten Kontrollpunkt weiter, nicht am Kapitelanfang.
-- Drei knifflige Stellen je Kapitel (`tricks`), eine pro Abschnitt, die man üben muss. Wer scheitert, beginnt genau dort neu. Ein Test prüft, dass jede schaffbar ist und dass man sie nicht ohne Springen übersteht.
+- Drei bis sieben knifflige Stellen je Kapitel (`tricks`), mindestens eine pro Abschnitt, die man üben muss (außer in Kapitel 21 und 25). Trittsteine können steigen oder sinken, Pfeile zeigen die Richtung. Wer scheitert, beginnt genau dort neu. Ein Test prüft, dass jede schaffbar ist und dass man sie nicht ohne Springen übersteht.
+- Hindernisse kommen in Gruppen, die im Abschnitt und von Level zu Level länger werden. Nach der Eingewöhnung rollen oder hüpfen manche, und unter niedrigen Zweigen hilft nur ein kurzes Tippen. Jedes Level beginnt etwas schneller als das vorige.
+- Drei Herzen: Beim dritten Stolpern geht es am letzten Kontrollpunkt weiter. Er liegt an jeder kniffligen Stelle, nach jeder Frage und wo der Weg gerade frei ist, und füllt die Herzen wieder auf.
 - Anzeige, Texte, Fragen und Menüs liegen im Spielbild, nie daneben. Eine einzige Leiste zeigt Weg, Fundstücke und Verfolger.
 - Heilige Momente sind keine Punktejagd: In Kapitel 21 und 25 kann man nicht scheitern.
 - Wo die Bibel nichts sagt, erfindet das Spiel keine Aussage. Spielerische Zutaten bleiben als solche erkennbar.

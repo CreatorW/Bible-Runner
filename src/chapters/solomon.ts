@@ -63,17 +63,23 @@ export const solomon: Chapter = {
     { at: 2900, hint: 'Zedernstämme! Jeder rollt anders schnell.', parts: [
       { t: 76, kind: 'log', roll: 3 }, { t: 112, kind: 'log', roll: 6 }, { t: 150, pit: 22 }, { t: 200, kind: 'log', roll: 2 },
     ] },
+    { at: 5850, hint: 'Zedern aus dem Libanon! Stämme, Krüge und ein Graben.', parts: [
+      { t: 76, kind: 'log', roll: 5 }, { t: 111, kind: 'jars' }, { t: 146, pit: 18 }, { t: 192, kind: 'log', roll: 2 }, { t: 227, kind: 'boulder' },
+    ] },
     { at: 11700, hint: 'Die Baustelle! Über das Holz springen, unter den Tüchern nur laufen.', parts: [
       { t: 76, kind: 'planks' }, { t: 114, kind: 'banner' }, { t: 152, kind: 'boulder' }, { t: 190, kind: 'banner' }, { t: 226, kind: 'planks' },
+    ] },
+    { at: 14650, hint: 'Der Kran hebt dich hinauf! Dann über die Mauern weiter.', parts: [
+      { t: 80, pit: 140 }, { t: 92, step: 28, y: 118, lift: 40 }, { t: 140, step: 22, y: 62 }, { t: 182, step: 22, y: 96 },
     ] },
     { at: 21400, hint: 'Risse im ganzen Land! Sie kommen immer schneller hintereinander.', parts: [
       { t: 76, pit: 22 }, { t: 124, pit: 19 }, { t: 168, pit: 16 }, { t: 207, pit: 13 },
     ] },
   ],
   obstacles: [
-    ['jars', 'rock', 'bush', 'cart'],
-    ['planks', 'jars', 'boulder', 'cart'],
-    ['rock', 'boulder', 'thorns', 'thistle'],
+    ['jars', 'rock', 'bush', 'cart', 'log'],
+    ['planks', 'jars', 'boulder', 'cart', 'log', 'banner'],
+    ['rock', 'boulder', 'thorns', 'thistle', 'scorpion'],
   ],
   extra: {
     at: [9600], title: 'Helfer am Bau', length: 9000, from: -4000, waiting: 'builder', item: 'gem', obstacles: ['planks', 'boulder', 'log'],

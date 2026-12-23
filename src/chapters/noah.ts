@@ -57,17 +57,26 @@ export const noah: Chapter = {
     { at: 2900, hint: 'Baumstämme rollen heran! Landen und gleich wieder springen.', parts: [
       { t: 76, kind: 'log', roll: 3 }, { t: 118, kind: 'log', roll: 3 }, { t: 162, kind: 'planks' }, { t: 200, kind: 'log', roll: 5 },
     ] },
+    { at: 5850, hint: 'Eimer schwingen am Seil, und ein Stamm rollt darunter durch!', parts: [
+      { t: 76, kind: 'bucket', hop: 0 }, { t: 112, kind: 'log', roll: 3 }, { t: 148, kind: 'bucket', hop: 1 }, { t: 184, kind: 'planks' }, { t: 220, kind: 'log', roll: 5 },
+    ] },
     { at: 11700, hint: 'Wasser bricht aus der Erde! Spring über Gräben und Quellen.', parts: [
       { t: 76, pit: 20 }, { t: 124, kind: 'fountain' }, { t: 160, pit: 24 }, { t: 212, kind: 'fountain' },
+    ] },
+    { at: 14650, hint: 'Treibholz! Die Balken sinken, sobald du darauf stehst.', parts: [
+      { t: 80, pit: 136 }, { t: 92, step: 24, y: 112, lift: -14 }, { t: 136, step: 24, y: 102, lift: -14 }, { t: 180, step: 24, y: 92, lift: -14 },
     ] },
     { at: 20600, hint: 'Pfützen unter Zweigen! Tippe kurz, und erst am Ende lang.', parts: [
       { t: 76, pit: 11 }, { t: 74, kind: 'vine', hang: 30 }, { t: 120, pit: 11 }, { t: 118, kind: 'vine', hang: 30 }, { t: 164, pit: 25 },
     ] },
+    { at: 23750, hint: 'Schlamm und Äste nach der Flut! Kurz, weit, kurz.', parts: [
+      { t: 76, kind: 'stump' }, { t: 74, kind: 'vine', hang: 30 }, { t: 118, pit: 24 }, { t: 170, kind: 'rock' }, { t: 168, kind: 'vine', hang: 30 },
+    ] },
   ],
   obstacles: [
-    ['planks', 'bucket', 'stump', 'rock'],
-    ['stump', 'rock', 'bush', 'boulder'],
-    ['stump', 'rock', 'boulder', 'bird'],
+    ['planks', 'bucket', 'stump', 'rock', 'log'],
+    ['stump', 'rock', 'bush', 'boulder', 'log'],
+    ['stump', 'rock', 'boulder', 'bird', 'log', 'vine'],
   ],
   chase: { from: [9500], until: 16200, caught: 'Das Wasser hat euch eingeholt. Gleich noch einmal!' },
   extra: {

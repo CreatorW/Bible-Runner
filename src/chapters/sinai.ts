@@ -57,7 +57,7 @@ export const sinai: Chapter = {
   ],
   treasureSprite: 'bread',
   // Weit auseinander: Ein Hinweis bremst rund 850 Pixel lang, und gebremst springt man nicht über eine Reihe.
-  sparks: [800, 1350, 5600, 7000, 8900, 10000, 15200, 16300, 18000, 18950],
+  sparks: [800, 1350, 5600, 7700, 8900, 10000, 15200, 16300, 18000, 18950],
   sparkName: 'Manna',
   ration: {
     enough: 15,
@@ -66,11 +66,14 @@ export const sinai: Chapter = {
   },
   platforms: [{ at: 23560, w: 280, y: 84 }, { at: 23900, w: 360, y: 44 }],
   tricks: [
-    { at: 2900, hint: 'Skorpione! Manche krabbeln schneller als andere.', parts: [
-      { t: 76, kind: 'scorpion', roll: 1 }, { t: 114, kind: 'scorpion', roll: 5 }, { t: 158, kind: 'scorpion', roll: 2 }, { t: 194, kind: 'scorpion', roll: 6 },
+    { at: 2500, hint: 'Skorpione! Manche krabbeln schneller als andere.', parts: [
+      { t: 76, kind: 'scorpion', roll: 1 }, { t: 114, kind: 'scorpion', roll: 5 }, { t: 152, kind: 'boulder' }, { t: 188, kind: 'scorpion', roll: 2 }, { t: 224, kind: 'scorpion', roll: 6 }, { t: 260, kind: 'thorns' },
     ] },
-    { at: 11700, hint: 'Der Berg bebt! Steine rollen und hüpfen herunter.', parts: [
-      { t: 76, kind: 'rockfall', roll: 4 }, { t: 112, pit: 20 }, { t: 158, kind: 'rockfall', hop: 1 }, { t: 194, kind: 'rockfall', hop: 0 },
+    { at: 5850, hint: 'Glühender Sand! Skorpione, Risse und ein hoher Fels.', parts: [
+      { t: 76, kind: 'scorpion', roll: 4 }, { t: 112, pit: 18 }, { t: 158, kind: 'boulder' }, { t: 194, kind: 'scorpion', roll: 1 },
+    ] },
+    { at: 11050, hint: 'Der Berg bebt! Steine rollen, und die Felsen sinken unter dir weg.', parts: [
+      { t: 76, kind: 'rockfall', roll: 4 }, { t: 112, pit: 20 }, { t: 158, kind: 'rockfall', hop: 1 }, { t: 194, kind: 'rockfall', hop: 0 }, { t: 232, pit: 92 }, { t: 244, step: 22, y: 114, lift: -14 }, { t: 286, step: 22, y: 104, lift: -14 },
     ] },
     { at: 20600, hint: 'Eine Schlucht mit drei schmalen Felsen! Jeder ist anders hoch.', parts: [
       { t: 80, pit: 130 }, { t: 94, step: 20, y: 116 }, { t: 134, step: 18, y: 88 }, { t: 174, step: 19, y: 124 },
@@ -78,7 +81,7 @@ export const sinai: Chapter = {
   ],
   obstacles: [
     ['rock', 'bush', 'scorpion'],
-    ['rock', 'boulder', 'bush'],
+    ['rock', 'boulder', 'bush', 'rockfall'],
     ['rock', 'boulder', 'thorns', 'scorpion'],
   ],
   extra: {

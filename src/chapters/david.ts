@@ -69,17 +69,23 @@ export const david: Chapter = {
     { at: 2900, hint: 'Löwe und Bär! Einer schleicht, einer rennt.', parts: [
       { t: 76, kind: 'lionRun', roll: 3 }, { t: 116, kind: 'bear', roll: 1 }, { t: 156, kind: 'lionRun', roll: 6 }, { t: 198, kind: 'boulder' },
     ] },
+    { at: 8550, hint: 'Ein Bär auf dem Pfad, und Schafe springen durcheinander!', parts: [
+      { t: 76, kind: 'bear', roll: 3 }, { t: 112, kind: 'sheep', hop: 1 }, { t: 147, kind: 'boulder' }, { t: 183, kind: 'sheep', hop: 0 },
+    ] },
     { at: 11700, hint: 'Der Bach im Tal! Spring von Stein zu Stein.', parts: [
       { t: 80, pit: 130 }, { t: 95, step: 18, y: 130 }, { t: 134, step: 18, y: 110 }, { t: 174, step: 18, y: 130 },
     ] },
-    { at: 20600, hint: 'Tanz im Takt der Trommel! Hoch, kurz, kurz, hoch, kurz.', parts: [
-      { t: 76, kind: 'boulder' }, { t: 118, kind: 'jar' }, { t: 151, kind: 'jar' }, { t: 188, kind: 'boulder' }, { t: 230, kind: 'jar' },
+    { at: 14650, hint: 'Verstecke in den Felsen! Die Steine sinken, spring sofort weiter.', parts: [
+      { t: 80, pit: 136 }, { t: 92, step: 22, y: 116, lift: -14 }, { t: 134, step: 22, y: 106, lift: -14 }, { t: 176, step: 22, y: 96, lift: -14 },
+    ] },
+    { at: 20100, hint: 'Tanz im Takt der Trommel! Hoch, kurz, kurz, hoch, kurz. Und noch einmal!', parts: [
+      { t: 76, kind: 'boulder' }, { t: 114, kind: 'jar' }, { t: 147, kind: 'jar' }, { t: 184, kind: 'boulder' }, { t: 222, kind: 'jar' }, { t: 258, kind: 'boulder' }, { t: 296, kind: 'jar' },
     ] },
   ],
   obstacles: [
-    ['rock', 'bush', 'boulder'],
-    ['rock', 'bush', 'boulder', 'thorns'],
-    ['jars', 'boulder', 'bush', 'cart'],
+    ['rock', 'bush', 'boulder', 'sheep', 'lionRun'],
+    ['rock', 'bush', 'boulder', 'thorns', 'rockfall'],
+    ['jars', 'boulder', 'bush', 'cart', 'banner'],
   ],
   extra: {
     at: [6900], title: 'Davids Lied', length: 99999, from: -9000, pace: [{ at: 0, speed: 5.5 }],

@@ -32,6 +32,9 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
 #track .me { left: var(--done, 0%); width: 10px; height: 16px; background: #fff3d0; box-shadow: 0 0 0 2px #181436 }
 #track .foe { width: 10px; height: 16px; background: #e2472f; box-shadow: 0 0 0 2px #181436 }
 #points { min-width: 2.4em; text-align: right; color: #ffd257 }
+#hearts { display: flex; gap: 2px }
+#hearts img { width: 20px; height: 20px; filter: drop-shadow(2px 2px #181436) }
+#hearts .lost { filter: brightness(0) opacity(.45) }
 #hud button { width: 40px; height: 44px; padding: 10px; background: none; filter: drop-shadow(2px 2px 0 #181436) }
 #hud button img { width: 20px; height: 20px }
 
@@ -53,7 +56,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
 #menu button:first-child { background: #d8433f; box-shadow: inset -3px -3px #8c2f35, inset 3px 3px #ff8a7e }
 
 .home #hud { justify-content: end }
-.home :is(#track, #points, #pause) { display: none }
+.home :is(#track, #hearts, #points, #pause) { display: none }
 .home #heading { inset: 14% 0 auto; font-size: clamp(60px, 19vmin, 140px); text-shadow: .06em .06em #8c2f35, .11em .11em #181436 }
 .home:not(.levels) #box { top: 58%; background: none; border: 0; box-shadow: none }
 .home:not(.levels) #menu { flex-direction: column; align-items: center; margin: 0 }
@@ -79,6 +82,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
   <canvas id="game" role="img" aria-label="Bilder aus der Bibel"></canvas>
   <div id="hud">
     <div id="track" role="progressbar" aria-label="Weg durch das Level" aria-valuemin="0" aria-valuemax="100"></div>
+    <span id="hearts" role="img"></span>
     <span id="points" aria-label="Punkte"></span>
     <button id="sound" aria-label="Ton"><img alt=""></button>
     <button id="pause" aria-label="Pause"><img alt=""></button>

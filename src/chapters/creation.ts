@@ -57,13 +57,13 @@ export const creation: Chapter = {
   sparks: [700, 2300, 3700, 8300, 9900, 11300, 14900, 15700, 17200],
   tricks: [
     { at: 5400, hint: 'Felsen tauchen auf! Landen und gleich wieder springen.', parts: [
-      { t: 76, kind: 'rock' }, { t: 122, kind: 'boulder' }, { t: 168, kind: 'rock' },
+      { t: 76, kind: 'rock' }, { t: 112, kind: 'boulder' }, { t: 148, kind: 'rock' }, { t: 182, kind: 'boulder' },
     ] },
     { at: 11950, hint: 'Springende Fische! Unter den hohen durch, über die tiefen springen.', parts: [
       { t: 76, kind: 'fish', hop: 1 }, { t: 112, kind: 'fish', hop: 0 }, { t: 152, kind: 'fish', hop: 1 }, { t: 186, kind: 'fish', hop: 0 },
     ] },
-    { at: 18800, hint: 'Niedrige Zweige! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
-      { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 122, kind: 'bush' }, { t: 120, kind: 'vine', hang: 30 }, { t: 168, kind: 'rock' }, { t: 166, kind: 'vine', hang: 30 },
+    { at: 18300, hint: 'Niedrige Zweige! Tippe nur ganz kurz für einen kleinen Sprung.', parts: [
+      { t: 76, kind: 'rock' }, { t: 74, kind: 'vine', hang: 30 }, { t: 116, kind: 'bush' }, { t: 114, kind: 'vine', hang: 30 }, { t: 158, kind: 'boulder' }, { t: 200, kind: 'rock' }, { t: 198, kind: 'vine', hang: 30 }, { t: 238, kind: 'bush' }, { t: 236, kind: 'vine', hang: 30 },
     ] },
   ],
   extra: {
