@@ -1,6 +1,6 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Startbildschirm, Kapitel 1 bis 16 (Schöpfung bis Daniel) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
+Status: Startbildschirm, Kapitel 1 bis 17 (Schöpfung bis Nehemia) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 

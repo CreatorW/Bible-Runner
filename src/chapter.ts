@@ -53,6 +53,8 @@ export type Chapter = {
   still?: { at: number; stages: Line[]; hush: Line; done: Line }
   /** Hier wird geschlichen: Gedrückt halten heißt stehen bleiben, solange ein Löwe wach ist. */
   sneak?: { from: number; to: number; hint: Line; warn: Line; caught: Line; done: Line }
+  /** Lücken im Weg. Die gesammelten Funken sind Steine und schließen sie, was fehlt, muss man überspringen. */
+  gaps?: number[]
   /** Bis hier läuft die Figur nach links, dann dreht sich das Bild um. */
   leftUntil?: number
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */

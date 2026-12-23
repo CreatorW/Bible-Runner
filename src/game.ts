@@ -94,7 +94,11 @@ export type State = {
   hurt: number
   stumbles: number
   obstacles: Obstacle[]
-  pits: { x: number; w: number }[]
+  pits: { x: number; w: number; gap?: number }[]
+  /** Getragene Steine, gelegte je Lücke und Bilder, bis der neueste liegt. */
+  stones: number
+  laid: number[]
+  laying: number
   /** Trittsteine der laufenden kniffligen Stelle. */
   steps: Platform[]
   /** Höhe, von der aus gesprungen oder gelaufen wird. */
@@ -114,7 +118,7 @@ export type State = {
 export function newGame(chapter: Chapter, seed = 1): State {
   return {
     chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
-    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0,
+    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
@@ -392,6 +396,33 @@ function goRound(s: State) {
   for (const step of s.trail) step.dist -= to - from
 }
 
+/** Eine Lücke fasst so viele Steine von dieser Breite. */
+export const GAP_STONES = 5
+export const STONE = 60
+/** So viele legen die Helfer notfalls allein, damit man den Rest überspringen kann. */
+const HELPED = 2
+const GAP_AHEAD = 450
+
+function fillGaps(s: State, passed: (d: number) => boolean) {
+  const gap = s.chapter.gaps!.findIndex(at => passed(at - GAP_AHEAD))
+  if (gap >= 0) {
+    const from = s.chapter.gaps![gap] + s.laid[gap] * STONE
+    s.checkpoint = { dist: s.chapter.gaps![gap] - GAP_AHEAD - 20, speed: s.speed, chased: false, trick: -1 }
+    if (s.laid[gap] < GAP_STONES) s.pits.push({ x: HERO_X + from - s.dist, w: (GAP_STONES - s.laid[gap]) * STONE, gap })
+  }
+  if (s.laying > 0) return void s.laying--
+  const pit = s.pits.find(p => p.gap !== undefined)
+  // Die Steine fallen erst, wenn man die Lücke sieht.
+  if (!pit || pit.x > 440 || (!s.stones && s.laid[pit.gap!] >= HELPED)) return
+  if (s.stones) s.stones--
+  s.laid[pit.gap!]++
+  s.laying = 6
+  s.events.push('paint')
+  pit.x += STONE
+  pit.w -= STONE
+  s.pits = s.pits.filter(p => p.w > 0)
+}
+
 function moveWorld(s: State) {
   const { sections, chase } = s.chapter
   const before = s.dist
@@ -422,6 +453,7 @@ function moveWorld(s: State) {
     s.trick = -1
     s.events.push('right')
   }
+  if (s.chapter.gaps) fillGaps(s, passed)
   spawn(s)
   collect(s)
   if (s.chapter.sneak && passed(s.chapter.sneak.from)) return stop(s, s.chapter.sneak.from, 'sneak')
@@ -442,7 +474,7 @@ function moveWorld(s: State) {
   }
 
   const hit = !s.hurt && s.obstacles.some(o => hits(s, o))
-  if (s.trick >= 0 && (hit || (!s.jumping && s.pits.some(p => overPit(s, p))))) {
+  if ((s.trick >= 0 && hit) || (!s.jumping && s.pits.some(p => overPit(s, p)))) {
     s.stumbles++
     s.events.push('stumble')
     return setMode(s, 'retry')
@@ -482,6 +514,7 @@ function collect(s: State) {
     const x = HERO_X + spark.at - s.dist
     if (spark.got || x > s.x + 38 || x + 8 < s.x || s.y > spark.y + 8 || s.y + HERO_H < spark.y) continue
     spark.got = true
+    s.stones++
     const { ration } = s.chapter
     const spare = ration ? s.sparks.filter(k => k.got).length - ration.enough : -1
     s.events.push(spare > 0 ? 'wrong' : 'spark')
@@ -532,6 +565,7 @@ function spawn(s: State) {
   const halt = (s.chapter.sling ?? s.chapter.still)?.at ?? s.chapter.leftUntil
   const { sneak } = s.chapter
   if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return
+  if (s.chapter.gaps?.some(at => arrival > at - 500 && arrival < at + 700)) return
   if (halt && arrival > halt - 400 && arrival < halt + 500) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 

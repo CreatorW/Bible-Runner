@@ -15,10 +15,11 @@ import { solomon } from '../src/chapters/solomon.ts'
 import { elijah } from '../src/chapters/elijah.ts'
 import { jonah } from '../src/chapters/jonah.ts'
 import { daniel } from '../src/chapters/daniel.ts'
+import { nehemiah } from '../src/chapters/nehemiah.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -28,6 +29,7 @@ const copy = (s: State): State => ({
   steps: s.steps.map(p => ({ ...p })),
   sparks: s.sparks.map(k => ({ ...k })),
   found: [...s.found],
+  laid: [...s.laid],
   trail: [],
 })
 
@@ -277,6 +279,28 @@ test('Daniel kommt an den Löwen vorbei, wenn er rechtzeitig stehen bleibt', () 
   assert.deepEqual(sneak(s => watch(s).state !== 'sleep'), ['run', 0])
   assert.deepEqual(sneak(() => false), ['run', 3])
   assert.deepEqual(sneak(() => true), ['sneak', 0])
+})
+
+test('Steine schließen die Lücke, was fehlt, muss man überspringen', () => {
+  const at = nehemiah.gaps![0]
+  const cross = (stones: number, jumpAt: (s: State) => boolean) => {
+    const s = Object.assign(newGame({ ...nehemiah, tricks: [], obstacles: undefined, sparks: [] }), { mode: 'run', dist: at - 460, stones })
+    while (s.mode === 'run' && s.dist < at + 400) step(s, { jump: jumpAt(s) })
+    return { mode: s.mode, laid: s.laid[0], left: s.stones, s }
+  }
+  const atEdge = (s: State) => s.pits.some(p => p.x - s.x < 60 && p.x + p.w > s.x)
+  const full = cross(7, () => false)
+  assert.deepEqual([full.mode, full.laid, full.left], ['run', 5, 2])
+  assert.equal(cross(4, () => false).mode, 'retry')
+  // Auch ohne Steine hilft jemand so weit, dass ein Sprung reicht.
+  const none = cross(0, atEdge)
+  assert.deepEqual([none.mode, none.laid], ['run', 2])
+  // Wer hineinfällt, beginnt vor der Lücke, und die gelegten Steine bleiben.
+  const { s } = cross(3, () => false)
+  while (s.mode !== 'run') step(s, WAIT)
+  assert.ok(s.dist < at - 400)
+  while (s.mode === 'run' && s.dist < at + 400) step(s, { jump: atEdge(s) })
+  assert.deepEqual([s.mode, s.laid[0]], ['run', 3])
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

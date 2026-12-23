@@ -4,6 +4,7 @@ import { abraham } from './chapters/abraham.ts'
 import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { nehemiah } from './chapters/nehemiah.ts'
 import { daniel } from './chapters/daniel.ts'
 import { jonah } from './chapters/jonah.ts'
 import { elijah } from './chapters/elijah.ts'
@@ -21,7 +22,7 @@ import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -192,7 +193,7 @@ function telling(s: State): [text: string, source: string] {
     }
     case 'parting': return [s.note!.text, s.note!.source]
     case 'caught': return [chase!.caught, '']
-    case 'retry': return [`Fast! Gleich noch einmal. ${tricks[s.trick].hint}`, '']
+    case 'retry': return [`Fast! Gleich noch einmal. ${tricks[s.trick]?.hint ?? 'Spring über die Lücke!'}`, '']
     case 'end': {
       if (s.page === 0) return [goal.text, s.modeFrame > 180 ? join(goal.source, 'Tippe, um die Truhe zu öffnen') : goal.source]
       const page = treasure[s.page - 1]

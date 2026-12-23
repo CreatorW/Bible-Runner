@@ -6,6 +6,7 @@ import { noahScene } from './scenes/noah.ts'
 import { babelScene } from './scenes/babel.ts'
 import { abrahamScene } from './scenes/abraham.ts'
 import { jacobScene } from './scenes/jacob.ts'
+import { nehemiahScene } from './scenes/nehemiah.ts'
 import { danielScene } from './scenes/daniel.ts'
 import { jonahScene } from './scenes/jonah.ts'
 import { elijahScene } from './scenes/elijah.ts'
@@ -22,7 +23,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter), 15: jonahScene(painter), 16: danielScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter), 14: elijahScene(painter), 15: jonahScene(painter), 16: danielScene(painter), 17: nehemiahScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -86,6 +87,12 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
     for (const spark of s.sparks) {
       const x = HERO_X + spark.at - s.dist
       if (spark.got || x < -10 || x > W) continue
+      if (s.chapter.gaps) {
+        box('#8f7a68', x - 4, spark.y - 1, 16, 12)
+        box('#e9d6ac', x - 4, spark.y - 1, 16, 9)
+        box('#fff1cc', x - 4, spark.y - 1, 16, 3)
+        continue
+      }
       if (s.chapter.ration) {
         for (const [dx, dy] of [[-8, 4], [0, 0], [6, 6], [12, 2], [-2, 8]]) box(dx % 4 ? '#e8dcc0' : '#fffaf0', x + dx, spark.y + dy, 8, 4)
         continue
