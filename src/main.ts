@@ -10,6 +10,7 @@ import { fall } from './chapters/fall.ts'
 import { noah } from './chapters/noah.ts'
 import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, type State } from './game.ts'
 import { createRenderer } from './render.ts'
+import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
 const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus]
@@ -38,7 +39,10 @@ let home = true
 let levels = false
 let homeFrame = 0
 let paused = false
-let muted = false
+const save = load()
+/** Rekord vor dem laufenden Level und ob dessen Ergebnis schon gespeichert ist. */
+let record: number | undefined
+let saved = false
 let held = false
 /** Ein kurzes Tippen kann zwischen zwei Bildern liegen und gilt darum für mindestens einen Schritt. */
 let tapped = false
@@ -77,6 +81,8 @@ function play(chapter: Chapter, again = false) {
     state.taps = ACTION_TAPS
     state.mode = 'run'
   }
+  record = save.best[chapter.number]
+  saved = false
   home = levels = false
   setPaused(false)
   setText(heading, `Level ${CHAPTERS.indexOf(chapter) + 1}: ${chapter.title}`)
@@ -95,6 +101,17 @@ function play(chapter: Chapter, again = false) {
   track.replaceChildren(...chapter.sections.slice(0, 2).map(({ end }) => mark('mark', end / length)), foe, mark('me', 0), ...icons)
   // Die eigene Marke folgt der Leiste über CSS.
   track.querySelector<HTMLElement>('.me')!.style.left = ''
+}
+
+/** Das erste Level, das noch nicht geschafft ist. Sind alle geschafft, beginnt es wieder vorn. */
+const nextChapter = () => CHAPTERS.find(({ number }) => save.best[number] === undefined) ?? CHAPTERS[0]
+
+/** Gespeichert wird schon am Ziel, damit auch zählt, wer vor der Schatztruhe aufhört. */
+function saveResult() {
+  if (saved || state.mode !== 'end') return
+  saved = true
+  save.best[state.chapter.number] = Math.max(record ?? 0, score(state))
+  store(save)
 }
 
 function goHome() {
@@ -117,9 +134,13 @@ function showMenu() {
   const since = performance.now()
   const entries: [label: string, action: () => void][] = []
   if (kind === 'home') {
-    entries.push(['Start', () => play(CHAPTERS[0])], ['Level', () => { levels = true }])
+    const next = nextChapter()
+    entries.push([next === CHAPTERS[0] ? 'Start' : `Weiter: ${next.title}`, () => play(next)], ['Level', () => { levels = true }])
   } else if (kind === 'levels') {
-    CHAPTERS.forEach((chapter, i) => entries.push([`${i + 1}. ${chapter.title}`, () => play(chapter)]))
+    CHAPTERS.forEach((chapter, i) => {
+      const best = save.best[chapter.number]
+      entries.push([`${i + 1}. ${chapter.title}${best === undefined ? '' : ` · ${best}`}`, () => play(chapter)])
+    })
     entries.push(['Zurück', goHome])
   } else if (kind) {
     const next = CHAPTERS[CHAPTERS.indexOf(state.chapter) + 1]
@@ -157,7 +178,8 @@ function telling(s: State): [text: string, source: string] {
       const found = s.found.filter(Boolean).length
       const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < finds.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alle Fundstücke!'
       const last = s.sparks.length ? `${s.chapter.sparkName ?? 'Funken'} ${s.sparks.filter(k => k.got).length}/${s.sparks.length}` : `Gestolpert ${s.stumbles}-mal`
-      return [`${score(s)} von ${MAX_SCORE} Punkten. ${verdict}`, `Funde ${found}/${finds.length} · Fragen ${s.solved}/${questions.length} · ${last}`]
+      const compared = record === undefined ? '' : score(s) > record ? ' Neuer Rekord!' : ` Dein Rekord: ${record}.`
+      return [`${score(s)} von ${MAX_SCORE} Punkten.${compared} ${verdict}`, `Funde ${found}/${finds.length} · Fragen ${s.solved}/${questions.length} · ${last}`]
     }
   }
   if (s.trick >= 0) return [tricks[s.trick].hint, '']
@@ -229,7 +251,7 @@ addEventListener('keydown', e => {
   if (!JUMP_KEYS.includes(e.code)) return
   e.preventDefault()
   if (e.repeat || levels) return
-  if (home) play(CHAPTERS[0])
+  if (home) play(nextChapter())
   else press()
 })
 addEventListener('keyup', e => {
@@ -251,20 +273,21 @@ for (const type of ['pointerup', 'pointercancel'] as const) {
 answers.forEach((button, i) => { button.onclick = () => { choose(i); button.blur() } })
 pauseButton.onclick = () => { setPaused(!paused); pauseButton.blur() }
 function setMuted(value: boolean) {
-  muted = value
-  audio.setMuted(muted)
-  soundButton.querySelector('img')!.src = sprites[muted ? 'iconMute' : 'iconSound'].toDataURL()
-  soundButton.ariaPressed = String(!muted)
+  save.muted = value
+  audio.setMuted(value)
+  soundButton.querySelector('img')!.src = sprites[value ? 'iconMute' : 'iconSound'].toDataURL()
+  soundButton.ariaPressed = String(!value)
 }
 soundButton.onclick = () => {
-  setMuted(!muted)
+  setMuted(!save.muted)
+  store(save)
   soundButton.blur()
 }
 const pauseRun = () => { if (!home && state.mode === 'run') setPaused(true) }
 addEventListener('blur', pauseRun)
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseRun() })
 
-setMuted(false)
+setMuted(save.muted)
 setPaused(false)
 fit()
 addEventListener('resize', fit)
@@ -279,6 +302,7 @@ function loop(now: number) {
     if (home || paused) continue
     step(state, { jump: held || tapped })
     tapped = false
+    saveResult()
     audio.update(state)
   }
   if (!home) {
