@@ -1,46 +1,19 @@
 import { ABOARD, ASHORE, CALM, FULL, HEALING, MEADOW } from '../chapters/ministry.ts'
 import { ACTION_TAPS, HERO_X, SERVE_BUSY, W, type State } from '../game.ts'
 import { BLUE, DAWN, HORIZON, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
+import { sea } from './sea.ts'
 
 const DUSK: RGB[] = [[36, 40, 74], [54, 60, 96], [78, 82, 116], [110, 104, 128]]
 const PEOPLE = ['womanB', 'manB', 'masonB', 'noomiB', 'esauB'] as const
 
-export function ministryScene({ g, calm, view, box, bands, clouds, hills, tree, ground, sprite, rainfall }: Painter): Scene {
+export function ministryScene(painter: Painter): Scene {
+  const { g, calm, box, bands, clouds, hills, tree, ground, sprite, rainfall } = painter
+  const { water, lake } = sea(painter)
   const storm = (s: State) => {
     if (s.dist > CALM || s.seaOpen) return 0
     return clamp((s.dist - ABOARD - 700) / 1200) * (s.mode === 'parting' ? 1 - clamp((s.modeFrame - 50) / 50) : 1)
   }
   const sailing = (s: State) => s.dist >= ABOARD && s.dist <= ASHORE && !(s.dist === ABOARD && s.mode === 'quiz')
-
-  /** Wasser von `top` abwärts, mit mehr Seegang bei `rough`. */
-  function water(s: State, top: number, bottom: number, rough: number) {
-    box(mix([84, 156, 190], [42, 66, 104], rough), 0, top, W, bottom - top)
-    const t = calm ? 0 : s.frame
-    for (let i = 0; i < 26; i++) {
-      const y = top + 4 + hash(i) * (bottom - top - 6)
-      const x = (((hash(i + 40) * 700 - s.dist * 0.5 - t * (0.2 + rough)) % 700) + 700) % 700 - 60
-      box(mix([176, 220, 230], [110, 140, 176], rough), x, y, 14 + (i % 4) * 8, 2)
-    }
-  }
-
-  /** Die Wasserfläche, über die das Boot fährt */
-  function lake(s: State) {
-    const x0 = Math.max(0, HERO_X + ABOARD + 50 - s.dist)
-    const x1 = Math.min(W, HERO_X + ASHORE + 40 - s.dist)
-    if (x0 >= W || x1 <= 0) return
-    const rough = storm(s)
-    const t = calm ? 0 : s.frame
-    box(mix([58, 128, 170], [34, 56, 96], rough), x0, HORIZON, x1 - x0, view.bottom - HORIZON)
-    for (let x = x0; x < x1; x += 8) {
-      const h = Math.round(((Math.sin((x + s.dist + t) * 0.05) + 1) * (1 + rough * 4)) / 2) * 2
-      box(mix([58, 128, 170], [34, 56, 96], rough), x, HORIZON - h, 8, h + 2)
-      box(mix([186, 226, 234], [130, 160, 190], rough), x, HORIZON - h, 8, 2)
-    }
-    for (let row = 0, y = HORIZON + 14; y < view.bottom; row++, y += 12) for (let i = Math.floor(s.dist / 60); i * 60 < s.dist + W; i++) {
-      const x = i * 60 + (row & 1) * 30 + hash(i + row) * 14 - s.dist
-      if (x > x0 && x < x1 - 20) box(mix([98, 164, 196], [60, 88, 130], rough), x, y, 20, 2)
-    }
-  }
 
   /** Das Boot. Hinten schläft Jesus, bis er den Sturm stillt. `x`, `y` ist der Platz von Andreas. */
   function boat(s: State, x: number, y: number, crew: boolean) {
@@ -148,7 +121,7 @@ export function ministryScene({ g, calm, view, box, bands, clouds, hills, tree, 
       }
       crowd(s)
       ground(s.dist, land(s.dist < ABOARD + 700 ? [206, 184, 134] : [118, 162, 84]), land(s.dist < ABOARD + 700 ? [236, 216, 168] : [158, 200, 110]), -10, W + 10)
-      lake(s)
+      lake(s, ABOARD, ASHORE, rough)
       for (let i = Math.floor((s.dist - 60) / 420); i * 420 < s.dist + W; i++) {
         const at = i * 420 + hash(i) * 160
         if (at > ASHORE + 500 && at < 23000) tree(at - s.dist, 1, i)

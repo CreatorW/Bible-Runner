@@ -644,7 +644,7 @@ function spawn(s: State) {
     const from = !p.over ? p.at - 400 : all[i + 1]?.over ? Infinity : p.at + p.w - 50
     return arrival > from && arrival < p.at + p.w + 500
   })) return
-  if (s.chapter.serve && arrival > s.chapter.serve.from - 400) return
+  if (s.chapter.serve && arrival > s.chapter.serve.from - 400 && arrival < s.chapter.serve.to + 400) return
   // Das letzte Stück ist nur noch Gehen.
   if (s.chapter.pace && arrival > s.chapter.pace.at(-1)!.at - 700) return
   const halt = (s.chapter.sling ?? s.chapter.still)?.at ?? s.chapter.leftUntil
