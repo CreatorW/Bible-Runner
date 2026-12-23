@@ -31,20 +31,20 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze' | 'sheep'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven' | 'barrel' | 'blaze' | 'sheep' | 'wave' | 'crest'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40], sheep: [24, 24],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28], barrel: [32, 32], blaze: [28, 40], sheep: [24, 24], wave: [36, 32], crest: [32, 48],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number; /** Im Dunkeln erst aus der Nähe zu sehen. */ dim?: boolean }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'caught' | 'retry' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'sneak' | 'serve' | 'caught' | 'retry' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
@@ -64,6 +64,9 @@ export type State = {
   aim: number
   hit: boolean
   misses: number
+  /** Austeilen: je Gast 0 wartet, 1 satt, 2 verpasst, und Bilder, bis die Hand wieder frei ist. */
+  fed: number[]
+  busy: number
   /** Runden auf dem Rundweg und was in den früheren gesammelt wurde. */
   laps: number
   gathered: number
@@ -118,7 +121,7 @@ export type State = {
 export function newGame(chapter: Chapter, seed = 1): State {
   return {
     chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
-    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
+    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
@@ -189,6 +192,8 @@ export function step(s: State, input: Input) {
       return keepStill(s, pressed)
     case 'sneak':
       return sneak(s, input.jump)
+    case 'serve':
+      return serve(s, pressed)
     case 'caught':
       if (s.modeFrame > 150 || (pressed && s.modeFrame > 40)) restart(s)
       return
@@ -300,6 +305,39 @@ function sneak(s: State, held: boolean) {
     return
   }
   s.dist += 1.7
+  if (s.dist < to) return
+  s.note = done
+  s.noteFrames = NOTE_FRAMES
+  s.events.push('right')
+  setMode(s, 'run')
+}
+
+/** So lange greift die Hand nach dem Austeilen wieder in den Korb. Blindes Tippen lohnt sich darum nicht. */
+export const SERVE_BUSY = 34
+const REACH = 32
+
+function serve(s: State, pressed: boolean) {
+  const { to, guests, missed, done } = s.chapter.serve!
+  s.dist += 2.6
+  if (s.noteFrames > 0) s.noteFrames--
+  if (s.busy > 0) s.busy--
+  else if (pressed) {
+    s.busy = SERVE_BUSY
+    const guest = guests.findIndex((at, i) => !s.fed[i] && Math.abs(at - s.dist) <= REACH)
+    if (guest >= 0) {
+      s.fed[guest] = 1
+      s.events.push('spark')
+    }
+  }
+  const late = guests.findIndex((at, i) => !s.fed[i] && s.dist > at + REACH)
+  if (late >= 0) {
+    s.fed[late] = 2
+    // Mehr als drei Verpasste kosten nichts mehr.
+    if (s.misses++ < 3) s.stumbles++
+    s.note = missed
+    s.noteFrames = 70
+    s.events.push('wrong')
+  }
   if (s.dist < to) return
   s.note = done
   s.noteFrames = NOTE_FRAMES
@@ -468,6 +506,7 @@ function moveWorld(s: State) {
   }
   spawn(s)
   collect(s)
+  if (s.chapter.serve && passed(s.chapter.serve.from)) return stop(s, s.chapter.serve.from, 'serve')
   if (s.chapter.sneak && passed(s.chapter.sneak.from)) return stop(s, s.chapter.sneak.from, 'sneak')
   if (s.chapter.still && passed(s.chapter.still.at)) return stop(s, s.chapter.still.at, 'still')
   if (s.chapter.sling && passed(s.chapter.sling.at)) return stop(s, s.chapter.sling.at, 'sling')
@@ -544,7 +583,7 @@ function collect(s: State) {
   })
 }
 
-function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' | 'sneak') {
+function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still' | 'sneak' | 'serve') {
   s.dist = dist
   s.noteFrames = 0
   s.chased = false
@@ -566,7 +605,8 @@ function spawn(s: State) {
   const section = sections.findIndex(({ end }) => s.dist < end)
   if (section < 0) return
   // Ruhe nach einem Kontrollpunkt und vor dem nächsten Abschnitt.
-  if (arrival < s.checkpoint.dist + 800 || arrival > sections[section].end - 420) return
+  const start = Math.max(s.checkpoint.dist, sections[section - 1]?.end ?? 0)
+  if (arrival < start + 800 || arrival > sections[section].end - 420) return
   // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
   if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
   // Unter einer hohen Straße geht es weiter, erst hinter ihrem letzten Stück braucht man Platz zum Landen.
@@ -574,6 +614,7 @@ function spawn(s: State) {
     const from = !p.over ? p.at - 400 : all[i + 1]?.over ? Infinity : p.at + p.w - 50
     return arrival > from && arrival < p.at + p.w + 500
   })) return
+  if (s.chapter.serve && arrival > s.chapter.serve.from - 400) return
   const halt = (s.chapter.sling ?? s.chapter.still)?.at ?? s.chapter.leftUntil
   const { sneak } = s.chapter
   if (sneak && arrival > sneak.from - 700 && arrival < sneak.to + 500) return

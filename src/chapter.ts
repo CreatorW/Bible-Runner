@@ -57,6 +57,8 @@ export type Chapter = {
   gaps?: number[]
   /** Der Weg teilt sich in oben und unten. Nur einer ist frei, ein Licht zeigt ihn. */
   forks?: { at: number; up: boolean }[]
+  /** Hier wird ausgeteilt: Tippen, wenn man vor einem Gast steht. */
+  serve?: { from: number; to: number; guests: number[]; hint: Line; missed: Line; done: Line }
   /** Bis hier läuft die Figur nach links, dann dreht sich das Bild um. */
   leftUntil?: number
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */

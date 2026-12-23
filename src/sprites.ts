@@ -1848,6 +1848,100 @@ yyyyyyyyyyyyyyyyyyyyyy
 ...myyyym...
 ..mmmmmmmm..
 ............`,
+  wave: `
+.....wwww.........
+...wwvvvvww.......
+..wvvVVVVvvw......
+.wvVVBBBVVVvw.....
+.wV.w.wBBBVVvw....
+w..w...wBBBVVvw...
+w.......wBBBVVvw..
+.........wBBBVVvw.
+.........VBBBBVVvw
+........VBBBBBBVVv
+.......VBBBBBBBBVV
+......VBBBBBBBBBBV
+....VVBBBnnBBBBBBB
+..VVBBBBnnnnBBBBBB
+VVBBBBnnnnnnnnBBBB
+BBBBnnnnnnnnnnnnBB`,
+  crest: `
+......wwww......
+....wwvvvvww....
+...wvvVVVvvvw...
+..wvVVBBVVVvvw..
+.wvVBBBBBVVVvw..
+.wV.w.wBBBVVvw..
+w..w...wBBVVVvw.
+w..w....BBBVVvw.
+.......VBBBVVvw.
+.......VBBBVVvw.
+......VBBBBVVVvw
+......VBBBBBVVvw
+......VBBBBBVVvw
+.....VBBBBBBVVVw
+.....VBBnBBBBVVv
+.....VBnnBBBBVVv
+....VBBnnnBBBBVV
+....VBnnnnBBBBVV
+...VBBnnnnnBBBBV
+...VBnnnnnnBBBBV
+..VBBnnnnnnnBBBB
+.VBBnnnnnnnnnBBB
+VBBnnnnnnnnnnnBB
+BBnnnnnnnnnnnnnB`,
+  net: `
+wwwwwwwwwwww
+w.w.w.w.w.w.
+.w.w.w.w.w.w
+w.w.w.w.w.w.
+.w.w.VVw.w..
+..wVVVVVVw..
+..w.kVVVwV..
+...wVVVVw...
+...w.w.w.w..
+....w.w.w...
+.....www....
+......b.....`,
+  loaves: `
+............
+...oooo.....
+..ouuuuoooo.
+..uoououuuuo
+..tuuutuuoou
+...tttttuuut
+.oooo...ttt.
+ouuuuoVV..V.
+uoouuVVVVVV.
+tuuutkVVVVV.
+.ttt..VV..V.
+............`,
+  basket: `
+............
+...oo.oo....
+..ouuouuoo..
+.ouuouuouuo.
+mmmmmmmmmmmm
+bmbmbmbmbmbm
+.bmbmbmbmbm.
+.mbmbmbmbmb.
+.bmbmbmbmbm.
+..mbmbmbmb..
+..bmbmbmbm..
+...bbbbbb...`,
+  cushion: `
+............
+............
+y..........y
+.rrrrrrrrrr.
+.rrryrrryrr.
+.rrrrrrrrrR.
+.rryrrryrrR.
+.rrrrrrrrRR.
+.RRRRRRRRRR.
+y..........y
+............
+............`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -2052,7 +2146,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote' | 'elijah' | 'jonah' | 'daniel' | 'danielOld' | 'nehemiah' | 'shepherd' | 'maria' | 'josef'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote' | 'elijah' | 'jonah' | 'daniel' | 'danielOld' | 'nehemiah' | 'shepherd' | 'maria' | 'josef' | 'andreas' | 'jesus'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised' | 'ravenA' | 'ravenB'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -2109,6 +2203,8 @@ export function loadSprites() {
     shepherd: { b: '.', w: 's', r: 'c', R: 'C', y: 'r', c: 'r', C: 'R' },
     maria: { b: '.', w: 'B', r: 'B', R: 'x', y: 'w', c: 'w', C: 'd' },
     josef: { b: '.', w: 'h', r: 'b', R: 'H', y: 'c', c: 'c', C: 'C' },
+    andreas: { b: '.', w: 'h', r: 'r', R: 'R', y: 'c', c: 'h', C: 'H' },
+    jesus: { b: '.', w: 'h', r: 'w', R: 'd', y: 'n', c: 'h', C: 'H' },
     builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
     mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },

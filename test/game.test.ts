@@ -17,10 +17,11 @@ import { jonah } from '../src/chapters/jonah.ts'
 import { daniel } from '../src/chapters/daniel.ts'
 import { nehemiah } from '../src/chapters/nehemiah.ts'
 import { nativity } from '../src/chapters/nativity.ts'
+import { ministry } from '../src/chapters/ministry.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -31,6 +32,7 @@ const copy = (s: State): State => ({
   sparks: s.sparks.map(k => ({ ...k })),
   found: [...s.found],
   laid: [...s.laid],
+  fed: [...s.fed],
   trail: [],
 })
 
@@ -84,6 +86,7 @@ function createPlayer() {
   return (s: State): Input => {
     if (s.mode === 'sling') return { jump: Math.abs(aimY(s) - SLING_TARGET) < 4 }
     if (s.mode === 'still') return WAIT
+    if (s.mode === 'serve') return { jump: s.chapter.serve!.guests.some((at, i) => !s.fed[i] && Math.abs(at - s.dist) < 10) }
     if (s.mode === 'sneak') return { jump: watch(s).state === 'awake' || watch(s).left < 3 }
     if (s.mode !== 'run') return { jump: s.frame % 2 === 0 }
     if (s.trick >= 0 && !plan.length) plan = solve(s, 1, 0) ?? assert.fail(`Stelle ${s.trick} ist nicht zu schaffen`)
@@ -167,7 +170,8 @@ test('vor Jericho wird es von Tag zu Tag dichter', () => {
     }
     return sum / 50
   }
-  const gaps = jericho.rounds!.map(at => spread(at + 10))
+  // Der siebte Tag beginnt mit einer Frage, danach ist erst einmal Ruhe.
+  const gaps = jericho.rounds!.map(at => spread(at + (jericho.sections.some(({ end }) => end === at) ? 400 : 10)))
   assert.ok(gaps.every((gap, i) => !i || gap < gaps[i - 1]), gaps.join())
 })
 
@@ -312,6 +316,30 @@ test('an jeder Gabelung ist nur der Weg mit dem Licht frei', () => {
     while (s.dist < at + 700) step(s, { jump: upper && s.dist > at - 90 && s.dist < at })
     assert.equal(s.stumbles, upper === up ? 0 : 1, `Gabelung ${at}, ${upper ? 'oben' : 'unten'}`)
   }
+})
+
+test('Brot bekommt, vor wem man im richtigen Moment tippt', () => {
+  const serve = (input: (s: State) => boolean) => {
+    const s = Object.assign(newGame({ ...ministry, tricks: [], obstacles: undefined }), { mode: 'run', dist: ministry.serve!.from - 1 })
+    step(s, WAIT)
+    assert.equal(s.mode, 'serve')
+    while (s.mode === 'serve') step(s, { jump: input(s) })
+    return s
+  }
+  const good = serve(s => ministry.serve!.guests.some((at, i) => !s.fed[i] && Math.abs(at - s.dist) < 10))
+  assert.deepEqual([good.stumbles, good.fed.every(f => f === 1)], [0, true])
+  const idle = serve(() => false)
+  assert.deepEqual([idle.stumbles, idle.fed.every(f => f === 2)], [3, true])
+  // Wildes Tippen trifft nicht jeden.
+  assert.ok(serve(s => s.frame % 2 === 0).fed.includes(2))
+})
+
+test('nach einer Frage ist der Weg erst einmal frei', () => {
+  const s = Object.assign(newGame(ministry), { mode: 'run', dist: 16999, speed: 8 })
+  while (s.mode === 'run') step(s, WAIT)
+  while (s.mode === 'quiz') answer(s, s.modeFrame++ < 30 ? 0 : 1)
+  while (s.dist < 17300) step(s, WAIT)
+  assert.deepEqual(s.obstacles, [])
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

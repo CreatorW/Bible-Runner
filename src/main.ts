@@ -4,6 +4,7 @@ import { abraham } from './chapters/abraham.ts'
 import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { ministry } from './chapters/ministry.ts'
 import { nativity } from './chapters/nativity.ts'
 import { nehemiah } from './chapters/nehemiah.ts'
 import { daniel } from './chapters/daniel.ts'
@@ -23,7 +24,7 @@ import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -190,6 +191,10 @@ function telling(s: State): [text: string, source: string] {
     case 'sneak': {
       const { hint, warn, caught } = s.chapter.sneak!
       const line = s.noteFrames > 0 ? caught : watch(s).state === 'sleep' ? hint : warn
+      return [line.text, line.source]
+    }
+    case 'serve': {
+      const line = s.noteFrames > 0 ? s.chapter.serve!.missed : s.chapter.serve!.hint
       return [line.text, line.source]
     }
     case 'parting': return [s.note!.text, s.note!.source]
