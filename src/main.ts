@@ -4,6 +4,7 @@ import { abraham } from './chapters/abraham.ts'
 import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { elijah } from './chapters/elijah.ts'
 import { solomon } from './chapters/solomon.ts'
 import { david } from './chapters/david.ts'
 import { ruth } from './chapters/ruth.ts'
@@ -13,12 +14,12 @@ import { joseph } from './chapters/joseph.ts'
 import { jacob } from './chapters/jacob.ts'
 import { fall } from './chapters/fall.ts'
 import { noah } from './chapters/noah.ts'
-import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, type State } from './game.ts'
+import { ACTION_TAPS, MAX_SCORE, W, answer, newGame, score, step, stillStage, type State } from './game.ts'
 import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -175,6 +176,11 @@ function telling(s: State): [text: string, source: string] {
     case 'quiz': return [s.wrong ? questions[s.question].no : questions[s.question].text, '']
     case 'sling': {
       const line = !s.thrown ? s.chapter.sling!.hint : s.thrown < 18 ? { text: 'Der Stein fliegt!', source: '' } : s.hit ? s.chapter.sling!.hit : s.chapter.sling!.miss
+      return [line.text, line.source]
+    }
+    case 'still': {
+      const { stages, hush } = s.chapter.still!
+      const line = s.noteFrames > 0 ? hush : stages[stillStage(s)]
       return [line.text, line.source]
     }
     case 'parting': return [s.note!.text, s.note!.source]

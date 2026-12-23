@@ -31,20 +31,20 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear' | 'raven'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34], raven: [46, 28],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'caught' | 'retry' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'still' | 'caught' | 'retry' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
@@ -181,6 +181,8 @@ export function step(s: State, input: Input) {
       return
     case 'sling':
       return throwStone(s, pressed)
+    case 'still':
+      return keepStill(s, pressed)
     case 'caught':
       if (s.modeFrame > 150 || (pressed && s.modeFrame > 40)) restart(s)
       return
@@ -232,6 +234,31 @@ function throwStone(s: State, pressed: boolean) {
     s.thrown = 0
     s.modeFrame = 0
   }
+}
+
+/** So lange dauert ein Abschnitt der Stille. */
+export const STILL_FRAMES = 190
+export const stillStage = (s: State) => Math.floor(s.modeFrame / STILL_FRAMES)
+
+function keepStill(s: State, pressed: boolean) {
+  const { stages, done } = s.chapter.still!
+  if (s.noteFrames > 0) s.noteFrames--
+  // Der letzte Sprung zählt nicht, und nach drei Fehlern geht es weiter, damit niemand stecken bleibt.
+  else if (pressed && s.modeFrame > 40 && s.misses < 3) {
+    s.misses++
+    s.stumbles++
+    s.note = s.chapter.still!.hush
+    s.noteFrames = 80
+    s.modeFrame = stillStage(s) * STILL_FRAMES
+    s.events.push('wrong')
+  }
+  const stage = stillStage(s)
+  if (stage === stages.length) {
+    s.note = done
+    s.noteFrames = NOTE_FRAMES
+    s.events.push('right')
+    setMode(s, 'run')
+  } else if (stage > 0 && stage < stages.length - 1 && s.modeFrame % STILL_FRAMES === 0) s.events.push('part')
 }
 
 export function answer(s: State, choice: number) {
@@ -346,7 +373,7 @@ function moveWorld(s: State) {
   s.steps = s.steps.filter(p => p.x + p.w > 0)
   const trick = s.chapter.tricks.findIndex(({ at }) => passed(at))
   if (trick >= 0) {
-    s.checkpoint = { dist: s.dist, speed: s.speed, chased: s.chased, trick }
+    s.checkpoint = { dist: s.dist, speed: s.speed, chased: s.chased && s.dist < chase!.until, trick }
     startTrick(s, trick)
     s.events.push('checkpoint')
   } else if (s.trick >= 0 && s.dist > s.trickEnd) {
@@ -355,6 +382,7 @@ function moveWorld(s: State) {
   }
   spawn(s)
   collect(s)
+  if (s.chapter.still && passed(s.chapter.still.at)) return stop(s, s.chapter.still.at, 'still')
   if (s.chapter.sling && passed(s.chapter.sling.at)) return stop(s, s.chapter.sling.at, 'sling')
   if (s.chapter.loop && passed(s.chapter.loop.to)) goRound(s)
 
@@ -365,6 +393,8 @@ function moveWorld(s: State) {
       s.events.push('chase')
     }
     if (passed(chase.until)) s.events.push('stuck')
+    // Bis dahin ist der Verfolger aus dem Bild.
+    if (passed(chase.until + 1800)) s.chased = false
     s.lead = Math.min(100, s.lead + (s.dist > chase.until ? 0.3 : 0.05))
   }
 
@@ -426,7 +456,7 @@ function collect(s: State) {
   })
 }
 
-function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling') {
+function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling' | 'still') {
   s.dist = dist
   s.noteFrames = 0
   s.chased = false
@@ -456,16 +486,17 @@ function spawn(s: State) {
     const from = !p.over ? p.at - 400 : all[i + 1]?.over ? Infinity : p.at + p.w - 50
     return arrival > from && arrival < p.at + p.w + 500
   })) return
-  if (s.chapter.sling && arrival > s.chapter.sling.at - 400 && arrival < s.chapter.sling.at + 500) return
+  const halt = (s.chapter.sling ?? s.chapter.still)?.at
+  if (halt && arrival > halt - 400 && arrival < halt + 500) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 
   if (tricks.some(t => arrival > t.at - 300 && s.dist < t.at)) return
 
   // Hängendes und Fliegendes kommt erst nach der Eingewöhnung.
-  const kinds = obstacles[section].filter(k => (k !== 'bird' && !HANGING.includes(k)) || s.dist > 2500)
+  const kinds = obstacles[section].filter(k => (k !== 'bird' && k !== 'raven' && !HANGING.includes(k)) || s.dist > 2500)
   const kind = kinds[Math.floor(random(s) * kinds.length)]
   const [w, h] = SIZE[kind]
-  const flying = kind === 'bird' || kind === 'fish'
+  const flying = kind === 'bird' || kind === 'raven' || kind === 'fish'
   // Hohe Flieger ziehen über den Kopf hinweg, über tiefe muss man springen.
   const y = HANGING.includes(kind) ? 0 : !flying ? GROUND - h : random(s) < 0.5 ? 82 - h : 130 - h
   const minGap = w * s.speed + 120 * 0.6

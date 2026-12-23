@@ -49,6 +49,8 @@ export type Chapter = {
   rounds?: number[]
   /** Hier bleibt man stehen und wirft im richtigen Moment. */
   sling?: { at: number; hint: Line; miss: Line; hit: Line }
+  /** Hier darf man nicht tippen, bis alle `stages` vorbei sind. Wer tippt, beginnt die laufende von vorn. */
+  still?: { at: number; stages: Line[]; hush: Line; done: Line }
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */
   chase?: { from: number[]; until: number; caught: string }
   /** Mitte jeder Funkenreihe. Ersetzt die Punkte fürs Nicht-Stolpern. */

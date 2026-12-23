@@ -1529,6 +1529,45 @@ t.tttttTT...
 tt.tttTT....
 ....TTTT....
 ...TTTTTT...`,
+  raven: `
+............
+....kkk.....
+...kkwkk....
+.yykkkkk....
+yy.kkkkkk...
+uuokxkkkkk..
+ouo.kxxkkkk.
+.o..kkxxkkkk
+.....kkkkkkk
+......kk.kkk
+......D.D..k
+.....DD.DD..`,
+  flourPot: `
+....wwww....
+...wwwwww...
+..wwwwwwww..
+.TTTTTTTTTT.
+..utttttTT..
+.uttttttttT.
+.utwttwttTT.
+.uttwttwtTT.
+.uttttttttT.
+.utttttttTT.
+..tttttTTT..
+...TTTTTT...`,
+  smallCloud: `
+............
+.....ww.....
+...wwwwww...
+..wwwwwwww..
+.wwwwwwwwww.
+wwwwwwwwwwww
+wwvwwwvwwwvw
+.vvvvvvvvvv.
+............
+..B...B..B..
+.B...B..B...
+............`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -1733,8 +1772,8 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote'
-export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote' | 'elijah'
+export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised' | 'ravenA' | 'ravenB'
 
 function paint(art: string, swap: Record<string, string> = {}) {
   const rows = art.trim().split('\n')
@@ -1782,6 +1821,7 @@ export function loadSprites() {
     david: { b: '.', w: 's', r: 'o', R: 't', y: 'b', c: 'h', C: 'H' },
     davidKing: { b: '.', w: 'h', r: 'l', R: 'L', y: 'y', c: 'y', C: 'm' },
     bote: { b: '.', w: 'h', r: 'V', R: 'n', y: 'y', c: 'r', C: 'R' },
+    elijah: { b: '.', w: 'd', r: 'b', R: 'H', y: 'k', c: 'c', C: 'C' },
     builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
     mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },
@@ -1791,6 +1831,7 @@ export function loadSprites() {
       sprites[`${who}${leg}`] = paint(ART[`hero${leg}`], swap)
     }
   }
+  for (const wing of ['A', 'B'] as const) sprites[`raven${wing}`] = paint(ART[`bird${wing}`], { w: 'k', k: 'x', s: 'D' })
   sprites.heroRaised = paint(ART.heroStand, { b: '.' })
   return sprites
 }

@@ -12,10 +12,11 @@ import { jericho } from '../src/chapters/jericho.ts'
 import { ruth } from '../src/chapters/ruth.ts'
 import { david } from '../src/chapters/david.ts'
 import { solomon } from '../src/chapters/solomon.ts'
+import { elijah } from '../src/chapters/elijah.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { HERO_H, SLING_TARGET, aimY, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -77,6 +78,7 @@ function createPlayer() {
   let plan: boolean[] = []
   return (s: State): Input => {
     if (s.mode === 'sling') return { jump: Math.abs(aimY(s) - SLING_TARGET) < 4 }
+    if (s.mode === 'still') return WAIT
     if (s.mode !== 'run') return { jump: s.frame % 2 === 0 }
     if (s.trick >= 0 && !plan.length) plan = solve(s, 1, 0) ?? assert.fail(`Stelle ${s.trick} ist nicht zu schaffen`)
     const climb = !plan.length && !s.jumping && s.trick < 0 && climbs(s.chapter).find(z => s.dist > z.from && s.dist < z.to - 300)
@@ -218,6 +220,37 @@ test('Salomos Weg teilt sich, und beide Wege führen zum Mantel', () => {
     // Ein Sprung von unten reicht nicht auf die hohe Straße.
     assert.equal(lowest, y)
   }
+})
+
+test('Elia hört Gott nur, wer stillhält', () => {
+  const still = () => {
+    const s = Object.assign(newGame({ ...elijah, tricks: [], obstacles: undefined }), { mode: 'run', dist: elijah.still!.at - 1 })
+    step(s, WAIT)
+    assert.equal(s.mode, 'still')
+    return s
+  }
+  const quiet = still()
+  while (quiet.mode === 'still') step(quiet, WAIT)
+  assert.deepEqual([quiet.mode, quiet.stumbles], ['run', 0])
+
+  // Ein Tippen wirft an den Anfang des laufenden Abschnitts zurück.
+  const once = still()
+  while (stillStage(once) < 2 || once.modeFrame % 100 !== 0) step(once, WAIT)
+  step(once, { jump: true })
+  assert.deepEqual([stillStage(once), once.modeFrame % STILL_FRAMES, once.stumbles], [2, 0, 1])
+
+  // Wer immer weiter tippt, kommt trotzdem irgendwann durch.
+  const restless = still()
+  for (let i = 0; i < 3000 && restless.mode === 'still'; i++) step(restless, { jump: i % 20 === 0 })
+  assert.deepEqual([restless.mode, restless.stumbles], ['run', 3])
+})
+
+test('Ahabs Wagen verschwindet nach dem Wettlauf', () => {
+  const s = Object.assign(newGame({ ...elijah, tricks: [], obstacles: undefined }), { mode: 'run', dist: elijah.chase!.from[0] - 1 })
+  step(s, WAIT)
+  assert.equal(s.chased, true)
+  while (s.dist < elijah.chase!.until + 1810) step(s, WAIT)
+  assert.deepEqual([s.chased, s.lead], [false, 100])
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {
