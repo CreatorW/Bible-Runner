@@ -9,7 +9,7 @@ const WIDTH = 760
 const WALL_SPEED = 0.55
 const LAP = 600
 
-export function jerichoScene({ g, calm, view, box, bands, stars, clouds, hills, tree, ground, sprite }: Painter): Scene {
+export function jerichoScene({ g, calm, view, box, bands, stars, clouds, hills, tree, ground, sprite, carryArk }: Painter): Scene {
   /** Zwischen zwei Tagen wird es kurz dunkel. */
   const night = (s: State) => s.mode === 'end' ? 0 : Math.max(0, ...DAYS.slice(1).map(at => 1 - Math.abs(s.dist - at + 120) / 330)) * 0.85
   const shade = (s: State, color: RGB) => mix(color, [44, 44, 84], night(s) * 0.7)
@@ -58,15 +58,7 @@ export function jerichoScene({ g, calm, view, box, bands, stars, clouds, hills, 
       }
     }
     // Priester mit der Bundeslade stehen mitten im Fluss.
-    if (dry === 1) ark(SHORE + WIDTH / 2 - s.dist, HORIZON - 44, HORIZON - 44, 'B')
-  }
-
-  /** Zwei Priester tragen die Lade an Stangen. */
-  function ark(x: number, back: number, front: number, leg: 'A' | 'B') {
-    sprite(`priest${leg}`, x - 44, back)
-    sprite(`priest${leg === 'A' ? 'B' : 'A'}`, x + 24, front)
-    box('#b0713f', x - 22, (back + front) / 2 + 26, 60, 4)
-    sprite('covenantArk', x - 4, (back + front) / 2 + 10)
+    if (dry === 1) carryArk(SHORE + WIDTH / 2 - s.dist, HORIZON - 44, HORIZON - 44, 'B')
   }
 
   /** Die Stadtmauer: Jede Runde kommt man an Tor und Rahabs Fenster vorbei. */
@@ -112,7 +104,7 @@ export function jerichoScene({ g, calm, view, box, bands, stars, clouds, hills, 
     if (s.dist < JORDAN + WIDTH) {
       sprite(`woman${frame}`, s.x - 78, follower(s, 78))
       sprite(`man${frame}`, s.x - 40, follower(s, 40))
-    } else ark(s.x - 74, follower(s, 118), follower(s, 50), frame)
+    } else carryArk(s.x - 74, follower(s, 118), follower(s, 50), frame)
     if (s.hurt && Math.floor(s.hurt / 5) % 2) return
     sprite(`joshua${frame}`, s.x, s.y)
   }

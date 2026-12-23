@@ -10,10 +10,11 @@ import { joseph } from '../src/chapters/joseph.ts'
 import { sinai } from '../src/chapters/sinai.ts'
 import { jericho } from '../src/chapters/jericho.ts'
 import { ruth } from '../src/chapters/ruth.ts'
+import { david } from '../src/chapters/david.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { SLING_TARGET, aimY, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -74,6 +75,7 @@ function climbs(chapter: State['chapter']) {
 function createPlayer() {
   let plan: boolean[] = []
   return (s: State): Input => {
+    if (s.mode === 'sling') return { jump: Math.abs(aimY(s) - SLING_TARGET) < 4 }
     if (s.mode !== 'run') return { jump: s.frame % 2 === 0 }
     if (s.trick >= 0 && !plan.length) plan = solve(s, 1, 0) ?? assert.fail(`Stelle ${s.trick} ist nicht zu schaffen`)
     const climb = !plan.length && !s.jumping && s.trick < 0 && climbs(s.chapter).find(z => s.dist > z.from && s.dist < z.to - 300)
@@ -181,6 +183,23 @@ test('auf Ruts Feld geht es im Kreis, bis genug Ähren gesammelt sind', () => {
   while (idle.mode === 'run') step(idle, WAIT)
   assert.equal(idle.mode, 'quiz')
   assert.equal(idle.laps, laps)
+})
+
+test('David trifft Goliat nur im richtigen Moment', () => {
+  const s = Object.assign(newGame({ ...david, tricks: [], obstacles: undefined }), { mode: 'run', dist: david.sling!.at - 1 })
+  step(s, WAIT)
+  assert.equal(s.mode, 'sling')
+  // Ohne Tippen geschieht nichts.
+  for (let i = 0; i < 500; i++) step(s, WAIT)
+  assert.equal(s.mode, 'sling')
+  while (Math.abs(aimY(s) - SLING_TARGET) < 40) step(s, WAIT)
+  step(s, { jump: true })
+  while (s.thrown) step(s, WAIT)
+  assert.deepEqual([s.mode, s.misses, s.stumbles], ['sling', 1, 1])
+  while (s.modeFrame < 40 || Math.abs(aimY(s) - SLING_TARGET) > 4) step(s, WAIT)
+  step(s, { jump: true })
+  while (s.mode === 'sling') step(s, WAIT)
+  assert.deepEqual([s.mode, s.hit, s.stumbles], ['run', true, 1])
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

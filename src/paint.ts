@@ -138,8 +138,17 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
     })
   }
 
+  const sprite = (name: Name, x: number, y: number) => g.drawImage(sprites[name], Math.round(x), Math.round(y))
+
+  /** Zwei Priester tragen die Bundeslade an Stangen. */
+  function carryArk(x: number, back: number, front: number, leg: 'A' | 'B') {
+    sprite(`priest${leg}`, x - 44, back)
+    sprite(`priest${leg === 'A' ? 'B' : 'A'}`, x + 24, front)
+    box('#b0713f', x - 22, (back + front) / 2 + 26, 60, 4)
+    sprite('covenantArk', x - 4, (back + front) / 2 + 10)
+  }
+
   return {
-    ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
-    sprite: (name: Name, x: number, y: number) => g.drawImage(sprites[name], Math.round(x), Math.round(y)),
+    carryArk, sprite, ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
   }
 }

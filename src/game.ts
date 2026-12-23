@@ -31,20 +31,20 @@ const NOTE_FRAMES = 200
 export const ACTION_TAPS = 3
 export const MAX_SCORE = 1000
 
-export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf'
+export type Kind = 'jar' | 'jars' | 'bricks' | 'pillar' | 'bush' | 'rock' | 'boulder' | 'coral' | 'tallCoral' | 'bird' | 'fish' | 'vine' | 'thornVine' | 'thistle' | 'thorns' | 'banner' | 'roller' | 'planks' | 'bucket' | 'stump' | 'log' | 'fountain' | 'ladder' | 'cart' | 'tumbleweed' | 'sack' | 'scorpion' | 'rockfall' | 'sheaf' | 'lionRun' | 'bear'
 const SIZE: Record<Kind, [w: number, h: number]> = {
   jar: [18, 34], jars: [36, 34], bricks: [32, 28], pillar: [26, 50],
   bush: [30, 34], rock: [36, 26], boulder: [32, 48],
   coral: [28, 34], tallCoral: [26, 50],
   bird: [46, 28], fish: [46, 24],
   vine: [30, 80], thornVine: [30, 80], banner: [30, 80], thistle: [28, 34], thorns: [30, 48], roller: [32, 32],
-  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40],
+  planks: [32, 26], bucket: [20, 28], stump: [28, 34], log: [32, 32], fountain: [24, 48], ladder: [30, 80], cart: [40, 30], tumbleweed: [32, 32], sack: [28, 32], scorpion: [32, 22], rockfall: [32, 32], sheaf: [28, 40], lionRun: [44, 32], bear: [44, 34],
 }
 /** Hängt von oben herab: Man läuft darunter durch und darf nur nicht springen. */
 export const HANGING: Kind[] = ['vine', 'thornVine', 'banner', 'ladder']
 
 export type Obstacle = { kind: Kind; x: number; y: number; w: number; h: number; gap: number; roll?: number; hop?: number }
-export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'caught' | 'retry' | 'end'
+export type Mode = 'title' | 'run' | 'quiz' | 'parting' | 'sling' | 'caught' | 'retry' | 'end'
 export type Event = 'jump' | 'stumble' | 'caught' | 'checkpoint' | 'chase' | 'part' | 'stuck' | 'end' | 'paint' | 'find' | 'right' | 'wrong' | 'treasure' | 'spark'
 export type Platform = { x: number; w: number; y: number }
 export type Input = { jump: boolean }
@@ -59,6 +59,11 @@ export type State = {
   taps: number
   found: boolean[]
   sparks: Spark[]
+  /** Schleuder: Bilder seit dem Wurf, Höhe beim Loslassen, Treffer und Fehlwürfe. */
+  thrown: number
+  aim: number
+  hit: boolean
+  misses: number
   /** Runden auf dem Rundweg und was in den früheren gesammelt wurde. */
   laps: number
   gathered: number
@@ -109,7 +114,7 @@ export type State = {
 export function newGame(chapter: Chapter, seed = 1): State {
   return {
     chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
-    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0,
+    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
@@ -174,6 +179,8 @@ export function step(s: State, input: Input) {
         setMode(s, 'run')
       }
       return
+    case 'sling':
+      return throwStone(s, pressed)
     case 'caught':
       if (s.modeFrame > 150 || (pressed && s.modeFrame > 40)) restart(s)
       return
@@ -195,6 +202,36 @@ export function step(s: State, input: Input) {
   else if (s.jumpBuffer > 0) s.jumpBuffer--
   moveHero(s, input)
   moveWorld(s)
+}
+
+/** Höhe von Goliats Stirn. */
+export const SLING_TARGET = 60
+/** Der Zielring wandert auf und ab, nach dem Wurf bleibt er stehen. */
+export const aimY = (s: State) => s.thrown ? s.aim : 84 - Math.sin(s.modeFrame * 0.04) * 56
+
+function throwStone(s: State, pressed: boolean) {
+  if (!s.thrown) {
+    // Der letzte Sprung soll kein Wurf werden.
+    if (!pressed || s.modeFrame < 30) return
+    s.aim = aimY(s)
+    s.thrown = 1
+    // Mit jedem Fehlwurf wird das Ziel etwas größer.
+    s.hit = Math.abs(s.aim - SLING_TARGET) <= 12 + s.misses * 4
+    s.events.push('jump')
+    return
+  }
+  s.thrown++
+  if (s.thrown === 18) s.events.push(s.hit ? 'right' : 'wrong')
+  if (s.hit && s.thrown > 120) {
+    s.note = s.chapter.sling!.hit
+    s.noteFrames = NOTE_FRAMES
+    setMode(s, 'run')
+  } else if (!s.hit && s.thrown > 70) {
+    s.misses++
+    s.stumbles++
+    s.thrown = 0
+    s.modeFrame = 0
+  }
 }
 
 export function answer(s: State, choice: number) {
@@ -318,6 +355,7 @@ function moveWorld(s: State) {
   }
   spawn(s)
   collect(s)
+  if (s.chapter.sling && passed(s.chapter.sling.at)) return stop(s, s.chapter.sling.at, 'sling')
   if (s.chapter.loop && passed(s.chapter.loop.to)) goRound(s)
 
   if (chase) {
@@ -385,7 +423,7 @@ function collect(s: State) {
   })
 }
 
-function stop(s: State, dist: number, mode: 'quiz' | 'end') {
+function stop(s: State, dist: number, mode: 'quiz' | 'end' | 'sling') {
   s.dist = dist
   s.noteFrames = 0
   s.chased = false
@@ -411,6 +449,7 @@ function spawn(s: State) {
   // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
   if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
   if (s.chapter.platforms?.some(p => arrival > p.at - 400 && arrival < p.at + p.w + 500)) return
+  if (s.chapter.sling && arrival > s.chapter.sling.at - 400 && arrival < s.chapter.sling.at + 500) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 
   if (tricks.some(t => arrival > t.at - 300 && s.dist < t.at)) return

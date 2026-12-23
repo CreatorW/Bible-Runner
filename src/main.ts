@@ -4,6 +4,7 @@ import { abraham } from './chapters/abraham.ts'
 import { babel } from './chapters/babel.ts'
 import { creation } from './chapters/creation.ts'
 import { exodus } from './chapters/exodus.ts'
+import { david } from './chapters/david.ts'
 import { ruth } from './chapters/ruth.ts'
 import { jericho } from './chapters/jericho.ts'
 import { sinai } from './chapters/sinai.ts'
@@ -16,7 +17,7 @@ import { createRenderer } from './render.ts'
 import { load, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david]
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const heading = $('heading')
@@ -171,6 +172,10 @@ function telling(s: State): [text: string, source: string] {
       return [who ? `${who}: „${text}“` : text, join(source, hint)]
     }
     case 'quiz': return [s.wrong ? questions[s.question].no : questions[s.question].text, '']
+    case 'sling': {
+      const line = !s.thrown ? s.chapter.sling!.hint : s.thrown < 18 ? { text: 'Der Stein fliegt!', source: '' } : s.hit ? s.chapter.sling!.hit : s.chapter.sling!.miss
+      return [line.text, line.source]
+    }
     case 'parting': return [s.note!.text, s.note!.source]
     case 'caught': return [chase!.caught, '']
     case 'retry': return [`Fast! Gleich noch einmal. ${tricks[s.trick].hint}`, '']
