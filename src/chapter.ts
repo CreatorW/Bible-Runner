@@ -45,6 +45,8 @@ export type Chapter = {
   platforms?: { at: number; w: number; y: number }[]
   /** Hindernisse je Abschnitt. */
   obstacles?: Kind[][]
+  /** Hier beginnt jede Runde. Von Runde zu Runde stehen die Hindernisse dichter. */
+  rounds?: number[]
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */
   chase?: { from: number[]; until: number; caught: string }
   /** Mitte jeder Funkenreihe. Ersetzt die Punkte fürs Nicht-Stolpern. */

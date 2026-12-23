@@ -400,7 +400,8 @@ function spawn(s: State) {
   // Hohe Flieger ziehen über den Kopf hinweg, über tiefe muss man springen.
   const y = HANGING.includes(kind) ? 0 : !flying ? GROUND - h : random(s) < 0.5 ? 82 - h : 130 - h
   const minGap = w * s.speed + 120 * 0.6
-  s.obstacles.push({ kind, x: W, y, w, h, gap: Math.max(210, minGap) * (1 + random(s) * 0.5) })
+  const roundsLeft = s.chapter.rounds?.filter(at => at > s.dist).length ?? 0
+  s.obstacles.push({ kind, x: W, y, w, h, gap: Math.max(210, minGap) * (1 + random(s) * 0.5) * (1 + roundsLeft * 0.25) })
 }
 
 /** Vorderkante der Figur. */

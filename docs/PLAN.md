@@ -1,6 +1,6 @@
 # Bible Runner: Plan und Storyboard
 
-Status: Startbildschirm, Kapitel 1 bis 9 (Schöpfung bis Sinai) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
+Status: Startbildschirm, Kapitel 1 bis 10 (Schöpfung bis Jericho) sind spielbar. Schrift: Jersey 10 (SIL Open Font License, `src/font/LICENSE`). Start mit `npm install` und `npm run dev`, Test mit `npm test`.
 
 ## 1. Idee
 
@@ -62,7 +62,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 |---|---|---|---|---|---|---|
 | 8 | Auszug | 2Mo 12–15 | Mose | Verfolgung: Streitwagen holen auf, Wasserwände links und rechts | Nacht, Feuersäule, Meer | Das Passalamm rettet |
 | 9 | Sinai und Wüste | 2Mo 16–24; 32 | Eine Israelitin | Manna: Ist der Korb voll, springt man darüber. Wer zu viel nimmt, wird langsam (16,16–20) | Sand, Berg im Rauch | **Bund am Sinai** (24,3–8) |
-| 10 | Jericho | Jos 2–6 | Josua | Sieben Runden, jede dichter | Lehmgelb, Mauern | Das Land wird gegeben |
+| 10 | Jericho | Jos 2–6 | Josua | Sieben Tage um die Stadt, jeder dichter | Lehmgelb, Mauern | Das Land wird gegeben |
 
 ### Akt IV: Königreich
 

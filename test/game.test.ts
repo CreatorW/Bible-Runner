@@ -8,10 +8,11 @@ import { fall } from '../src/chapters/fall.ts'
 import { jacob } from '../src/chapters/jacob.ts'
 import { joseph } from '../src/chapters/joseph.ts'
 import { sinai } from '../src/chapters/sinai.ts'
+import { jericho } from '../src/chapters/jericho.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -138,6 +139,22 @@ test('wer an einer kniffligen Stelle scheitert, beginnt genau dort neu', () => {
   assert.equal(s.dist, dist)
   assert.equal(s.trick, 0)
   assert.ok(s.obstacles.length > 0)
+})
+
+test('vor Jericho wird es von Tag zu Tag dichter', () => {
+  /** Mittlerer Abstand nach einem Hindernis, das an dieser Stelle erscheint. */
+  const spread = (dist: number) => {
+    let sum = 0
+    for (let seed = 1; seed <= 50; seed++) {
+      const s = newGame({ ...jericho, tricks: [], finds: [] }, seed)
+      Object.assign(s, { mode: 'run', dist })
+      step(s, WAIT)
+      sum += s.obstacles[0].gap
+    }
+    return sum / 50
+  }
+  const gaps = jericho.rounds!.map(at => spread(at + 10))
+  assert.ok(gaps.every((gap, i) => !i || gap < gaps[i - 1]), gaps.join())
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {
