@@ -148,7 +148,28 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
     sprite('covenantArk', x - 4, (back + front) / 2 + 10)
   }
 
+  /** Jerusalem mit Häusern und Mauer ab `start`. `dusk` färbt es abendlich. */
+  function city(scroll: number, start: number, dusk: number) {
+    for (const row of [1, 0]) for (let i = Math.floor((scroll - 100) / 76); i * 76 < scroll + W; i++) {
+      const at = i * 76 + row * 38
+      if (at < start) continue
+      const x = at - scroll
+      const h = 26 + row * 34 + Math.floor(hash(i + row * 30) * 4) * 6
+      const top = HORIZON - 18 - h
+      const wall = (color: RGB) => mix(color, [226, 150, 110], dusk)
+      box(wall(row ? [206, 180, 146] : [226, 198, 158]), x, top, 70, h + 20)
+      box(wall([184, 154, 122]), x + 56, top, 14, h + 20)
+      box(wall([244, 222, 182]), x - 2, top - 4, 74, 6)
+      box(wall([104, 74, 72]), x + 14, top + 12, 10, 12)
+      if (row) continue
+      // Stadtmauer davor
+      box(wall([214, 178, 128]), x, HORIZON - 26, 76, 28)
+      for (let dx = 0; dx < 76; dx += 19) box(wall([232, 200, 150]), x + dx, HORIZON - 34, 11, 10)
+      for (let dx = 8; dx < 76; dx += 24) box(wall([186, 148, 104]), x + dx, HORIZON - 14 + (dx % 5) * 2, 14, 2)
+    }
+  }
+
   return {
-    carryArk, sprite, ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
+    city, carryArk, sprite, ark, rainbow, g, calm, view, box, bands, stars, moon, ground, clouds, hills, tree,
   }
 }

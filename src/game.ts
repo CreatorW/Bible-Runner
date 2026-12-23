@@ -401,6 +401,9 @@ function ask(s: State, question: number, dist: number) {
   s.events.push('checkpoint')
 }
 
+/** Bei zwei Wegen liegt ein Fundstück auf beiden. */
+export const findHeights = ({ y = FIND_Y, alsoY }: Chapter['finds'][number]) => alsoY === undefined ? [y] : [y, alsoY]
+
 function collect(s: State) {
   for (const spark of s.sparks) {
     const x = HERO_X + spark.at - s.dist
@@ -415,7 +418,7 @@ function collect(s: State) {
   }
   s.chapter.finds.forEach((find, i) => {
     const x = HERO_X + find.at - s.dist
-    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || s.y > (find.y ?? FIND_Y) + FIND_SIZE || s.y + HERO_H < (find.y ?? FIND_Y)) return
+    if (s.found[i] || x > s.x + 38 || x + FIND_SIZE < s.x || !findHeights(find).some(y => s.y <= y + FIND_SIZE && s.y + HERO_H >= y)) return
     s.found[i] = true
     s.note = find
     s.noteFrames = NOTE_FRAMES
@@ -448,7 +451,11 @@ function spawn(s: State) {
   if (arrival < s.checkpoint.dist + 800 || arrival > sections[section].end - 420) return
   // Platz zum Landen, Springen und wieder Landen rund um ein Fundstück.
   if (finds.some(f => arrival > f.at - 400 && arrival < f.at + 400)) return
-  if (s.chapter.platforms?.some(p => arrival > p.at - 400 && arrival < p.at + p.w + 500)) return
+  // Unter einer hohen Straße geht es weiter, erst hinter ihrem letzten Stück braucht man Platz zum Landen.
+  if (s.chapter.platforms?.some((p, i, all) => {
+    const from = !p.over ? p.at - 400 : all[i + 1]?.over ? Infinity : p.at + p.w - 50
+    return arrival > from && arrival < p.at + p.w + 500
+  })) return
   if (s.chapter.sling && arrival > s.chapter.sling.at - 400 && arrival < s.chapter.sling.at + 500) return
   if (s.sparks.some(k => arrival > k.at - 400 && arrival < k.at + 400)) return
 

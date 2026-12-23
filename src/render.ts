@@ -1,4 +1,4 @@
-import { FIND_Y, GROUND, H, HANGING, HERO_X, W, platforms, type State } from './game.ts'
+import { findHeights, GROUND, H, HANGING, HERO_X, W, platforms, type State } from './game.ts'
 import { HORIZON, createPainter, type Scene } from './paint.ts'
 import { creationScene } from './scenes/creation.ts'
 import { fallScene } from './scenes/fall.ts'
@@ -6,6 +6,7 @@ import { noahScene } from './scenes/noah.ts'
 import { babelScene } from './scenes/babel.ts'
 import { abrahamScene } from './scenes/abraham.ts'
 import { jacobScene } from './scenes/jacob.ts'
+import { solomonScene } from './scenes/solomon.ts'
 import { davidScene } from './scenes/david.ts'
 import { ruthScene } from './scenes/ruth.ts'
 import { jerichoScene } from './scenes/jericho.ts'
@@ -18,7 +19,7 @@ import type { Name } from './sprites.ts'
 export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, HTMLCanvasElement>, calm: boolean) {
   const painter = createPainter(canvas.getContext('2d')!, sprites, calm)
   const { g, box, sprite, view } = painter
-  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter) }
+  const scenes: Record<number, Scene> = { 1: creationScene(painter), 2: fallScene(painter), 3: noahScene(painter), 4: babelScene(painter), 5: abrahamScene(painter), 6: jacobScene(painter), 7: josephScene(painter), 8: exodusScene(painter), 9: sinaiScene(painter), 10: jerichoScene(painter), 11: ruthScene(painter), 12: davidScene(painter), 13: solomonScene(painter) }
 
   /** Passt die Zeichenfläche an die Bühne an. Liefert die Höhe der Bodenkante in Prozent. */
   function resize(width: number, height: number) {
@@ -67,12 +68,14 @@ export function createRenderer(canvas: HTMLCanvasElement, sprites: Record<Name, 
     s.chapter.finds.forEach((find, i) => {
       const x = HERO_X + find.at - s.dist
       if (s.found[i] || x < -30 || x > W) return
-      const y = (find.y ?? FIND_Y) + (calm ? 0 : Math.round(Math.sin(s.frame * 0.08)) * 2)
-      g.globalAlpha = 0.3
-      box('#ffe08a', x - 6, y - 2, 36, 28)
-      box('#ffe08a', x - 2, y - 6, 32, 36)
-      g.globalAlpha = 1
-      sprite(find.sprite, x, y)
+      for (const height of findHeights(find)) {
+        const y = height + (calm ? 0 : Math.round(Math.sin(s.frame * 0.08)) * 2)
+        g.globalAlpha = 0.3
+        box('#ffe08a', x - 6, y - 2, 36, 28)
+        box('#ffe08a', x - 2, y - 6, 32, 36)
+        g.globalAlpha = 1
+        sprite(find.sprite, x, y)
+      }
     })
   }
 

@@ -11,10 +11,11 @@ import { sinai } from '../src/chapters/sinai.ts'
 import { jericho } from '../src/chapters/jericho.ts'
 import { ruth } from '../src/chapters/ruth.ts'
 import { david } from '../src/chapters/david.ts'
+import { solomon } from '../src/chapters/solomon.ts'
 import { noah } from '../src/chapters/noah.ts'
-import { SLING_TARGET, aimY, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
+import { HERO_H, SLING_TARGET, aimY, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -200,6 +201,23 @@ test('David trifft Goliat nur im richtigen Moment', () => {
   step(s, { jump: true })
   while (s.mode === 'sling') step(s, WAIT)
   assert.deepEqual([s.mode, s.hit, s.stumbles], ['run', true, 1])
+})
+
+test('Salomos Weg teilt sich, und beide Wege führen zum Mantel', () => {
+  const fork = { ...solomon, tricks: [], obstacles: undefined }
+  const road = solomon.platforms!.find(p => p.over)!
+  for (const upper of [true, false]) {
+    const y = upper ? road.y - HERO_H : 140 - HERO_H
+    const s = Object.assign(newGame(fork), { mode: 'run', dist: 19200, y, base: y })
+    let lowest = Infinity
+    while (s.dist < 19600) {
+      step(s, { jump: s.dist > 19260 && s.dist < 19500 })
+      if (!s.jumping) lowest = Math.min(lowest, s.y)
+    }
+    assert.ok(s.found[4], upper ? 'oben' : 'unten')
+    // Ein Sprung von unten reicht nicht auf die hohe Straße.
+    assert.equal(lowest, y)
+  }
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

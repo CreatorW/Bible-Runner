@@ -5,7 +5,7 @@ import { BLUE, DAWN, HORIZON, clamp, hash, mix, type Painter, type RGB, type Sce
 /** So viele Bilder fliegt der Stein. */
 const FLIGHT = 18
 
-export function davidScene({ g, calm, view, box, bands, clouds, hills, tree, ground, sprite, carryArk }: Painter): Scene {
+export function davidScene({ g, calm, view, box, bands, clouds, hills, tree, ground, sprite, carryArk, city }: Painter): Scene {
   const war = (s: State) => clamp((s.dist - VALLEY + 800) / 2000) * (1 - clamp((s.dist - GIANT - 300) / 1200))
   const royal = (s: State) => clamp((s.dist - 22500) / 3000)
 
@@ -91,28 +91,6 @@ export function davidScene({ g, calm, view, box, bands, clouds, hills, tree, gro
     }
   }
 
-  function jerusalem(s: State) {
-    const scroll = s.dist * 0.4
-    const start = (GIANT + 900) * 0.4 + 420
-    for (const row of [1, 0]) for (let i = Math.floor((scroll - 100) / 76); i * 76 < scroll + W; i++) {
-      const at = i * 76 + row * 38
-      if (at < start) continue
-      const x = at - scroll
-      const h = 26 + row * 34 + Math.floor(hash(i + row * 30) * 4) * 6
-      const top = HORIZON - 18 - h
-      const wall = (color: RGB) => mix(color, [226, 150, 110], royal(s) * 0.4)
-      box(wall(row ? [206, 180, 146] : [226, 198, 158]), x, top, 70, h + 20)
-      box(wall([184, 154, 122]), x + 56, top, 14, h + 20)
-      box(wall([244, 222, 182]), x - 2, top - 4, 74, 6)
-      box(wall([104, 74, 72]), x + 14, top + 12, 10, 12)
-      if (row) continue
-      // Stadtmauer davor
-      box(wall([214, 178, 128]), x, HORIZON - 26, 76, 28)
-      for (let dx = 0; dx < 76; dx += 19) box(wall([232, 200, 150]), x + dx, HORIZON - 34, 11, 10)
-      for (let dx = 8; dx < 76; dx += 24) box(wall([186, 148, 104]), x + dx, HORIZON - 14 + (dx % 5) * 2, 14, 2)
-    }
-  }
-
   function people(s: State) {
     const running = s.mode === 'run' || (s.mode === 'end' && s.x < 480)
     const frame = running && Math.floor(s.frame / 5) % 2 ? 'A' : 'B'
@@ -130,7 +108,7 @@ export function davidScene({ g, calm, view, box, bands, clouds, hills, tree, gro
       clouds(s.dist, 0.9)
       const land = (peace: RGB) => mix(peace, [172, 140, 96], Math.max(war(s) * 0.55, clamp((s.dist - GIANT) / 2000) * 0.6))
       hills(s.dist, 1, [land([142, 176, 128]), land([112, 160, 90])])
-      jerusalem(s)
+      city(s.dist * 0.4, (GIANT + 900) * 0.4 + 420, gold * 0.4)
       camps(s)
       ground(s.dist, land([124, 158, 78]), land([172, 200, 110]), -10, W + 10)
       for (let i = Math.floor((s.dist - 60) / 230); i * 230 < s.dist + W; i++) {

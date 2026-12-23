@@ -1464,6 +1464,71 @@ rrRRRRRRRRrr
 .ccccbbcccc.
 .ccccbbcccc.
 .CCCCbbCCCC.`,
+  cedar: `
+.....gg.....
+....gggg....
+...GgggGG...
+.....gg.....
+..gggggggg..
+.GGggggggGG.
+....gggg....
+ggggggggggg.
+GGGggggggGGG
+.....bb.....
+.....bh.....
+....bbhh....`,
+  lampstand: `
+r.r.r.r.r.r.
+y.y.y.y.y.y.
+y.y.y.y.y.y.
+y.y.yyy.y.y.
+y.y..y..y.y.
+y.yyyyyyy.y.
+y....y....y.
+yyyyyyyyyyy.
+.....y......
+.....y......
+....yyy.....
+...mmmmm....`,
+  gem: `
+............
+...vvvvvv...
+..vwwvvvVV..
+.vwwvvvvvVV.
+vvvvvvvvvVVV
+VVVVVVVVVVBB
+.VvvVVVVBBB.
+..VvVVVBBB..
+...VVVVBB...
+....VVBB....
+.....VB.....
+............`,
+  tornCloak: `
+.llll..llll.
+llllll.lllll
+lllLll..llll
+llLlll.lLlll
+lllll...llll
+llLll..llLll
+lllll...llll
+lLlll..llllL
+llllll..lll.
+ll.lll.ll.l.
+l...l...l...
+............`,
+  lamp: `
+.........y..
+........yoy.
+........yry.
+.........o..
+........bb..
+..ttttttttt.
+.tuuttttttt.
+ttuttttttT..
+t.tttttTT...
+tt.tttTT....
+....TTTT....
+...TTTTTT...`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -1668,7 +1733,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara' | 'jacob' | 'rahel' | 'esau' | 'josephCoat' | 'josephSlave' | 'josephLord' | 'israelite' | 'joshua' | 'priest' | 'rahab' | 'rut' | 'noomi' | 'boas' | 'david' | 'davidKing' | 'bote'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -1716,6 +1781,7 @@ export function loadSprites() {
     boas: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'c', C: 'C' },
     david: { b: '.', w: 's', r: 'o', R: 't', y: 'b', c: 'h', C: 'H' },
     davidKing: { b: '.', w: 'h', r: 'l', R: 'L', y: 'y', c: 'y', C: 'm' },
+    bote: { b: '.', w: 'h', r: 'V', R: 'n', y: 'y', c: 'r', C: 'R' },
     builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
     mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },

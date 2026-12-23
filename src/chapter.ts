@@ -30,7 +30,7 @@ export type Chapter = {
   intro: (Line & { action?: string; finds?: true })[]
   /** Text ab einer Strecke. */
   story: (Line & { at: number })[]
-  finds: { name: string; sprite: Name; at: number; /** Höhe, sonst FIND_Y */ y?: number; text: string; source: string }[]
+  finds: { name: string; sprite: Name; at: number; /** Höhe, sonst FIND_Y */ y?: number; /** Liegt auch auf dem zweiten Weg. */ alsoY?: number; text: string; source: string }[]
   /** `parts`: Nach der richtigen Antwort teilt sich das Meer. */
   questions: { text: string; answers: [string, string]; right: number; yes: Line; no: string; parts?: true }[]
   goal: Line
@@ -42,7 +42,7 @@ export type Chapter = {
   /** Ab hier erscheinen Texte erst in fremden Zeichen und werden dann lesbar. */
   garbleFrom?: number
   /** Ebenen, auf denen man landen und weiterlaufen kann. `y` ist die Oberkante. */
-  platforms?: { at: number; w: number; y: number }[]
+  platforms?: { at: number; w: number; y: number; /** So hoch, dass darunter ein eigener Weg mit Hindernissen läuft. */ over?: boolean }[]
   /** Hindernisse je Abschnitt. */
   obstacles?: Kind[][]
   /** Hier beginnt jede Runde. Von Runde zu Runde stehen die Hindernisse dichter. */
