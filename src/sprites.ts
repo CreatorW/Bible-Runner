@@ -808,6 +808,96 @@ BBBggggBBBgB
 .rooycyyoor.
 ..rooyyyor..
 ...rroorr...`,
+  tumbleweed: `
+.....hb.bh......
+...bh.bbb.hb....
+..b.bbh.bh.bb...
+.h.bh.bb.hb.bh..
+.bb.hbbhbb.h.bb.
+b.hbb.h.bbbh.h.b
+.bb.hbb.b.bbb.bh
+hb.b.bhbb.h.bbb.
+b.hbbb.bbbb.hb.b
+.bb.h.bb.h.bb.hb
+h.bbb.hbbb.b.bb.
+.b.h.bb.h.bbh.b.
+.hbbb.hb.bb.bbh.
+..b.hbb.hb.h.b..
+...bb.hbb.bbb...
+.....b.hb.b.....`,
+  childA: `
+....hhhhh.
+...hhhhhhh
+...hhsssss
+...hsskssk
+...hssssss
+....sssss.
+....vvvvv.
+...vvvvvvv
+..svvvvvvs
+...vvvvvv.
+...VVVVVV.
+...vvvvvv.
+...vvvvvv.
+....s..s..
+...ss..ss.
+...k....k.`,
+  childB: `
+....hhhhh.
+...hhhhhhh
+...hhsssss
+...hsskssk
+...hssssss
+....sssss.
+....vvvvv.
+...vvvvvvv
+..svvvvvvs
+...vvvvvv.
+...VVVVVV.
+...vvvvvv.
+...vvvvvv.
+....ss.s..
+....ss.s..
+....kk.kk.`,
+  staff: `
+......bbb...
+.....b...b..
+.....b...b..
+.........b..
+........bb..
+.......bb...
+......bb....
+.....bb.....
+....bb......
+...bb.......
+..bb........
+..b.........`,
+  well: `
+..hhhhhhhh..
+.hbbbbbbbbh.
+..b..d...b..
+..b..d...b..
+..b.bbb..b..
+..b.bvb..b..
+dddddddddddd
+dDddDdddDddd
+DDDDDDDDDDDD
+dddDdddDdddd
+.dDddDdddDd.
+.DDDDDDDDDD.`,
+  ram: `
+............
+.......CCC..
+......CwwwC.
+......CwCkw.
+.wwwww.CCwwh
+wwwwwwwwwww.
+wwwwwwwwww..
+wdwwwwdwww..
+.wwwwwwww...
+.wd..wd.....
+.h...h......
+.h...h......`,
   iconPause: `
 ..........
 .ccc..ccc.
@@ -1012,7 +1102,7 @@ bb..bhbb..bb
 .hhhhhhhhhs.`,
 }
 
-type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason'
+type Person = 'man' | 'woman' | 'adamLeaf' | 'eveLeaf' | 'adamFur' | 'eveFur' | 'noah' | 'noahWife' | 'builder' | 'mason' | 'abraham' | 'sara'
 export type Name = keyof typeof ART | `${Person}${'A' | 'B'}` | 'heroRaised'
 
 function paint(art: string, swap: Record<string, string> = {}) {
@@ -1042,7 +1132,9 @@ export function loadSprites() {
     eveLeaf: { ...eve, w: 'g', r: 'g', R: 'G', y: 'G' },
     adamFur: { ...adam, r: 'b', R: 'H', y: 'c' },
     noah: { b: '.', r: 'm', R: 'b', y: 'h', c: 'd', C: 'D' },
-    noahWife: { b: '.', w: 'p', c: 'p', C: 'P', r: 'V', R: 'n', y: 'c' },
+    noahWife: { b: '.', w: 'V', c: 'p', C: 'P', r: 'V', R: 'n', y: 'c' },
+    abraham: { c: 'w', C: 'd', r: 'c', R: 'C', y: 'r' },
+    sara: { b: '.', w: 'p', c: 'c', C: 'C', r: 'p', R: 'P', y: 'c' },
     builder: { b: '.', w: 'h', r: 'r', R: 'R', y: 'y', c: 'w', C: 'd' },
     mason: { b: '.', w: 'k', r: 't', R: 'T', y: 'c', c: 'l', C: 'L' },
     eveFur: { ...eve, w: 't', r: 't', R: 'T', y: 'c' },

@@ -46,4 +46,6 @@ export type Chapter = {
   chase?: { from: number[]; until: number; caught: string }
   /** Mitte jeder Funkenreihe. Ersetzt die Punkte fürs Nicht-Stolpern. */
   sparks?: number[]
+  /** Name der Funken im Ergebnis, sonst „Funken“. */
+  sparkName?: string
 }
