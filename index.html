@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bible Runner</title>
-<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Vom Startbildschirm geht es in einundzwanzig Kapitel: Als Lichtfunke erlebt man die sieben Schöpfungstage, als Adam und Eva den Weg aus dem Garten Eden, als Noah die Flut, die Arche und den Regenbogen, als Bauarbeiter den Turmbau zu Babel, als Abraham die Wüste bei Nacht, als Jakob den Traum von der Himmelsleiter, als Josef die guten und mageren Jahre in Ägypten, als Mose den Auszug aus Ägypten mit Streitwagen und geteiltem Meer, als Israelitin den Weg mit Manna durch die Wüste zum Berg Sinai, als Josua den Zug um die Mauern von Jericho, als Rut die Ährenlese auf dem Feld von Bethlehem, als David den Wurf mit der Schleuder gegen Goliat, als Bote den Bau des Tempels und die Teilung des Reiches, als Elia das Feuer auf dem Karmel und Gottes leise Stimme, als Jona erst falsch herum und dann nach Ninive, als Daniel leise an den Löwen vorbei, als Nehemia mit gesammelten Steinen über die Mauer, als Hirte dem Licht nach bis zur Krippe, als Andreas durch den Sturm auf dem See, als Johannes bis an den Tisch beim Abendmahl, als Simon von Kyrene mit bis zum Kreuz. Man springt, übt knifflige Stellen, sammelt Fundstücke, beantwortet Fragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel.">
+<meta name="claude:search" content="Ein Pixel-Laufspiel im Stil des Chrome-Dino-Spiels, in Farbe. Vom Startbildschirm geht es in zweiundzwanzig Kapitel: Als Lichtfunke erlebt man die sieben Schöpfungstage, als Adam und Eva den Weg aus dem Garten Eden, als Noah die Flut, die Arche und den Regenbogen, als Bauarbeiter den Turmbau zu Babel, als Abraham die Wüste bei Nacht, als Jakob den Traum von der Himmelsleiter, als Josef die guten und mageren Jahre in Ägypten, als Mose den Auszug aus Ägypten mit Streitwagen und geteiltem Meer, als Israelitin den Weg mit Manna durch die Wüste zum Berg Sinai, als Josua den Zug um die Mauern von Jericho, als Rut die Ährenlese auf dem Feld von Bethlehem, als David den Wurf mit der Schleuder gegen Goliat, als Bote den Bau des Tempels und die Teilung des Reiches, als Elia das Feuer auf dem Karmel und Gottes leise Stimme, als Jona erst falsch herum und dann nach Ninive, als Daniel leise an den Löwen vorbei, als Nehemia mit gesammelten Steinen über die Mauer, als Hirte dem Licht nach bis zur Krippe, als Andreas durch den Sturm auf dem See, als Johannes bis an den Tisch beim Abendmahl, als Simon von Kyrene mit bis zum Kreuz, im Wettlauf mit Petrus zum leeren Grab. Man springt, übt knifflige Stellen, sammelt Fundstücke, beantwortet Fragen und öffnet am Ende eine Schatztruhe. Bible Runner, Endless Runner, Bibelspiel.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face { font-family: Pixel; src: url(/src/font/jersey-10.woff2) format("woff2") }
@@ -60,7 +60,8 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
 .home:not(.levels) #menu button:first-child { font-size: 34px; min-width: 170px; min-height: 52px }
 .levels #heading { display: none }
 .levels #box { width: min(100% - 16px, 600px); padding: 12px 6px }
-.levels #menu { gap: 6px; max-height: calc(100dvh - 70px); overflow-y: auto }
+/* Der ausgeblendete Rand zeigt, dass es weiter unten noch mehr gibt. */
+.levels #menu { gap: 6px; max-height: calc(100dvh - 70px); overflow-y: auto; padding-bottom: 22px; mask-image: linear-gradient(#000 calc(100% - 26px), transparent) }
 .levels #menu, .levels #menu button { touch-action: pan-y }
 .levels #menu button { padding: 4px 7px; font-size: 19px }
 @media (orientation: portrait) and (max-width: 600px) {

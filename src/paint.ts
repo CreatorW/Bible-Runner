@@ -149,10 +149,10 @@ export function createPainter(g: CanvasRenderingContext2D, sprites: Record<Name,
   }
 
   /** Jerusalem mit Häusern und Mauer ab `start`. `dusk` färbt es abendlich. */
-  function city(scroll: number, start: number, dusk: number) {
+  function city(scroll: number, start: number, dusk: number, end = Infinity) {
     for (const row of [1, 0]) for (let i = Math.floor((scroll - 100) / 76); i * 76 < scroll + W; i++) {
       const at = i * 76 + row * 38
-      if (at < start) continue
+      if (at < start || at > end) continue
       const x = at - scroll
       const h = 26 + row * 34 + Math.floor(hash(i + row * 30) * 4) * 6
       const top = HORIZON - 18 - h

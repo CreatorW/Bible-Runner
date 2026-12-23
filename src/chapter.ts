@@ -64,6 +64,8 @@ export type Chapter = {
   serve?: { from: number; to: number; guests: number[]; hint: Line; missed: Line; done: Line }
   /** Nur gehen: kein Sprung, keine Punkte, keine Truhe. Ab `silentFrom` schweigt die Musik, der Text steht ganz am Schluss. */
   walk?: Line & { silentFrom: number }
+  /** Wettlauf: Bis hier läuft jemand mit. Wer stolpert, fällt zurück. */
+  race?: { until: number }
   /** Bis hier läuft die Figur nach links, dann dreht sich das Bild um. */
   leftUntil?: number
   /** Ab `from` holt der Verfolger auf, ab `until` fällt er zurück. */

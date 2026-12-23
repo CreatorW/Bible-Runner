@@ -67,6 +67,8 @@ export type State = {
   /** Austeilen: je Gast 0 wartet, 1 satt, 2 verpasst, und Bilder, bis die Hand wieder frei ist. Beim Gehen: Bilder bis zum Stehenbleiben. */
   fed: number[]
   busy: number
+  /** Wettlauf: So viele Pixel ist der andere voraus, unter null liegt er hinten. */
+  rival: number
   /** Runden auf dem Rundweg und was in den früheren gesammelt wurde. */
   laps: number
   gathered: number
@@ -121,7 +123,7 @@ export type State = {
 export function newGame(chapter: Chapter, seed = 1): State {
   return {
     chapter, sparks: (chapter.sparks ?? []).flatMap(sparkRow).map(k => chapter.ration ? { ...k, y: GROUND - 10 } : k),
-    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
+    mode: 'title', line: 0, taps: 0, found: chapter.finds.map(() => false), question: 0, wrong: false, solved: 0, laps: 0, gathered: 0, thrown: 0, aim: 0, hit: false, misses: 0, fed: (chapter.serve?.guests ?? []).map(() => 0), busy: 0, rival: 70, stones: 0, laid: (chapter.gaps ?? []).map(() => 0), laying: 0,
     note: null, noteFrames: 0, page: 0, frame: 0, modeFrame: 0, dist: 0, speed: chapter.pace?.[0].speed ?? START_SPEED, lead: 100,
     chased: false, seaOpen: false, x: HERO_X, y: BASE_Y, vy: 0, jumping: false,
     jumpHeld: false, jumpBuffer: 0, hurt: 0, stumbles: 0, obstacles: [], trail: [],
@@ -486,6 +488,12 @@ function paceAt(pace: { at: number; speed: number }[], dist: number) {
   return a.speed + ((b.speed - a.speed) * (dist - a.at)) / (b.at - a.at)
 }
 
+/** Langsam holt man auf, im Stolpern zieht der andere davon. Am Ziel ist Johannes immer der Erste (Joh 20,4). */
+function race(s: State, until: number) {
+  const change = until - s.dist < 1500 ? Math.max(-3, Math.min(0, -100 - s.rival)) : s.hurt ? 1.4 : -0.12
+  s.rival = Math.max(-115, Math.min(320, s.rival + change))
+}
+
 function moveWorld(s: State) {
   const { sections, chase } = s.chapter
   const before = s.dist
@@ -516,6 +524,7 @@ function moveWorld(s: State) {
     s.trick = -1
     s.events.push('right')
   }
+  if (s.chapter.race && s.dist < s.chapter.race.until) race(s, s.chapter.race.until)
   if (s.chapter.gaps) fillGaps(s, passed)
   // Den falschen Weg versperren Dornen oder Krüge, zu viele für einen Sprung.
   const fork = s.chapter.forks?.find(({ at }) => passed(at - 460))

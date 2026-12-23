@@ -20,10 +20,11 @@ import { nativity } from '../src/chapters/nativity.ts'
 import { ministry } from '../src/chapters/ministry.ts'
 import { jerusalem } from '../src/chapters/jerusalem.ts'
 import { cross } from '../src/chapters/cross.ts'
+import { easter } from '../src/chapters/easter.ts'
 import { noah } from '../src/chapters/noah.ts'
 import { HERO_H, SLING_TARGET, STILL_FRAMES, aimY, stillStage, watch, gathered, FIND_SIZE, HANGING, HERO_X, MAX_SCORE, answer, newGame, score, step, velocity, type Input, type State } from '../src/game.ts'
 
-const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
+const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, exodus, sinai, jericho, ruth, david, solomon, elijah, jonah, daniel, nehemiah, nativity, ministry, jerusalem, easter, { ...solomon, title: 'Salomo, unterer Weg', platforms: solomon.platforms!.filter(p => !p.over) }]
 const WAIT: Input = { jump: false }
 
 const copy = (s: State): State => ({
@@ -372,6 +373,21 @@ test('zum Kreuz wird nur gegangen: kein Sprung, keine Punkte, kein Scheitern', (
   assert.deepEqual([s.mode, s.stumbles, score(s)], ['end', 0, 0])
   for (let i = 0; i < 400; i++) step(s, { jump: i % 2 === 0 })
   assert.equal(s.page, cross.treasure.length + 1)
+})
+
+test('Petrus zieht davon, wenn man stolpert, aber am Grab ist Johannes zuerst', () => {
+  const at = (stumble: boolean) => {
+    const s = Object.assign(newGame({ ...easter, tricks: [], obstacles: undefined }), { mode: 'run', dist: 9000 })
+    if (stumble) s.hurt = 75
+    while (s.dist < 11000) step(s, WAIT)
+    const middle = s.rival
+    while (s.mode === 'run') step(s, WAIT)
+    return [middle, s.rival]
+  }
+  const [clean, first] = at(false)
+  const [behind, still] = at(true)
+  assert.ok(behind > clean + 80, `${behind} ${clean}`)
+  assert.ok(first < -90 && still < -90)
 })
 
 test('zu viel Manna macht langsam und kostet Punkte', () => {

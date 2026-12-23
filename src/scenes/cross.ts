@@ -1,13 +1,16 @@
 import { CURTAIN, DARK, GOLGOTHA, TOMB, TURN } from '../chapters/cross.ts'
 import { ACTION_TAPS, HERO_X, W, type State } from '../game.ts'
 import { HORIZON, clamp, hash, mix, mixRGB, type Painter, type RGB, type Scene } from '../paint.ts'
+import { tomb } from './tomb.ts'
 
 const GREY: RGB[] = [[104, 122, 150], [140, 154, 174], [176, 184, 194], [204, 204, 202]]
 const BLACK: RGB[] = [[14, 12, 24], [20, 18, 34], [30, 26, 44], [52, 42, 58]]
 const DUSK: RGB[] = [[40, 40, 78], [74, 62, 104], [126, 90, 122], [190, 134, 128]]
 const MOURNERS = ['womanB', 'noomiB', 'womanB', 'manB'] as const
 
-export function crossScene({ g, calm, view, box, bands, clouds, hills, ground, sprite }: Painter): Scene {
+export function crossScene(painter: Painter): Scene {
+  const { g, calm, view, box, bands, clouds, hills, ground, sprite } = painter
+  const grave = tomb(painter)
   const dark = (s: State) => clamp((s.dist - DARK) / 400) * (1 - clamp((s.dist - CURTAIN - 300) / 900))
   const evening = (s: State) => clamp((s.dist - CURTAIN - 300) / 900)
 
@@ -66,27 +69,12 @@ export function crossScene({ g, calm, view, box, bands, clouds, hills, ground, s
     if (captain > -40 && captain < W) sprite('romanB', captain, HORIZON - 42)
   }
 
-  function tomb(s: State) {
+  function burial(s: State) {
     const x = Math.round(330 + (TOMB - s.dist) * 0.45)
     if (x > W + 40) return
-    for (let i = 0; i < 12; i++) box(i & 1 ? '#6d6072' : '#685b6e', x - 20 + Math.round(i * i * 0.6), HORIZON - i * 9 - 8, 290 - Math.round(i * i * 1.5), 10)
-    for (let i = 0; i < 18; i++) box('#5a4e62', x + 40 + hash(i) * 130, HORIZON - 8 - hash(i + 30) * 80, 16, 3)
-    box('#1a1424', x + 92, HORIZON - 52, 28, 54)
     const gap = Math.round((1 - clamp((s.dist - 6450) / 300)) * 30) * 2
-    const cx = x + 106 + gap
     // Zuletzt schimmert Licht um den Stein.
-    if (s.mode === 'end' && s.page >= 3) for (const r of [48, 42, 38]) {
-      g.globalAlpha = 0.25
-      box('#ffe9b0', cx - r, HORIZON - 30 - r * 0.7, r * 2, r * 1.4)
-      box('#ffe9b0', cx - r * 0.7, HORIZON - 30 - r, r * 1.4, r * 2)
-      g.globalAlpha = 1
-    }
-    for (let dy = -34; dy < 34; dy += 4) {
-      const half = Math.round(Math.sqrt(34 * 34 - (dy + 2) ** 2) / 2) * 2
-      box('#a396a4', cx - half, HORIZON - 30 + dy, half * 2, 4)
-      box('#857888', cx + half - 8, HORIZON - 30 + dy, 8, 4)
-    }
-    for (const [dx, dy] of [[-14, -12], [6, 4], [-8, 14], [12, -18]]) box('#857888', cx + dx, HORIZON - 30 + dy, 8, 3)
+    grave(x, gap, s.mode === 'end' && s.page >= 3)
     sprite('josefB', x + 6 + (gap ? 40 : 0), HORIZON - 42)
     sprite('womanB', x - 50, HORIZON - 42)
     sprite('noomiB', x - 82, HORIZON - 42)
@@ -118,7 +106,7 @@ export function crossScene({ g, calm, view, box, bands, clouds, hills, ground, s
       }
       temple(s)
       people(s)
-      tomb(s)
+      burial(s)
     },
     front(s) {
       const pose = s.busy && s.mode === 'run' && !calm && Math.floor(s.frame / 13) % 2 ? 'A' : 'B'

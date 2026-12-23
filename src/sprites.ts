@@ -2027,6 +2027,45 @@ ttttttbb..yy..uuu...hh
 .tttt.b..yyyy.uuuuu..h
 .tttt..y.yyyyyuuuuuu..
 ..tt..yyyyyyyyyuuuuuy.`,
+  roundStone: `
+....dddd....
+..ddddddDD..
+.dddDddddDD.
+.ddddddddDD.
+ddddddDddDDD
+dDdddddddDDD
+ddddddddDDDD
+ddddDdddDDDD
+.dddddddDDD.
+.ddDdddDDDD.
+..dddDDDDD..
+....DDDD....`,
+  flower: `
+....pp......
+...pppp.pp..
+.ppPyyPppp..
+.pppyyyppp..
+..ppyyPpp...
+.pppPpppp...
+.pp..pp.....
+.....g...g..
+..gg.g.ggg..
+..gggggg....
+...gGg......
+.....g......`,
+  linen: `
+............
+............
+......www...
+....wwwwww..
+...wwdwwwww.
+..wwwwwdwww.
+.wwdwwwwwdw.
+.wwwwdwwwww.
+wwwdwwwwdwww
+wdwwwwdwwwdw
+wwwwdwwwwwww
+.dddddddddd.`,
   iconPause: `
 ..........
 .ccc..ccc.
