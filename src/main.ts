@@ -31,7 +31,7 @@ import { lostSon } from './chapters/lostSon.ts'
 import { noah } from './chapters/noah.ts'
 import { ACTION_TAPS, HEARTS, MAX_SCORE, W, answer, current, deedOf, newGame, rescueQuestion, score, step, stillStage, watch, type State } from './game.ts'
 import { createRenderer } from './render.ts'
-import { load, store } from './save.ts'
+import { NEEDED, isOpen, load, passed, store } from './save.ts'
 import { loadSprites, type Name } from './sprites.ts'
 
 const CHAPTERS = [creation, fall, noah, babel, abraham, jacob, joseph, job, exodus, sinai, jericho, gideon, ruth, david, solomon, elijah, jonah, daniel, esther, nehemiah, nativity, ministry, lostSon, jerusalem, cross, easter, pentecost, paul, newCreation]
@@ -125,8 +125,8 @@ function play(chapter: Chapter, again = false) {
   track.querySelector<HTMLElement>('.me')!.style.left = ''
 }
 
-/** Das erste Level, das noch nicht geschafft ist. Sind alle geschafft, beginnt es wieder vorn. */
-const nextChapter = () => CHAPTERS.find(({ number }) => save.best[number] === undefined) ?? CHAPTERS[0]
+/** Das erste Level, dem noch Punkte fehlen. Sind alle geschafft, beginnt es wieder vorn. */
+const nextChapter = () => CHAPTERS.find(chapter => !passed(chapter, save.best)) ?? CHAPTERS[0]
 
 /** Gespeichert wird schon am Ziel, damit auch zählt, wer vor der Schatztruhe aufhört. */
 function saveResult() {
@@ -154,26 +154,27 @@ function showMenu() {
   if (kind === shownMenu) return
   shownMenu = kind
   const since = performance.now()
-  const entries: [label: string, action: () => void][] = []
+  const entries: [label: string, action: () => void, locked?: boolean][] = []
   if (kind === 'home') {
     const next = nextChapter()
     entries.push([next === CHAPTERS[0] ? 'Start' : `Weiter: ${next.title}`, () => play(next)], ['Level', () => { levels = true }])
   } else if (kind === 'levels') {
     CHAPTERS.forEach((chapter, i) => {
       const best = save.best[chapter.number]
-      entries.push([`${i + 1}. ${chapter.title}${best === undefined ? '' : ` · ${chapter.walk ? '✓' : best}`}`, () => play(chapter)])
+      entries.push([`${i + 1}. ${chapter.title}${best === undefined ? '' : ` · ${chapter.walk ? '✓' : best}`}`, () => play(chapter), !isOpen(CHAPTERS, i, save.best)])
     })
     entries.push(['Zurück', goHome])
   } else if (kind) {
     const next = CHAPTERS[CHAPTERS.indexOf(state.chapter) + 1]
     if (kind === 'pause') entries.push(['Weiterlaufen', () => setPaused(false)])
-    else if (next) entries.push([`Weiter: ${next.title}`, () => play(next)])
+    else if (next && passed(state.chapter, save.best)) entries.push([`Weiter: ${next.title}`, () => play(next)])
     if (kind === 'result') entries.push(['Noch einmal', () => play(state.chapter, true)])
     entries.push(['Startbildschirm', goHome])
   }
-  menu.replaceChildren(...entries.map(([label, action]) => {
+  menu.replaceChildren(...entries.map(([label, action, locked = false]) => {
     const button = document.createElement('button')
     button.textContent = label
+    button.disabled = locked
     // Wer den Schatz schnell durchtippt, soll nicht aus Versehen einen Knopf im Ergebnis treffen.
     button.onclick = () => { if (kind !== 'result' || performance.now() - since > 500) action() }
     return button
@@ -228,7 +229,7 @@ function telling(s: State): [text: string, source: string] {
       if (page) return [page.text, join(page.source, `Tippe für weiter (${s.page}/${treasure.length})`)]
       if (s.chapter.walk) return [s.chapter.walk.text, s.chapter.walk.source]
       const found = s.found.filter(Boolean).length
-      const verdict = score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < finds.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alle Fundstücke!'
+      const verdict = CHAPTERS.at(-1) !== s.chapter && !passed(s.chapter, save.best) ? `Ab ${NEEDED} Punkten öffnet sich das nächste Level.` : score(s) === MAX_SCORE ? 'Perfekt, mehr geht nicht!' : found < finds.length ? 'Findest du beim nächsten Mal alles?' : 'Du hast alle Fundstücke!'
       const last = s.sparks.length && !s.chapter.loop ? `${s.chapter.sparkName ?? 'Funken'} ${s.sparks.filter(k => k.got).length}/${s.chapter.ration?.enough ?? s.sparks.length}` : `Gestolpert ${s.stumbles}-mal`
       const compared = record === undefined ? '' : score(s) > record ? ' Neuer Rekord!' : ` Dein Rekord: ${record}.`
       return [`${score(s)} von ${MAX_SCORE} Punkten.${compared} ${verdict}`, `Funde ${found}/${finds.length} · Fragen ${s.solved}/${questions.length} · ${last}${s.chapter.extra!.at.length > 1 ? ` · Geheimtür ${s.extra ? 1 : 0}/1` : ''}`]
@@ -386,7 +387,7 @@ function loop(now: number) {
   heading.hidden = !home && (panel || (state.mode !== 'title' && !extra))
   if (!home) setText(heading, extra ? extra.chapter.title : `Level ${CHAPTERS.indexOf(state.chapter) + 1}: ${state.chapter.title}`)
   if (home) drawHome(homeFrame)
-  const [text, verse] = home ? [levels ? 'Welches Level?' : '', ''] : paused ? ['Pause', state.chapter.walk ? 'Gehen: gedrückt halten oder Leertaste' : 'Springen: tippen oder Leertaste'] : telling(state)
+  const [text, verse] = home ? [levels ? `Welches Level? Ab ${NEEDED} Punkten öffnet sich das nächste.` : '', ''] : paused ? ['Pause', state.chapter.walk ? 'Gehen: gedrückt halten oder Leertaste' : 'Springen: tippen oder Leertaste'] : telling(state)
   const shown = home || paused ? text : garble(state, text)
   // Vorgelesen wird nur der lesbare Text.
   story.ariaLive = shown === text ? 'polite' : 'off'

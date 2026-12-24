@@ -33,6 +33,7 @@ Farbe: eine feste Palette für das ganze Spiel, pro Kapitel höchstens 8 Farben 
 - Bei einem Fehler geht es am letzten Kontrollpunkt weiter, nicht am Kapitelanfang.
 - Drei bis sieben knifflige Stellen je Kapitel (`tricks`), mindestens eine pro Abschnitt, die man üben muss (außer in Kapitel 21 und 25). Jede erzählt ein Ereignis aus dem Text und nennt ihre Bibelstelle (`source`). Keine schwebenden oder fahrenden Steine: Stufen und Felsen stehen auf dem Boden. Wer scheitert, beginnt genau dort neu. Ein Test prüft, dass jede schaffbar ist und dass man sie nicht ohne Springen übersteht.
 - Hindernisse kommen in Gruppen, die im Abschnitt und von Level zu Level länger werden. Nach der Eingewöhnung rollen oder hüpfen manche, und unter niedrigen Zweigen hilft nur ein kurzes Tippen. Jedes Level beginnt etwas schneller als das vorige.
+- Das nächste Level öffnet sich ab 900 Punkten (`NEEDED`). Am Kreuz reicht das Ankommen. Schon geschaffte Level bleiben offen.
 - Drei Herzen: Jeder Fehler kostet eins. Sind alle weg, kommt eine Bibelfrage (`rescue`, drei je Level). Richtig: Mit vollen Herzen am letzten Kontrollpunkt weiter. Falsch: Das Level beginnt von vorn. Auch eine gelöste Entscheidungsfrage füllt die Herzen. Das Extra kostet keine.
 - Anzeige, Texte, Fragen und Menüs liegen im Spielbild, nie daneben. Eine einzige Leiste zeigt Weg, Fundstücke und Verfolger.
 - Heilige Momente sind keine Punktejagd: In Kapitel 21 und 25 kann man nicht scheitern.
